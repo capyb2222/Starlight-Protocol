@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\Libraries\Starlight.Protobuf\Starlight.Protobuf.csproj" />
+      <ProjectReference Include="..\..\Libraries\Starlight.Protobuf.Compiler\Starlight.Protobuf.Compiler.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+      <ProjectReference Include="..\Starlight.Game.Protocol.Base\Starlight.Game.Protocol.Base.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="player.proto" SLProtoRole="Version" />
+      <AdditionalFiles Include="_meta.proto" SLProtoRole="Version" />
+
+      <!-- Base protos: parsed for name/field correlation, no POCO emission.
+           The canonical POCOs are emitted once by Starlight.Game.Protocol.Base. -->
+      <AdditionalFiles Include="..\Starlight.Game.Protocol.Base\player.proto" SLProtoRole="Reference" Link="Base\player.proto" />
+
+      <!-- extra.proto: present only so this version's `import "extra.proto"`
+           (and its custom field-option extensions) resolve. Not correlated, not emitted. -->
+      <AdditionalFiles Include="..\Starlight.Game.Protocol.Base\extra.proto" SLProtoRole="Import" Link="Base\extra.proto" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="SLProtoRole" />
+    </ItemGroup>
+
+</Project>
