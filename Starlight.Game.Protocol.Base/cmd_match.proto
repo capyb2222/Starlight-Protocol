@@ -1,0 +1,154 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message PlayerStartMatchReq {
+  repeated uint32 match_param_list = 1;
+  uint32 match_id = 2;
+  MatchType match_type = 3;
+  uint32 mechanicus_difficult_level = 4;
+  uint32 mp_play_id = 5;
+  uint32 dungeon_id = 6;
+}
+
+message PlayerStartMatchRsp {
+  uint32 mp_play_id = 1;
+  uint32 punish_end_time = 2;
+  uint32 dungeon_id = 3;
+  MatchType match_type = 4;
+  uint32 mechanicus_difficult_level = 5;
+  uint32 match_id = 6;
+  int32 retcode = 7;
+  uint32 param = 8;
+
+  repeated UnknownMessage unknown_01 = 5000;
+  UnknownMessage unknown_02 = 5001;
+}
+
+message PlayerMatchInfoNotify {
+  repeated uint32 match_param_list = 1;
+  uint32 mechanicus_difficult_level = 2;
+  uint32 match_id = 3;
+  uint32 dungeon_id = 4;
+  uint32 host_uid = 5;
+  MatchType match_type = 6;
+  uint32 estimate_match_cost_time = 7;
+  uint32 mp_play_id = 8;
+  uint32 match_begin_time = 9;
+
+  UnknownMessage unknown_01 = 5000;
+}
+
+message PlayerCancelMatchReq {
+  MatchType match_type = 1;
+}
+
+message PlayerCancelMatchRsp {
+  int32 retcode = 1;
+  MatchType match_type = 2;
+}
+
+message PlayerMatchStopNotify {
+  MatchReason reason = 1;
+  uint32 host_uid = 2;
+  MatchType match_type = 3;
+}
+
+message MatchPlayerInfo {
+  OnlinePlayerInfo player_info = 1;
+  bool is_agreed = 2;
+}
+
+message GeneralMatchInfo {
+  repeated MatchPlayerInfo player_list = 1;
+  uint32 match_param = 2;
+  uint32 match_id = 3;
+}
+
+message GCGMatchInfo {
+  repeated MatchPlayerInfo player_list = 1;
+}
+
+message PlayerMatchSuccNotify {
+  GCGMatchInfo gcg_match_info = 1;
+  GeneralMatchInfo general_match_info = 2;
+  uint32 mp_play_id = 3;
+  uint32 confirm_end_time = 4;
+  uint32 host_uid = 5;
+  uint32 mechanicus_difficult_level = 6;
+  uint32 dungeon_id = 7;
+  MatchType match_type = 8;
+}
+
+message PlayerConfirmMatchReq {
+  MatchType match_type = 1;
+  bool is_agreed = 2;
+}
+
+message PlayerConfirmMatchRsp {
+  int32 retcode = 1;
+  MatchType match_type = 2;
+  uint32 match_id = 3;
+  bool is_agreed = 4;
+}
+
+message PlayerAllowEnterMpAfterAgreeMatchNotify {
+  uint32 target_uid = 1;
+}
+
+message PlayerMatchAgreedResultNotify {
+  enum Reason {
+    REASON_SUCC = 0;
+    REASON_TARGET_SCENE_CANNOT_ENTER = 1;
+    REASON_SELF_MP_UNAVAILABLE = 2;
+    REASON_OTHER_DATA_VERSION_NOT_LATEST = 3;
+    REASON_DATA_VERSION_NOT_LATEST = 4;
+  }
+
+  uint32 target_uid = 1;
+  MatchType match_type = 2;
+  Reason reason = 3;
+}
+
+message PlayerApplyEnterMpAfterMatchAgreedNotify {
+  OnlinePlayerInfo src_player_info = 1;
+  uint32 matchserver_id = 2;
+  MatchType match_type = 3;
+}
+
+message PlayerGeneralMatchDismissNotify {
+  repeated uint32 uid_list = 1;
+  uint32 match_id = 2;
+  MatchReason reason = 3;
+}
+
+message PlayerGeneralMatchConfirmNotify {
+  bool is_agree = 1;
+  uint32 uid = 2;
+  uint32 match_id = 3;
+}
+
+message PlayerGetForceQuitBanInfoReq {
+}
+
+message PlayerGetForceQuitBanInfoRsp {
+  uint32 match_id = 1;
+  uint32 expire_time = 2;
+  int32 retcode = 3;
+}
+
+message ServerTryCancelGeneralMatchNotify {
+  uint32 match_id = 1;
+}
+
+message PlayerGCGMatchDismissNotify {
+  repeated uint32 uid_list = 1;
+  uint32 match_id = 2;
+  MatchReason reason = 3;
+}
+
+message PlayerGCGMatchConfirmNotify {
+  bool is_agree = 1;
+  uint32 uid = 2;
+  uint32 match_id = 3;
+}

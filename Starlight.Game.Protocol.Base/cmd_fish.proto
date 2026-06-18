@@ -1,0 +1,122 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum FishEscapeReason {
+  FISH_ESCAPE_REASON_NONE = 0;
+  FISH_ESCAPE_REASON_SHOCKED = 1;
+  FISH_ESCAPE_REASON_UNHOOK = 2;
+}
+
+enum FishBattleResult {
+  FISH_BATTLE_RESULT_NONE = 0;
+  FISH_BATTLE_RESULT_SUCC = 1;
+  FISH_BATTLE_RESULT_FAIL = 2;
+  FISH_BATTLE_RESULT_TIMEOUT = 3;
+  FISH_BATTLE_RESULT_CANCEL = 4;
+  FISH_BATTLE_RESULT_EXIT = 5;
+}
+
+message EnterFishingReq {
+  uint32 fish_pool_id = 1;
+}
+
+message EnterFishingRsp {
+  uint32 fish_pool_id = 1;
+  int32 retcode = 2;
+}
+
+message StartFishingReq {
+  uint32 rod_entity_id = 1;
+  uint32 fish_pool_id = 2;
+}
+
+message StartFishingRsp {
+  uint32 fish_pool_id = 1;
+  int32 retcode = 2;
+}
+
+message FishCastRodReq {
+  Vector pos = 1;
+  uint32 bait_id = 2;
+  uint32 rod_id = 3;
+  uint32 rod_entity_id = 4;
+}
+
+message FishCastRodRsp {
+  int32 retcode = 1;
+}
+
+message FishChosenNotify {
+  uint32 fish_id = 1;
+}
+
+message FishEscapeNotify {
+  repeated uint32 fish_id_list = 1;
+  Vector pos = 2;
+  uint32 uid = 3;
+  FishEscapeReason reason = 4;
+}
+
+message FishBiteReq {
+}
+
+message FishBiteRsp {
+  int32 retcode = 1;
+}
+
+message FishBattleBeginReq {
+}
+
+message FishBattleBeginRsp {
+  int32 retcode = 1;
+}
+
+message FishBattleEndReq {
+  FishBattleResult battle_result = 1;
+  uint32 max_bonus_time = 2;
+  bool is_always_bonus = 3;
+}
+
+message FishBattleEndRsp {
+  enum FishNoRewardReason {
+    FISH_NO_REWARD_REASON_NONE = 0;
+    FISH_NO_REWARD_REASON_ACTIVITY_LIMIT = 1;
+    FISH_NO_REWARD_REASON_BAG_LIMIT = 2;
+    FISH_NO_REWARD_REASON_POOL_LIMIT = 3;
+  }
+
+  repeated ItemParam reward_item_list = 1;
+  repeated ItemParam drop_item_list = 2;
+  repeated ItemParam talent_item_list = 3;
+  int32 retcode = 4;
+  FishNoRewardReason no_reward_reason = 5;
+  bool is_got_reward = 6;
+  FishBattleResult battle_result = 7;
+}
+
+message ExitFishingReq {
+}
+
+message ExitFishingRsp {
+  int32 retcode = 1;
+}
+
+message FishAttractNotify {
+  repeated uint32 fish_id_list = 1;
+  Vector pos = 2;
+  uint32 uid = 3;
+}
+
+message FishBaitGoneNotify {
+  uint32 uid = 1;
+}
+
+message PlayerFishingDataNotify {
+  uint32 last_fish_rod_id = 1;
+}
+
+message FishPoolDataNotify {
+  uint32 today_fish_num = 1;
+  uint32 entity_id = 2;
+}

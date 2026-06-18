@@ -1,0 +1,203 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum UgcType {
+  UGC_TYPE_NONE = 0;
+  UGC_TYPE_MUSIC_GAME = 1;
+}
+
+enum GetUgcType {
+  GET_UGC_TYPE_NONE = 0;
+  GET_UGC_TYPE_MINE = 1;
+  GET_UGC_TYPE_PUBLISH = 2;
+}
+
+enum RecordUsage {
+  RECORD_USAGE_UGC_RECORD_USAGE_NONE = 0;
+  RECORD_USAGE_UGC_RECORD_USAGE_IMPORT = 1;
+  RECORD_USAGE_UGC_RECORD_USAGE_PLAY = 2;
+  RECORD_USAGE_UGC_RECORD_USAGE_TRIAL = 3;
+  RECORD_USAGE_UGC_RECORD_USAGE_COMPARE = 4;
+}
+
+message UgcMusicNote {
+  uint32 end_time = 1;
+  uint32 start_time = 2;
+}
+
+message UgcMusicTrack {
+  repeated UgcMusicNote music_note_list = 1;
+}
+
+message UgcMusicRecord {
+  repeated UgcMusicTrack music_track_list = 1;
+  uint32 music_id = 2;
+}
+
+message UgcMusicBriefInfo {
+  string creator_nickname = 1;
+  repeated uint32 after_note_list = 2;
+  repeated uint32 before_note_list = 3;
+  uint32 save_page_type = 4;
+  bool is_played = 5;
+  bool is_published = 6;
+  bool is_psn_platform = 7;
+  bool is_changed_after_publish = 8;
+  uint32 note_count = 9;
+  uint32 play_time = 10;
+  uint32 max_score = 11;
+  uint64 ugc_guid = 12;
+  uint64 import_from_ugc_guid = 13;
+  uint32 version = 14;
+  uint32 publish_time = 15;
+  uint32 save_idx = 16;
+  uint32 save_time = 17;
+  uint32 real_time_edit_time = 18;
+  uint32 time_line_edit_time = 19;
+  uint32 self_max_score = 20;
+  uint32 music_id = 21;
+}
+
+message GetUgcReq {
+  uint64 ugc_guid = 1;
+  RecordUsage ugc_record_usage = 2;
+  bool is_require_brief = 3;
+  GetUgcType get_ugc_type = 4;
+  uint32 schedule_id = 5;
+  UgcType ugc_type = 6;
+}
+
+message GetUgcRsp {
+  uint64 ugc_guid = 1;
+  int32 retcode = 2;
+  UgcType ugc_type = 3;
+  RecordUsage ugc_record_usage = 4;
+  oneof record {
+    UgcMusicRecord music_record = 5;
+    LanV5CardRecord lan_v5_card_record = 7;
+  }
+  oneof brief {
+    UgcMusicBriefInfo music_brief_info = 6;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 8;
+  }
+}
+
+message GetUgcBriefInfoReq {
+  UgcType ugc_type = 1;
+  uint64 ugc_guid = 2;
+}
+
+message GetUgcBriefInfoRsp {
+  int32 retcode = 1;
+  UgcType ugc_type = 2;
+  uint64 ugc_guid = 3;
+  oneof brief {
+    UgcMusicBriefInfo music_brief_info = 4;
+  }
+}
+
+message SaveUgcReq {
+  UgcType ugc_type = 1;
+  uint32 schedule_id = 2;
+  oneof record {
+    UgcMusicRecord music_record = 3;
+    LanV5CardRecord lan_v5_card_record = 5;
+  }
+  oneof brief {
+    UgcMusicBriefInfo music_brief_info = 4;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 6;
+  }
+}
+
+message SaveUgcRsp {
+  uint64 ugc_guid = 1;
+  int32 retcode = 2;
+  UgcType ugc_type = 3;
+  bool is_new_ugc = 4;
+  bool JGOOBHBPNBO = 5;
+}
+
+message PublishUgcReq {
+  uint64 ugc_guid = 1;
+  UgcType ugc_type = 2;
+}
+
+message PublishUgcRsp {
+  uint64 ugc_guid = 1;
+  int32 retcode = 2;
+  UgcType ugc_type = 3;
+}
+
+message CheckUgcUpdateReq {
+  UgcType ugc_type = 1;
+}
+
+message CheckUgcUpdateRsp {
+  repeated uint64 update_ugc_guid_list = 1;
+  UgcType ugc_type = 2;
+  int32 retcode = 3;
+}
+
+message UgcNotify {
+  bool is_ugc_feature_closed = 1;
+  bool is_ugc_publish_ban = 2;
+  bool is_ugc_publish_feature_closed = 3;
+  bool is_ugc_link_button_feature_closed = 4;
+}
+
+message CheckUgcStateReq {
+}
+
+message CheckUgcStateRsp {
+  int32 retcode = 1;
+}
+
+message MusicGameUgcNotify {
+  repeated UgcMusicBriefInfo ugc_search_list = 1;
+  repeated UgcMusicBriefInfo ugc_record_list = 2;
+}
+
+message DelUgcReq {
+  uint64 ugc_guid = 1;
+  UgcType ugc_type = 2;
+}
+
+message DelUgcRsp {
+  UgcType ugc_type = 1;
+  int32 retcode = 2;
+  uint64 ugc_guid = 3;
+}
+
+message LanV5CardRecord {
+  repeated LanV5CardEntry card_list = 1;
+}
+
+message LanV5CardEntry {
+  float rot = 1;
+  uint32 id = 2;
+  uint32 value = 3;
+
+  bool unknown_1 = 5000;
+  float unknown_2 = 5001;
+  float unknown_3 = 5002;
+  float unknown_4 = 5003;
+  uint32 unknown_5 = 5004;
+}
+
+message LanV5CardBriefInfo {
+  bool is_liked = 1;
+  bool is_stored = 2;
+  UnknownMessage social = 3;
+  uint32 slot_id = 4;
+  string creator_nickname = 5;
+  uint32 audit_state = 6;
+  uint64 import_from_ugc_guid = 7;
+
+  string unknown_1 = 5000;
+  bool unknown_2 = 5001;
+  uint32 unknown_3 = 5002;
+  uint32 unknown_4 = 5003;
+  bool unknown_5 = 5004;
+  uint32 unknown_6 = 5005;
+}

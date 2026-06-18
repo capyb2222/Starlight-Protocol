@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+message AISnapshotEntitySkillCycle {
+  bool success = 1;
+  bool trydoskill = 2;
+  bool failed = 3;
+  bool selected = 4;
+  uint32 skill_id = 5;
+}
+
+message AISnapshotEntityData {
+  repeated AISnapshotEntitySkillCycle finished_skill_cycles = 1;
+  map<uint32, uint32> hitting_avatars = 2;
+  float tick_time = 3;
+  float moved_distance = 4;
+  uint32 ai_target_id = 5;
+  uint32 attack_target_id = 6;
+  float distance_to_player = 7;
+  uint32 threat_target_id = 8;
+  float real_time = 9;
+  uint32 tactic = 10;
+  uint32 threat_list_size = 11;
+  uint32 entity_id = 12;
+}
+
+message AISnapshotInfo {
+  repeated AISnapshotEntityData ai_snapshots = 1;
+}

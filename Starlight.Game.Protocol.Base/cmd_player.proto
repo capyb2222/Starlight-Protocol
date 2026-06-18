@@ -1,0 +1,825 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum CompoundBoostTakeStatusType {
+  COMPOUND_BOOST_TAKE_STATUS_TYPE_NONE = 0;
+  COMPOUND_BOOST_TAKE_STATUS_TYPE_BOOST_ONLY = 1;
+  COMPOUND_BOOST_TAKE_STATUS_TYPE_BOOST_AND_TAKE = 2;
+  COMPOUND_BOOST_TAKE_STATUS_TYPE_BAG_FULL = 3;
+}
+
+message GetPlayerTokenReq {
+  string ticket = 1;
+  string client_rand_key = 2;
+  string psn_id = 3;
+  string account_ext = 4;
+  string account_uid = 5;
+  string account_token = 6;
+  string client_ip_str = 7;
+  string psn_region = 8;
+  string birthday = 9;
+  string country_code = 10;
+  string online_id = 11;
+  uint32 lang = 12;
+  uint32 account_type = 13;
+  uint32 uid = 14;
+  uint32 platform_type = 15;
+  uint32 key_id = 16;
+  uint32 cloud_client_ip = 17;
+  bool is_guest = 18;
+  uint32 channel_id = 19;
+  uint32 sub_channel_id = 20;
+  uint32 minors_reg_min_age = 21;
+}
+
+message GetPlayerTokenRsp {
+  StopServerInfo stop_server = 1;
+  bytes security_cmd_buffer = 2;
+  string client_version_random_key = 3;
+  string client_ip_str = 4;
+  string account_uid = 5;
+  string country_code = 6;
+  string birthday = 7;
+  string psn_id = 8;
+  string msg = 9;
+  bytes extra_bin_data = 10;
+  string token = 11;
+  string secret_key = 12;
+  string server_rand_key = 13;
+  string sign = 14;
+  repeated uint32 finish_collection_id_list = 15;
+  uint32 uid = 16;
+  uint32 minors_reg_min_age = 17;
+  uint32 reg_platform = 18;
+  int32 retcode = 19;
+  uint32 black_uid_end_time = 20;
+  uint64 secret_key_seed = 21;
+  uint32 channel_id = 22;
+  bool is_guest = 23;
+  bool is_proficient_player = 24;
+  bool is_login_white_list = 25;
+  bool is_watchdog_uid = 26;
+  uint32 tag = 27;
+  uint32 key_id = 28;
+  uint32 sub_channel_id = 29;
+  uint32 platform_type = 30;
+  uint32 gm_uid = 31;
+  uint32 account_type = 32;
+
+  string unknown_1 = 5000;
+  string unknown_2 = 5001;
+  string unknown_3 = 5002;
+  string unknown_8 = 5003;
+  string unknown_9 = 5004;
+  uint32 unknown_5 = 5005;
+  uint32 unknown_6 = 5006;
+  bool unknown_7 = 5007;
+  bytes unknown_10 = 5008;
+}
+
+message TrackingIOInfo {
+  string deviceid = 1;
+  string client_tz = 2;
+  string appid = 3;
+  string current_caid = 4;
+  string cached_caid = 5;
+  string rydevicetype = 6;
+  string mac = 7;
+}
+
+message AdjustTrackingInfo {
+  string adid = 1;
+  string fire_adid = 2;
+  string gps_adid = 3;
+  string app_token = 4;
+  string event_token = 5;
+  string idfa = 6;
+}
+
+message PlayerLoginReq {
+  bytes environment_error_code = 1;
+  string cps = 2;
+  string token = 3;
+  string checksum = 4;
+  string ua_pc = 5;
+  string platform = 6;
+  bytes extra_bin_data = 7;
+  bytes security_cmd_reply = 8;
+  string client_version = 9;
+  string device_info = 10;
+  string birthday = 11;
+  string online_id = 12;
+  string device_name = 13;
+  string security_library_version = 14;
+  string client_version_hash = 15;
+  string psn_id = 16;
+  string device_uuid = 17;
+  TrackingIOInfo tracking_io_info = 18;
+  string country_code = 19;
+  string account_uid = 20;
+  string security_library_md5 = 21;
+  string checksum_client_version = 22;
+  AdjustTrackingInfo adjust_tracking_info = 23;
+  string system_version = 24;
+  uint32 channel_id = 25;
+  uint32 gm_uid = 26;
+  uint32 cloud_client_ip = 27;
+  uint32 target_home_param = 28;
+  uint32 client_port = 29;
+  uint32 language_type = 30;
+  uint32 target_home_owner_uid = 31;
+  uint32 sub_channel_id = 32;
+  uint32 account_type = 33;
+  uint32 target_uid = 34;
+  uint32 tag = 35;
+  uint32 client_token = 36;
+  uint64 login_rand = 37;
+  bool is_transfer = 38;
+  bool is_guest = 39;
+  bool is_editor = 40;
+  uint32 platform_type = 41;
+  uint32 client_data_version = 42;
+  uint32 reg_platform = 43;
+}
+
+message ShortAbilityHashPair {
+  sfixed32 ability_config_hash = 1;
+  sfixed32 ability_name_hash = 2;
+}
+
+message PlayerLoginRsp {
+  string client_silence_version_suffix = 1;
+  map<string, int32> ability_hash_map = 2;
+  string next_resource_url = 3;
+  repeated ShortAbilityHashPair short_ability_hash_map = 4;
+  bytes sc_info = 5;
+  string client_md5 = 6;
+  ResVersionConfig res_version_config = 7;
+  string register_cps = 8;
+  map<uint32, BlockInfo> block_info_map = 9;
+  repeated FeatureBlockInfo feature_block_info_list = 10;
+  string client_version_suffix = 11;
+  string client_silence_md5 = 12;
+  ResVersionConfig next_res_version_config = 13;
+  bytes player_data = 14;
+  string birthday = 15;
+  string country_code = 16;
+  string game_biz = 17;
+  uint32 target_home_owner_uid = 18;
+  bool is_new_player = 19;
+  bool is_data_need_relogin = 20;
+  bool is_relogin = 21;
+  bool is_audit = 22;
+  bool is_login_rsp_split = 23;
+  bool is_use_ability_hash = 24;
+  bool is_sc_open = 25;
+  bool is_enable_client_hash_debug = 26;
+  uint32 client_data_version = 27;
+  double total_tick_time = 28;
+  uint32 client_silence_data_version = 29;
+  uint32 target_uid = 30;
+  uint64 login_rand = 31;
+  int32 retcode = 32;
+  uint32 player_data_version = 33;
+  int32 ability_hash_code = 34;
+  bool is_transfer = 35;
+  StopServerInfo stop_server_info = 36;
+  map<uint64, UnknownMessage> unknown_message_map = 37;
+
+  uint32 unknown_1 = 5000;
+  uint32 unknown_2 = 5001;
+  string unknown_3 = 5002;
+  string unknown_4 = 5003;
+  bool unknown_5 = 5004;
+  UnknownMessage unknown_6 = 5005;
+  UnknownMessage unknown_7 = 5006;
+}
+
+message PlayerLogoutReq {
+  enum Reason {
+    REASON_DISCONNECT = 0;
+    REASON_CLIENT_REQ = 1;
+    REASON_TIMEOUT = 2;
+    REASON_ADMIN_REQ = 3;
+    REASON_SERVER_CLOSE = 4;
+    REASON_GM_CLEAR = 5;
+    REASON_PLAYER_TRANSFER = 6;
+    REASON_CLIENT_CHECKSUM_INVALID = 7;
+    REASON_MUIP_MOVE_SAVE_WAIT = 8;
+  }
+
+  Reason reason = 1;
+}
+
+message PlayerLogoutRsp {
+  int32 retcode = 1;
+}
+
+message PlayerLogoutNotify {
+  int32 retcode = 1;
+}
+
+message PlayerDataNotify {
+  map<uint32, PropValue> prop_map = 1;
+  string nick_name = 2;
+  uint64 server_time = 3;
+  bool is_first_login_today = 4;
+  uint32 region_id = 5;
+}
+
+message ChangeGameTimeReq {
+  uint32 extra_days = 1;
+  bool is_force_set = 2;
+  uint32 game_time = 3;
+}
+
+message ChangeGameTimeRsp {
+  int32 retcode = 1;
+  uint32 cur_game_time = 2;
+  uint32 extra_days = 3;
+}
+
+message PlayerGameTimeNotify {
+  bool is_home = 1;
+  uint32 uid = 2;
+  uint32 game_time = 3;
+}
+
+message PlayerPropNotify {
+  map<uint32, PropValue> prop_map = 1;
+}
+
+message ClientTriggerEventNotify {
+  EventTriggerType event_type = 1;
+  uint32 force_id = 2;
+}
+
+message SetPlayerPropReq {
+  repeated PropValue prop_list = 1;
+}
+
+message SetPlayerPropRsp {
+  int32 retcode = 1;
+}
+
+message SetPlayerBornDataReq {
+  string nick_name = 1;
+  uint32 avatar_id = 2;
+}
+
+message SetPlayerBornDataRsp {
+  int32 retcode = 1;
+}
+
+message DoSetPlayerBornDataNotify {
+}
+
+message PlayerPropChangeNotify {
+  uint32 prop_delta = 1;
+  uint32 prop_type = 2;
+}
+
+message SetPlayerNameReq {
+  string nick_name = 1;
+}
+
+message SetPlayerNameRsp {
+  string nick_name = 1;
+  int32 retcode = 2;
+}
+
+message SetOpenStateReq {
+  uint32 key = 1;
+  uint32 value = 2;
+}
+
+message SetOpenStateRsp {
+  uint32 value = 1;
+  uint32 key = 2;
+  int32 retcode = 3;
+}
+
+message OpenStateUpdateNotify {
+  map<uint32, uint32> open_state_map = 1;
+}
+
+message OpenStateChangeNotify {
+  map<uint32, uint32> open_state_map = 1;
+}
+
+message PlayerCookReq {
+  uint32 assist_avatar = 1;
+  uint32 cook_count = 2;
+  uint32 qte_quality = 3;
+  uint32 recipe_id = 4;
+}
+
+message PlayerCookRsp {
+  repeated ItemParam extra_item_list = 1;
+  CookRecipeData recipe_data = 2;
+  repeated ItemParam item_list = 3;
+  uint32 cook_count = 4;
+  int32 retcode = 5;
+  uint32 qte_quality = 6;
+}
+
+message PlayerRandomCookReq {
+  repeated ItemParam material_list = 1;
+}
+
+message PlayerRandomCookRsp {
+  int32 retcode = 1;
+}
+
+message CookRecipeData {
+  uint32 proficiency = 1;
+  uint32 recipe_id = 2;
+}
+
+message CookDataNotify {
+  repeated CookRecipeData recipe_data_list = 1;
+  uint32 grade = 2;
+}
+
+message CookRecipeDataNotify {
+  CookRecipeData recipe_data = 1;
+}
+
+message CookGradeDataNotify {
+  uint32 grade = 1;
+}
+
+message PlayerCompoundMaterialReq {
+  uint32 count = 1;
+  uint32 compound_id = 2;
+}
+
+message CompoundQueueData {
+  uint32 wait_count = 1;
+  uint32 output_count = 2;
+  uint32 compound_id = 3;
+  uint32 output_time = 4;
+}
+
+message PlayerCompoundMaterialRsp {
+  CompoundQueueData compound_que_data = 1;
+  int32 retcode = 2;
+}
+
+message TakeCompoundOutputReq {
+  uint32 compound_group_id = 1;
+  uint32 compound_id = 2;
+}
+
+message TakeCompoundOutputRsp {
+  repeated ItemParam item_list = 1;
+  int32 retcode = 2;
+
+  repeated int32 unknown_1 = 5000;
+}
+
+message CompoundDataNotify {
+  repeated uint32 unlock_compound_list = 1;
+  repeated CompoundQueueData compound_que_data_list = 2;
+}
+
+message GetCompoundDataReq {
+}
+
+message GetCompoundDataRsp {
+  repeated uint32 unlock_compound_list = 1;
+  repeated CompoundQueueData compound_que_data_list = 2;
+  int32 retcode = 3;
+}
+
+message PlayerTimeNotify {
+  bool is_paused = 1;
+  uint64 server_time = 2;
+  uint64 player_time = 3;
+}
+
+message PlayerSetPauseReq {
+  bool is_paused = 1;
+}
+
+message PlayerSetPauseRsp {
+  int32 retcode = 1;
+}
+
+message PlayerSetLanguageReq {
+  uint32 language_type = 1;
+}
+
+message PlayerSetLanguageRsp {
+  int32 retcode = 1;
+}
+
+message DataResVersionNotify {
+  enum DataResVersionOpType {
+    DATA_RES_VERSION_OP_TYPE_NONE = 0;
+    DATA_RES_VERSION_OP_TYPE_RELOGIN = 1;
+    DATA_RES_VERSION_OP_TYPE_MP_RELOGIN = 2;
+  }
+
+  string client_md5 = 1;
+  string client_silence_version_suffix = 2;
+  ResVersionConfig res_version_config = 3;
+  string client_version_suffix = 4;
+  string client_silence_md5 = 5;
+  uint32 client_data_version = 6;
+  DataResVersionOpType op_type = 7;
+  bool is_data_need_relogin = 8;
+  uint32 client_silence_data_version = 9;
+
+  bool unknown_1 = 5000;
+  bool unknown_2 = 5001;
+  UnknownMessage unknown_3 = 5002;
+}
+
+message DailyTaskInfo {
+  bool is_finished = 1;
+  uint32 finish_progress = 2;
+  uint32 daily_task_id = 3;
+  uint32 reward_id = 4;
+  uint32 progress = 5;
+}
+
+message DailyTaskDataNotify {
+  uint32 score_reward_id = 1;
+  bool is_taken_score_reward = 2;
+  uint32 finished_num = 3;
+
+  repeated Uint32Pair unknown_01 = 5000;
+}
+
+message DailyTaskProgressNotify {
+  DailyTaskInfo info = 1;
+}
+
+message DailyTaskScoreRewardNotify {
+  uint32 reward_id = 1;
+}
+
+message WorldOwnerDailyTaskNotify {
+  repeated DailyTaskInfo task_list = 1;
+  uint32 finished_daily_task_num = 2;
+  uint32 filter_city_id = 3;
+}
+
+message AddRandTaskInfoNotify {
+  Vector pos = 1;
+  uint32 rand_task_id = 2;
+}
+
+message RemoveRandTaskInfoNotify {
+  enum FinishReason {
+    FINISH_REASON_DEFAULT = 0;
+    FINISH_REASON_CLEAR = 1;
+    FINISH_REASON_DISTANCE = 2;
+    FINISH_REASON_FINISH = 3;
+  }
+
+  FinishReason reason = 1;
+  bool is_succ = 2;
+  uint32 rand_task_id = 3;
+}
+
+message TakePlayerLevelRewardReq {
+  uint32 level = 1;
+}
+
+message TakePlayerLevelRewardRsp {
+  int32 retcode = 1;
+  uint32 level = 2;
+  uint32 reward_id = 3;
+}
+
+message PlayerLevelRewardUpdateNotify {
+  repeated uint32 level_list = 1;
+}
+
+message GivingRecord {
+  map<uint32, uint32> material_cnt_map = 1;
+  uint32 config_id = 2;
+  uint32 giving_id = 3;
+  bool is_finished = 4;
+  bool is_gadget_giving = 5;
+  uint32 group_id = 6;
+  uint32 last_group_id = 7;
+  map<uint32, uint32> material_count_map = 8;
+}
+
+message GivingRecordNotify {
+  repeated GivingRecord giving_record_list = 1;
+}
+
+message GivingRecordChangeNotify {
+  GivingRecord giving_record = 1;
+  bool is_deactive = 2;
+}
+
+message ItemGivingReq {
+  enum ItemGivingType {
+    ITEM_GIVING_TYPE_QUEST = 0;
+    ITEM_GIVING_TYPE_GADGET = 1;
+  }
+
+  repeated ItemParam item_param_list = 1;
+  map<uint64, uint32> item_guid_count_map = 2;
+  ItemGivingType item_giving_type = 3;
+  uint32 giving_id = 4;
+}
+
+message ItemGivingRsp {
+  uint32 giving_group_id = 1;
+  uint32 giving_id = 2;
+  int32 retcode = 3;
+}
+
+message PlayerCookArgsReq {
+  uint32 assist_avatar = 1;
+  uint32 recipe_id = 2;
+}
+
+message PlayerCookArgsRsp {
+  float qte_range_ratio = 1;
+  int32 retcode = 2;
+}
+
+message PlayerLuaShellNotify {
+  bytes lua_shell = 1;
+  uint32 id = 2;
+  LuaShellType shell_type = 3;
+  uint32 use_type = 4;
+}
+
+message ServerDisconnectClientNotify {
+  uint32 data = 1;
+}
+
+message AntiAddictNotify {
+  string msg = 1;
+  string level = 2;
+  int32 msg_type = 3;
+}
+
+message PlayerForceExitReq {
+}
+
+message PlayerForceExitRsp {
+  int32 retcode = 1;
+}
+
+message PlayerInjectFixNotify {
+  bytes inject_fix = 1;
+  uint32 id = 2;
+}
+
+message TaskVar {
+  repeated int32 value_list = 1;
+  uint32 key = 2;
+}
+
+message TaskVarNotify {
+  repeated TaskVar task_var_list = 1;
+}
+
+message ClientLockGameTimeNotify {
+  bool is_lock = 1;
+}
+
+message GetNextResourceInfoReq {
+}
+
+message GetNextResourceInfoRsp {
+  ResVersionConfig next_res_version_config = 1;
+  string next_resource_url = 2;
+  int32 retcode = 3;
+}
+
+message AdjustWorldLevelReq {
+  uint32 expect_world_level = 1;
+  uint32 cur_world_level = 2;
+}
+
+message AdjustWorldLevelRsp {
+  uint32 after_world_level = 1;
+  uint32 cd_over_time = 2;
+  int32 retcode = 3;
+}
+
+message DailyTaskFilterCityReq {
+  uint32 city_id = 1;
+}
+
+message DailyTaskFilterCityRsp {
+  int32 retcode = 1;
+  uint32 city_id = 2;
+}
+
+message DailyTaskUnlockedCitiesNotify {
+  repeated uint32 unlocked_city_list = 1;
+}
+
+message ExclusiveRuleInfo {
+  repeated uint32 object_id_list = 1;
+  uint32 rule_type = 2;
+}
+
+message ExclusiveRuleNotify {
+  repeated ExclusiveRuleInfo rule_info_list = 1;
+}
+
+message CompoundUnlockNotify {
+  uint32 compound_id = 1;
+}
+
+message GameplayRecommendationSkillRequest {
+  uint32 skill_depot_id = 1;
+}
+
+message GameplayRecommendationReliquaryRequest {
+  uint32 equip_type = 1;
+}
+
+message GameplayRecommendationElementReliquaryRequest {
+  uint32 equip_type = 1;
+  uint32 element_type = 2;
+}
+
+message GetGameplayRecommendationReq {
+  uint32 avatar_id = 1;
+  oneof detail {
+    GameplayRecommendationSkillRequest skill_request = 2;
+    GameplayRecommendationReliquaryRequest reliquary_request = 3;
+    GameplayRecommendationElementReliquaryRequest element_reliquary_request = 4;
+  }
+}
+
+message GameplayRecommendationSkillResponse {
+  repeated uint32 skill_id_list = 1;
+  uint32 skill_depot_id = 2;
+}
+
+message GameplayRecommendationReliquaryMainPropData {
+  uint32 permillage = 1;
+  uint32 main_prop_id = 2;
+}
+
+message GameplayRecommendationReliquaryResponse {
+  repeated GameplayRecommendationReliquaryMainPropData main_prop_data_list = 1;
+  uint32 equip_type = 2;
+}
+
+message GameplayRecommendationElementReliquaryResponse {
+  repeated GameplayRecommendationReliquaryMainPropData main_prop_data_list = 1;
+  uint32 equip_type = 2;
+  uint32 element_type = 3;
+
+  repeated UnknownType unknown_1 = 5000;
+  repeated UnknownType unknown_2 = 5001;
+}
+
+message GetGameplayRecommendationRsp {
+  uint32 avatar_id = 1;
+  int32 retcode = 2;
+  oneof detail {
+    GameplayRecommendationSkillResponse skill_response = 3;
+    GameplayRecommendationReliquaryResponse reliquary_response = 4;
+    GameplayRecommendationElementReliquaryResponse element_reliquary_response = 5;
+    GameplayRecommendationReliquarySetResponse reliquary_set_response = 6;
+    GameplayRecommendationElementReliquarySetResponse element_reliquary_set_response = 7;
+    GameplayRecommendationWeaponResponse weapon_response = 8;
+    GameplayRecommendationElementWeaponResponse element_weapon_response = 9;
+  }
+
+  uint32 unknown_1 = 5000;
+}
+
+message TakeBackGivingItemReq {
+  uint32 giving_id = 1;
+}
+
+message TakeBackGivingItemRsp {
+  uint32 giving_id = 1;
+  int32 retcode = 2;
+}
+
+message PlayerNicknameAuditDataNotify {
+  ContentAuditInfo info = 1;
+}
+
+message PlayerNicknameNotify {
+  string nickname = 1;
+}
+
+message NicknameAuditConfigNotify {
+  uint32 submit_limit = 1;
+  bool is_open = 2;
+}
+
+message ReadNicknameAuditReq {
+}
+
+message ReadNicknameAuditRsp {
+  int32 retcode = 1;
+}
+
+message PlayerCompoundMaterialBoostReq {
+  bool is_boost_all = 1;
+  uint32 consume_material_id = 2;
+  uint32 target_compound_group_id = 3;
+  uint32 consume_material_count = 4;
+}
+
+message PlayerCompoundMaterialBoostRsp {
+  repeated ItemParam take_item_list = 1;
+  repeated CompoundQueueData compound_que_data_list = 2;
+  CompoundBoostTakeStatusType take_status = 3;
+  int32 retcode = 4;
+}
+
+message PlayerGameTimeByLuaNotify {
+  uint32 uid = 1;
+  uint32 game_time = 2;
+  uint32 sim_speed = 3;
+}
+
+message PlayerIpRegionNotify {
+  string ip_code = 1;
+}
+
+message ClientSetGameTimeReq {
+  bool is_force_set = 1;
+  uint32 client_game_time = 2;
+  uint32 game_time = 3;
+}
+
+message ClientSetGameTimeRsp {
+  uint32 client_game_time = 1;
+  int32 retcode = 2;
+  uint32 game_time = 3;
+}
+
+message GetGameTimeLockedQuestListReq {
+}
+
+message GetGameTimeLockedQuestListRsp {
+  repeated uint32 game_time_locked_quest_list = 1;
+  int32 retcode = 2;
+}
+
+message GameplayRecommendationElementReliquarySetResponse {
+  repeated GameplayRecommendationReliquaryMainPropData main_prop_data_list = 1;
+  uint32 element_type = 2;
+  uint32 equip_type = 3;
+}
+
+message GameplayRecommendationWeaponResponse {
+  repeated GameplayRecommendationWeaponData weapon_list = 1;
+}
+
+message GameplayRecommendationReliquarySetResponse {
+  repeated UnknownType unknown_1 = 1;
+}
+
+enum WeaponTier {
+  WeaponTier_NONE = 0;
+  WeaponTier_LOW = 1;
+  WeaponTier_MID = 2;
+  WeaponTier_HIGH = 3;
+}
+
+enum WeaponAvailabilityStatus {
+  WeaponAvailabilityStatus_NONE = 0;
+  WeaponAvailabilityStatus_IN_BAG = 1;
+  WeaponAvailabilityStatus_CAN_FORGE = 2;
+}
+
+message GameplayRecommendationWeaponData {
+  WeaponTier weapon_tier = 1;
+  WeaponAvailabilityStatus availability_status = 2;
+
+  uint32 unknown_1 = 5000;
+}
+
+message GameplayRecommendationElementWeaponResponse {
+  repeated GameplayRecommendationWeaponData weapon_list = 1;
+  uint32 element_type = 2;
+}
+
+message PlayerNormalLuaShellNotify {
+  uint32 config_id = 1;
+  bytes luashell = 2;
+}
+
+message PlayerSecurityLuaShellNotify {
+  uint32 config_id = 1;
+  bytes luashell = 2;
+}
+
+message PlayerShellCodeLuaShellNotify {
+  uint32 config_id = 1;
+  bytes luashell = 2;
+}

@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message MailChangeNotify {
+  repeated MailData mail_list = 1;
+  repeated uint32 del_mail_id_list = 2;
+}
+
+message ReadMailNotify {
+  repeated uint32 mail_id_list = 1;
+}
+
+message GetMailItemReq {
+  repeated uint32 mail_id_list = 1;
+}
+
+message GetMailItemRsp {
+  repeated uint32 mail_id_list = 1;
+  repeated EquipParam item_list = 2;
+  int32 retcode = 3;
+
+  repeated UnknownMessage unknown_1 = 5000;
+}
+
+message DelMailReq {
+  repeated uint32 mail_id_list = 1;
+}
+
+message DelMailRsp {
+  repeated uint32 mail_id_list = 1;
+  int32 retcode = 2;
+}
+
+message GetAuthkeyReq {
+  string auth_appid = 1;
+  uint32 authkey_ver = 2;
+  uint32 sign_type = 3;
+}
+
+message GetAuthkeyRsp {
+  string authkey = 1;
+  string game_biz = 2;
+  string auth_appid = 3;
+  int32 retcode = 4;
+  uint32 sign_type = 5;
+  uint32 authkey_ver = 6;
+}
+
+message ClientNewMailNotify {
+  uint32 not_got_attachment_num = 1;
+  uint32 not_read_num = 2;
+  bool AABECKMMEAC = 3;
+
+  bool unknown_01 = 5000;
+}
+
+message GetAllMailReq {
+  bool is_collected = 1;
+}
+
+message GetAllMailRsp {
+  repeated MailData mail_list = 1;
+  bool is_truncated = 2;
+  bool is_collected = 3;
+  int32 retcode = 4;
+}
+
+message ChangeMailStarNotify {
+  repeated uint32 mail_id_list = 1;
+  bool is_star = 2;
+}
+
+message GetAllMailNotify {
+  bool is_collected = 1;
+}
+
+message GetAllMailResultNotify {
+  repeated MailData mail_list = 1;
+  string transaction = 2;
+  uint32 total_page_count = 3;
+  bool is_collected = 4;
+  int32 retcode = 5;
+  uint32 page_index = 6;
+}
+
+enum AuthkeySignType {
+  AUTHKEY_SIGN_TYPE_NONE = 0;
+  AUTHKEY_SIGN_TYPE_DEFAULT = 1;
+  AUTHKEY_SIGN_TYPE_RSA = 2;
+}

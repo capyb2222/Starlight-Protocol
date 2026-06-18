@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message CodexTypeData {
+  repeated bool have_viewed_list = 1;
+  map<uint32, uint32> weapon_max_promote_level_map = 2;
+  repeated uint32 codex_id_list = 3;
+  CodexType type = 4;
+}
+
+message CodexDataFullNotify {
+  repeated uint32 recent_viewed_pushtips_list = 1;
+  repeated CodexTypeData type_data_list = 2;
+  uint32 last_read_pushtips_codex_id = 3;
+  uint32 last_read_pushtips_type_id = 4;
+}
+
+message CodexDataUpdateNotify {
+  uint32 weapon_max_promote_level = 1;
+  uint32 id = 2;
+  CodexType type = 3;
+
+  bool unknown_1 = 5000;
+}
+
+message QueryCodexMonsterBeKilledNumReq {
+  repeated uint32 codex_id_list = 1;
+}
+
+message QueryCodexMonsterBeKilledNumRsp {
+  repeated uint32 be_killed_num_list = 1;
+  repeated uint32 be_captured_num_list = 2;
+  repeated uint32 codex_id_list = 3;
+  int32 retcode = 4;
+}
+
+message ViewCodexReq {
+  repeated CodexTypeData type_data_list = 1;
+}
+
+message ViewCodexRsp {
+  repeated uint32 push_tips_reward_list = 1;
+  repeated CodexTypeData type_data_list = 2;
+  repeated uint32 push_tips_read_list = 3;
+  repeated uint32 recent_viewed_pushtips_list = 4;
+  int32 retcode = 5;
+}
+
+message SetCodexPushtipsReadReq {
+  uint32 type_id = 1;
+  uint32 codex_id = 2;
+}
+
+message SetCodexPushtipsReadRsp {
+  int32 retcode = 1;
+  uint32 type_id = 2;
+  uint32 codex_id = 3;
+}

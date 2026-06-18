@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+message NormalUidOpNotify {
+  repeated uint32 param_uid_list = 1;
+  repeated uint32 param_list = 2;
+  uint32 duration = 3;
+  uint32 param_index = 4;
+}
+
+message ServerMessageNotify {
+  uint32 index = 1;
+}

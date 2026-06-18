@@ -1,0 +1,31 @@
+syntax = "proto3";
+
+message RegionalPlayVar {
+  uint32 type = 1;
+  float base_value = 2;
+  float value = 3;
+  float max_value = 4;
+}
+
+message RegionalPlayInfoNotify {
+  repeated RegionalPlayVar var_list = 1;
+  string play_name = 2;
+  bool is_enabled = 3;
+  bool is_in_region = 4;
+  uint32 play_type = 5;
+
+  uint32 unknown_01 = 5000;
+}
+
+message DeathZoneInfo {
+  uint32 id = 1;
+  bool is_open = 2;
+}
+
+message DeathZoneInfoNotify {
+  repeated DeathZoneInfo death_zone_info_list = 1;
+}
+
+message PlayerDeathZoneNotify {
+  uint32 cur_death_zone_id = 1;
+}

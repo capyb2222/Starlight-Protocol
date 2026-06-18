@@ -1,0 +1,122 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message ToTheMoonQueryPathReq {
+  enum FilterType {
+    FILTER_TYPE_ALL = 0;
+    FILTER_TYPE_AIR = 1;
+    FILTER_TYPE_WATER = 2;
+  }
+
+  enum OptionType {
+    OPTION_TYPE_NONE = 0;
+    OPTION_TYPE_NORMAL = 1;
+  }
+
+  enum AStarMethod {
+    A_STAR_METHOD_CLASSIC = 0;
+    A_STAR_METHOD_TENDENCY = 1;
+    A_STAR_METHOD_ADAPTIVE = 2;
+    A_STAR_METHOD_INFLECTION = 3;
+  }
+
+  Vector source_pos = 1;
+  Vector destination_pos = 2;
+  bool refined = 3;
+  bool use_full_neighbor = 4;
+  int32 fuzzy_range = 5;
+  FilterType filter_type = 6;
+  uint32 scene_id = 7;
+  int32 query_id = 8;
+  OptionType query_type = 9;
+  AStarMethod astar_method = 10;
+}
+
+message ToTheMoonQueryPathRsp {
+  enum PathStatusType {
+    PATH_STATUS_TYPE_FAIL = 0;
+    PATH_STATUS_TYPE_SUCC = 1;
+    PATH_STATUS_TYPE_PARTIAL = 2;
+  }
+
+  repeated int32 level = 1;
+  repeated Vector corners = 2;
+  repeated int64 index = 3;
+  int32 query_id = 4;
+  int32 retcode = 5;
+  PathStatusType query_status = 6;
+  repeated int64 index_list = 7;
+}
+
+message ToTheMoonPingNotify {
+}
+
+message ToTheMoonEnterSceneReq {
+  uint32 scene_id = 1;
+  uint32 version = 2;
+}
+
+message ToTheMoonEnterSceneRsp {
+  int32 retcode = 1;
+}
+
+message ToTheMoonObstacleInfo {
+  enum ShapeType {
+    SHAPE_TYPE_OBSTACLE_SHAPE_CAPSULE = 0;
+    SHAPE_TYPE_OBSTACLE_SHAPE_BOX = 1;
+  }
+
+  Vector half_extents = 1;
+  Vector center = 2;
+  MathQuaternion rotation = 3;
+  ShapeType type = 4;
+  int32 handle_id = 5;
+}
+
+message ToTheMoonAddObstacleReq {
+  ToTheMoonObstacleInfo obstacle = 1;
+  uint32 scene_id = 2;
+  int32 query_id = 3;
+  bool use_edge = 4;
+}
+
+message DynamicSVONode {
+  Vector refer_pos = 1;
+  int32 area = 2;
+  int64 index = 3;
+}
+
+message DynamicLayerNodes {
+  repeated DynamicSVONode nodes = 1;
+  int32 level = 2;
+}
+
+message DynamicNodes {
+  repeated DynamicLayerNodes nodes = 1;
+}
+
+message ToTheMoonAddObstacleRsp {
+  DynamicNodes dynamic_nodes = 1;
+  int32 retcode = 2;
+  int32 query_id = 3;
+}
+
+message ToTheMoonRemoveObstacleReq {
+  int32 query_id = 1;
+  int32 handle = 2;
+  uint32 scene_id = 3;
+}
+
+message ToTheMoonRemoveObstacleRsp {
+  DynamicNodes dynamic_nodes = 1;
+  int32 query_id = 2;
+  int32 retcode = 3;
+}
+
+message ToTheMoonObstaclesModifyNotify {
+  repeated int32 remove_obstacle_ids = 1;
+  repeated ToTheMoonObstacleInfo add_obstacles = 2;
+  bool use_edge = 3;
+  uint32 scene_id = 4;
+}

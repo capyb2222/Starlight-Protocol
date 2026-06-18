@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message RegionSearch {
+  uint32 region_search_id = 1;
+  uint32 progress = 2;
+  bool is_entered = 3;
+  RegionSearchState state = 4;
+}
+
+message RegionSearchInfo {
+  repeated RegionSearch region_search_list = 1;
+  uint32 id = 2;
+  bool is_entered = 3;
+}
+
+message RegionSearchNotify {
+  repeated RegionSearchInfo region_search_list = 1;
+  uint32 uid = 2;
+}
+
+message RegionSearchChangeRegionNotify {
+  enum RegionEvent {
+    REGION_EVENT_NONE = 0;
+    REGION_EVENT_ENTER = 1;
+    REGION_EVENT_LEAVE = 2;
+  }
+
+  uint32 region_id = 1;
+  RegionEvent event = 2;
+}
+
+message TakeRegionSearchRewardReq {
+  uint32 search_id = 1;
+  uint32 id = 2;
+}
+
+message TakeRegionSearchRewardRsp {
+  int32 retcode = 1;
+  uint32 search_id = 2;
+  uint32 id = 3;
+}
+
+message GetRegionSearchReq {
+}

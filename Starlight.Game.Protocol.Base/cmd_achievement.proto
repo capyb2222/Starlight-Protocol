@@ -1,0 +1,47 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message Achievement {
+  enum Status {
+    STATUS_INVALID = 0;
+    STATUS_UNFINISHED = 1;
+    STATUS_FINISHED = 2;
+    STATUS_REWARD_TAKEN = 3;
+  }
+
+  Status status = 1;
+  uint32 cur_progress = 2;
+  uint32 total_progress = 3;
+  uint32 id = 4;
+  uint32 finish_timestamp = 5;
+}
+
+message AchievementAllDataNotify {
+  repeated uint32 reward_taken_goal_id_list = 1;
+  repeated Achievement achievement_list = 2;
+}
+
+message AchievementUpdateNotify {
+  repeated Achievement achievement_list = 1;
+}
+
+message TakeAchievementRewardReq {
+  repeated uint32 id_list = 1;
+}
+
+message TakeAchievementRewardRsp {
+  repeated ItemParam item_list = 1;
+  repeated uint32 id_list = 2;
+  int32 retcode = 3;
+}
+
+message TakeAchievementGoalRewardReq {
+  repeated uint32 id_list = 1;
+}
+
+message TakeAchievementGoalRewardRsp {
+  repeated uint32 id_list = 1;
+  repeated ItemParam item_list = 2;
+  int32 retcode = 3;
+}

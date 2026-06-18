@@ -1,0 +1,140 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message CityReputationQuestInfo {
+  repeated uint32 taken_parent_quest_reward_list = 1;
+  repeated uint32 finished_parent_quest_list = 2;
+  bool is_open = 3;
+}
+
+message CityReputationRequestInfo {
+  message RequestInfo {
+    bool is_taken_reward = 1;
+    uint32 quest_id = 2;
+    uint32 request_id = 3;
+  }
+
+  repeated RequestInfo request_info_list = 1;
+  bool is_open = 2;
+}
+
+message CityReputationExploreInfo {
+  repeated uint32 taken_explore_reward_list = 1;
+  bool is_open = 2;
+  uint32 explore_percent = 3;
+}
+
+message CityReputationHuntInfo {
+  uint32 cur_week_finish_num = 1;
+  bool has_reward = 2;
+  bool is_open = 3;
+}
+
+message CityReputationInfo {
+  CityReputationExploreInfo explore_info = 1;
+  repeated uint32 taken_level_reward_list = 2;
+  CityReputationHuntInfo hunt_info = 3;
+  CityReputationQuestInfo quest_info = 4;
+  CityReputationRequestInfo request_info = 5;
+  uint32 level = 6;
+  uint32 next_refresh_time = 7;
+  uint32 total_accept_request_num = 8;
+  uint32 exp = 9;
+}
+
+message GetCityReputationInfoReq {
+  uint32 city_id = 1;
+}
+
+message GetCityReputationInfoRsp {
+  CityReputationInfo city_reputation_info = 1;
+  int32 retcode = 2;
+  uint32 city_id = 3;
+}
+
+message TakeCityReputationLevelRewardReq {
+  uint32 city_id = 1;
+  uint32 level = 2;
+}
+
+message TakeCityReputationLevelRewardRsp {
+  repeated ItemParam item_list = 1;
+  int32 retcode = 2;
+  uint32 city_id = 3;
+  uint32 level = 4;
+}
+
+message CityReputationLevelupNotify {
+  uint32 city_id = 1;
+  uint32 level = 2;
+}
+
+message TakeCityReputationParentQuestReq {
+  repeated uint32 parent_quest_list = 1;
+  uint32 city_id = 2;
+}
+
+message TakeCityReputationParentQuestRsp {
+  repeated uint32 parent_quest_list = 1;
+  repeated ItemParam item_list = 2;
+  int32 retcode = 3;
+  uint32 city_id = 4;
+}
+
+message AcceptCityReputationRequestReq {
+  uint32 city_id = 1;
+  uint32 request_id = 2;
+}
+
+message AcceptCityReputationRequestRsp {
+  uint32 request_id = 1;
+  int32 retcode = 2;
+  uint32 city_id = 3;
+}
+
+message CancelCityReputationRequestReq {
+  uint32 request_id = 1;
+  uint32 city_id = 2;
+}
+
+message CancelCityReputationRequestRsp {
+  int32 retcode = 1;
+  uint32 request_id = 2;
+  uint32 city_id = 3;
+}
+
+message GetCityReputationMapInfoReq {
+}
+
+message GetCityReputationMapInfoRsp {
+  repeated uint32 unlock_hunting_city_list = 1;
+  repeated uint32 reward_city_list = 2;
+  int32 retcode = 3;
+  bool is_new_request = 4;
+  bool is_new_hunting = 5;
+
+  repeated UnknownMessage unknown_2 = 5000;
+  bool unknown_1 = 5001;
+}
+
+message TakeCityReputationExploreRewardReq {
+  repeated uint32 explore_id_list = 1;
+  uint32 city_id = 2;
+}
+
+message TakeCityReputationExploreRewardRsp {
+  repeated ItemParam item_list = 1;
+  repeated uint32 explore_id_list = 2;
+  uint32 city_id = 3;
+  int32 retcode = 4;
+}
+
+message CityReputationSimpleInfo {
+  uint32 level = 1;
+  uint32 city_id = 2;
+}
+
+message CityReputationDataNotify {
+  repeated CityReputationSimpleInfo simple_info_list = 1;
+}

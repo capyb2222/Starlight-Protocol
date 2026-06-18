@@ -1,0 +1,95 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message HuntingPair {
+  uint32 refresh_id = 1;
+  uint32 monster_config_id = 2;
+}
+
+message TakeHuntingOfferReq {
+  HuntingPair hunting_pair = 1;
+  uint32 city_id = 2;
+}
+
+message TakeHuntingOfferRsp {
+  HuntingPair hunting_pair = 1;
+  int32 retcode = 2;
+  uint32 city_id = 3;
+}
+
+message HuntingOfferData {
+  HuntingPair hunting_pair = 1;
+  uint32 city_id = 2;
+  HuntingOfferState state = 3;
+}
+
+message GetCityHuntingOfferReq {
+  uint32 city_id = 1;
+}
+
+message GetCityHuntingOfferRsp {
+  HuntingPair ongoing_hunting_pair = 1;
+  repeated HuntingOfferData hunting_offer_list = 2;
+  uint32 next_refresh_time = 3;
+  uint32 city_id = 4;
+  int32 retcode = 5;
+  uint32 cur_week_finished_count = 6;
+}
+
+message GetHuntingOfferRewardReq {
+  HuntingPair hunting_pair = 1;
+  uint32 city_id = 2;
+}
+
+message GetHuntingOfferRewardRsp {
+  HuntingPair hunting_pair = 1;
+  int32 retcode = 2;
+  uint32 city_id = 3;
+}
+
+message HuntingStartNotify {
+  HuntingPair hunting_pair = 1;
+  Vector clue_position = 2;
+  bool is_final = 3;
+  uint32 fail_time = 4;
+}
+
+message HuntingRevealClueNotify {
+  HuntingPair hunting_pair = 1;
+  Vector clue_position = 2;
+  uint32 finished_group_id = 3;
+  uint32 finish_clue_count = 4;
+}
+
+message HuntingRevealFinalNotify {
+  Vector final_position = 1;
+  HuntingPair hunting_pair = 2;
+  uint32 finished_group_id = 3;
+}
+
+message HuntingSuccessNotify {
+  HuntingPair hunting_pair = 1;
+}
+
+message HuntingFailNotify {
+  HuntingPair hunting_pair = 1;
+}
+
+message HuntingOngoingNotify {
+  Vector next_position = 1;
+  HuntingPair hunting_pair = 2;
+  bool is_started = 3;
+  bool is_final = 4;
+  uint32 finish_clue_count = 5;
+  uint32 fail_time = 6;
+}
+
+message HuntingGiveUpReq {
+  HuntingPair hunting_pair = 1;
+}
+
+message HuntingGiveUpRsp {
+  HuntingPair hunting_pair = 1;
+  int32 retcode = 2;
+}

@@ -1,0 +1,885 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum GalleryStageType {
+  GALLERY_STAGE_TYPE_NONE = 0;
+  GALLERY_STAGE_TYPE_PRESTART = 1;
+  GALLERY_STAGE_TYPE_START = 2;
+}
+
+enum GalleryStopReason {
+  GALLERY_STOP_REASON_NONE = 0;
+  GALLERY_STOP_REASON_TIMEUP = 1;
+  GALLERY_STOP_REASON_CLIENT_INTERRUPT = 2;
+  GALLERY_STOP_REASON_LUA_INTERRUPT_SUCCESS = 3;
+  GALLERY_STOP_REASON_LUA_INTERRUPT_FAIL = 4;
+  GALLERY_STOP_REASON_OWNER_LEAVE_SCENE = 5;
+  GALLERY_STOP_REASON_PLAY_INIT_FAILED = 6;
+  GALLERY_STOP_REASON_OTHER_PLAYER_ENTER = 7;
+  GALLERY_STOP_REASON_AVATAR_DIE = 8;
+  GALLERY_STOP_REASON_FINISHED = 9;
+  GALLERY_STOP_REASON_FUNGUS_ALL_DIE = 10;
+  GALLERY_STOP_REASON_LIFE_COUNT_ZERO = 11;
+  GALLERY_STOP_REASON_ACTIVITY_CLOSED = 12;
+  GALLERY_STOP_REASON_LEAVE_REGION_FAIL = 13;
+  GALLERY_STOP_REASON_HEART_BLOOD_USED_OUT = 14;
+  GALLERY_STOP_REASON_GUARDIAN_STONE_DIE = 15;
+}
+
+enum GalleryStartSource {
+  GALLERY_START_SOURCE_BY_NONE = 0;
+  GALLERY_START_SOURCE_BY_MATCH = 1;
+  GALLERY_START_SOURCE_BY_DRAFT = 2;
+}
+
+enum SalvagePreventStopReason {
+  SALVAGE_PREVENT_STOP_REASON_NONE = 0;
+  SALVAGE_PREVENT_STOP_REASON_SUCCESS = 1;
+  SALVAGE_PREVENT_STOP_REASON_ARRIVAL = 2;
+  SALVAGE_PREVENT_STOP_REASON_INTERRUPT = 3;
+  SALVAGE_PREVENT_STOP_REASON_LEAVE = 4;
+  SALVAGE_PREVENT_STOP_REASON_FULL = 5;
+  SALVAGE_PREVENT_STOP_REASON_AWAY = 6;
+}
+
+enum SalvageEscortStopReason {
+  SALVAGE_ESCORT_STOP_REASON_NONE = 0;
+  SALVAGE_ESCORT_STOP_REASON_SUCCESS = 1;
+  SALVAGE_ESCORT_STOP_REASON_DUMP = 2;
+  SALVAGE_ESCORT_STOP_REASON_TIME = 3;
+  SALVAGE_ESCORT_STOP_REASON_INTERRUPT = 4;
+  SALVAGE_ESCORT_STOP_REASON_LEAVE = 5;
+  SALVAGE_ESCORT_STOP_REASON_FULL = 6;
+}
+
+enum IslandPartySailStage {
+  ISLAND_PARTY_SAIL_STAGE_NONE = 0;
+  ISLAND_PARTY_SAIL_STAGE_SAIL = 1;
+  ISLAND_PARTY_SAIL_STAGE_BATTLE = 2;
+}
+
+enum SceneGallerySandwormCannonSpecialEffectType {
+  SCENE_GALLERY_SANDWORM_CANNON_SPECIAL_EFFECT_TYPE_NONE_EFFECT = 0;
+  SCENE_GALLERY_SANDWORM_CANNON_SPECIAL_EFFECT_TYPE_WEAK_EFFECT = 1;
+  SCENE_GALLERY_SANDWORM_CANNON_SPECIAL_EFFECT_TYPE_STRONG_EFFECT = 2;
+}
+
+enum CustomGalleryScoreBoardType {
+  CUSTOM_GALLERY_SCORE_BOARD_TYPE_NORMAL = 0;
+  CUSTOM_GALLERY_SCORE_BOARD_TYPE_COUNTDOWN = 1;
+  CUSTOM_GALLERY_SCORE_BOARD_TYPE_TIMER = 2;
+}
+
+message GalleryFlowerStartParam {
+  uint32 target_score = 1;
+}
+
+message GalleryElectroherculesBattleStartParam {
+  uint32 difficulty = 1;
+}
+
+message GalleryStartNotify {
+  uint32 gallery_id = 1;
+  uint32 player_count = 2;
+  uint32 start_time = 3;
+  uint32 owner_uid = 4;
+  uint32 end_time = 5;
+  oneof detail {
+    GalleryFlowerStartParam flower_start_param = 6;
+    GalleryElectroherculesBattleStartParam electrohercules_start_param = 7;
+  }
+}
+
+message GalleryBalloonShootNotify {
+  uint32 gallery_id = 1;
+  int32 add_score = 2;
+  uint32 cur_score = 3;
+  uint32 trigger_entity_id = 4;
+  uint64 combo_disable_time = 5;
+  uint32 combo = 6;
+}
+
+message GalleryBalloonScoreNotify {
+  map<uint32, uint32> uid_score_map = 1;
+  uint32 gallery_id = 2;
+}
+
+message BalloonSettleInfo {
+  OnlinePlayerInfo player_info = 1;
+  uint32 final_score = 2;
+  uint32 max_combo = 3;
+  uint32 uid = 4;
+  uint32 shoot_count = 5;
+}
+
+message GalleryStopNotify {
+  uint32 gallery_id = 1;
+  GalleryStopReason reason = 2;
+}
+
+message FallSettleInfo {
+  OnlinePlayerInfo player_info = 1;
+  map<uint32, uint32> flower_ring_catch_count_map = 2;
+  uint32 catch_count = 3;
+  uint32 remain_time = 4;
+  uint32 uid = 5;
+  uint32 final_score = 6;
+}
+
+message GalleryFallCatchNotify {
+  map<uint32, uint32> ball_catch_count_map = 1;
+  uint32 time_cost = 2;
+  uint32 add_score = 3;
+  bool is_ground = 4;
+  uint32 gallery_id = 5;
+  uint32 cur_score = 6;
+}
+
+message FallPlayerBrief {
+  uint32 uid = 1;
+  bool is_ground = 2;
+  uint32 score = 3;
+}
+
+message GalleryFallScoreNotify {
+  map<uint32, FallPlayerBrief> uid_brief_map = 1;
+  uint32 gallery_id = 2;
+}
+
+message BalloonPlayerInfo {
+  uint32 uid = 1;
+  uint32 cur_score = 2;
+  uint32 combo_disable_time = 3;
+  uint32 combo = 4;
+}
+
+message FallPlayerInfo {
+  map<uint32, uint32> ball_catch_count_map = 1;
+  bool is_ground = 2;
+  uint32 cur_score = 3;
+  uint32 uid = 4;
+  uint32 time_cost = 5;
+}
+
+message SceneGalleryBalloonInfo {
+  map<uint32, BalloonPlayerInfo> scene_player_balloon_info_map = 1;
+  uint32 end_time = 2;
+}
+
+message SceneGalleryFallInfo {
+  map<uint32, FallPlayerInfo> scene_player_fall_info_map = 1;
+  uint32 end_time = 2;
+}
+
+message SceneGalleryFlowerInfo {
+  uint32 cur_score = 1;
+  uint32 target_score = 2;
+  uint32 end_time = 3;
+}
+
+message SceneGalleryBulletInfo {
+  map<uint32, uint32> hit_count_map = 1;
+  uint32 end_time = 2;
+}
+
+message SceneGalleryBrokenFloorInfo {
+  map<uint32, uint32> fall_count_map = 1;
+  uint32 end_time = 2;
+}
+
+message SceneGalleryHideAndSeekInfo {
+  repeated uint32 visible_uid_list = 1;
+  repeated uint32 caught_uid_list = 2;
+}
+
+message SceneGalleryBuoyantCombatInfo {
+  uint32 kill_special_monster_count = 1;
+  uint32 score = 2;
+  uint32 kill_monster_count = 3;
+}
+
+message SceneGalleryProgressInfo {
+  repeated uint32 progress_stage_list = 1;
+  string key = 2;
+  uint32 ui_form = 3;
+  uint32 progress = 4;
+}
+
+message SceneGalleryBounceConjuringInfo {
+  uint32 total_destroyed_machine_count = 1;
+  uint32 total_score = 2;
+}
+
+message SceneGalleryHandballInfo {
+  PlaceInfo ball_place_info = 1;
+  bool is_have_ball = 2;
+}
+
+message SceneGallerySumoInfo {
+  uint32 kill_normal_monster_num = 1;
+  uint32 kill_elite_monster_num = 2;
+  uint32 score = 3;
+}
+
+message SceneGallerySalvagePreventInfo {
+  uint32 monster_count = 1;
+}
+
+message SceneGallerySalvageEscortInfo {
+  uint32 monster_count = 1;
+  uint32 box_count = 2;
+  uint32 max_monster_count = 3;
+  uint32 max_box_count = 4;
+}
+
+message SceneGalleryCrystalLinkInfo {
+  uint32 score = 1;
+}
+
+message SceneGalleryIrodoriMasterInfo {
+  uint32 difficulty = 1;
+  uint32 level_id = 2;
+  bool is_cg_viewed = 3;
+}
+
+message SceneGalleryHomeBalloonInfo {
+  uint32 score = 1;
+}
+
+message SceneGalleryLuminanceStoneChallengeInfo {
+  uint32 clean_mud_count = 1;
+  uint32 score = 2;
+  uint32 kill_monster_count = 3;
+  uint32 kill_special_monster_count = 4;
+}
+
+message SceneGalleryHomeSeekFurnitureInfo {
+  map<uint32, uint32> player_score_map = 1;
+  uint32 cur_tide_duration_time = 2;
+  uint32 cur_tide_left_num = 3;
+  uint32 cur_tide_total_num = 4;
+}
+
+message SceneGalleryIslandPartyDownHillInfo {
+  uint32 total_kill_monster_count = 1;
+  GalleryStartSource start_source = 2;
+  uint32 max_kill_monster_count = 3;
+  uint32 coin = 4;
+}
+
+message SceneGallerySummerTimeV2BoatInfo {
+  uint32 param1 = 1;
+  uint32 used_time = 2;
+  uint32 param3 = 3;
+  uint32 param2 = 4;
+}
+
+message SceneGalleryIslandPartyRaftInfo {
+  uint32 raft_entity_id = 1;
+  uint32 coin = 2;
+  uint32 fuel = 3;
+  uint32 point_id = 4;
+  GalleryStartSource start_source = 5;
+  uint32 component = 6;
+}
+
+message SceneGalleryIslandPartySailInfo {
+  uint32 max_kill_progress = 1;
+  uint32 max_clean_progress = 2;
+  uint32 clean_progress = 3;
+  IslandPartySailStage stage = 4;
+  GalleryStartSource start_source = 5;
+  uint32 kill_progress = 6;
+  uint32 coin = 7;
+}
+
+message SceneGalleryInstableSprayBuffInfo {
+  uint64 buff_max_time = 1;
+  uint32 buff_id = 2;
+  uint64 buff_end_time = 3;
+}
+
+message SceneGalleryInstableSprayInfo {
+  repeated SceneGalleryInstableSprayBuffInfo buff_info_list = 1;
+  uint32 score = 2;
+}
+
+message SceneGalleryTreasureSeelieInfo {
+  uint32 progress = 1;
+  uint32 goal = 2;
+}
+
+message SceneGalleryWindFieldInfo {
+  uint32 challenge_timestamp = 1;
+  uint32 killed_monster_num = 2;
+  uint32 challenge_ball_max_count = 3;
+  uint32 challenge_ball_cur_count = 4;
+  uint32 coin_num = 5;
+  uint32 challenge_total_time = 6;
+  uint32 show_id = 7;
+  uint32 element_ball_num = 8;
+}
+
+message SceneGalleryFungusFighterTrainingInfo {
+  uint32 max_monster_count = 1;
+  uint32 killed_monster_count = 2;
+  uint32 rest_skill_count = 3;
+  uint32 max_skill_count = 4;
+  uint32 buff_start_time = 5;
+  uint32 buff_last_time = 6;
+  uint32 buff_id = 7;
+}
+
+message SceneGalleryFungusFighterCaptureInfo {
+  bool is_hide_progress = 1;
+}
+
+message SceneGalleryEffigyChallengeV2Info {
+  uint32 scene_start_time = 1;
+  uint32 total_target_kill_cnt = 2;
+  uint32 boss_violent_level = 3;
+  uint32 t_remain_use_time = 4;
+  uint32 killed_monster_cnt = 5;
+}
+
+message SceneGalleryCharAmusementInfo {
+  uint32 max_score = 1;
+  bool is_finish = 2;
+  bool is_last_level = 3;
+  bool is_success = 4;
+  uint32 cur_score = 5;
+}
+
+message SceneGalleryCoinCollectInfo {
+  uint32 coin_collect_num = 1;
+  uint32 coin_total_num = 2;
+}
+
+message SceneGalleryTeamChainInfo {
+  uint32 cur_total_score = 1;
+  uint32 total_target_kill_cnt = 2;
+  uint32 killed_monster_cnt = 3;
+  uint32 cur_gallery_idx = 4;
+  uint32 gallery_score_end_time = 5;
+}
+
+message SceneGalleryDuelHeartInfo {
+  uint32 difficulty = 1;
+}
+
+message LanV3BoatMultiPlayerData {
+  uint32 uid = 1;
+  uint32 accumulate_coin_num = 2;
+}
+
+message SceneGalleryLanV3BoatMultiInfo {
+  repeated LanV3BoatMultiPlayerData player_data = 1;
+}
+
+message SceneGalleryPacmanInfo {
+  uint32 killed_monster_num = 1;
+  uint32 coin_num = 2;
+  uint32 cur_score = 3;
+  uint32 start_time = 4;
+}
+
+message SceneGalleryFungusFighterV2Info {
+  message FungusInfo {
+    uint64 use_skill_time = 1;
+    bool is_alive = 2;
+    uint32 fungus_id = 3;
+  }
+
+  repeated FungusInfo fungus_info_list = 1;
+  string transaction = 2;
+  uint32 total_tower_count = 3;
+  uint64 KAOACLDKNEE = 4;
+  uint32 defeated_tower_count = 5;
+  float energy_point = 6;
+}
+
+message SceneGalleryAkaFesArchaeologyInfo {
+  uint32 total_count = 1;
+  uint32 found_count = 2;
+}
+
+message SceneGalleryAkaFesRhythmInfo {
+  string transaction = 1;
+  bool is_adjust = 2;
+}
+
+message SceneGallerySandwormInfo {
+  bool is_sandworm_appear = 1;
+  SceneGallerySandwormCannonSpecialEffectType special_effect_type = 2;
+  uint32 energy = 3;
+  uint32 max_energy = 4;
+}
+
+message SceneGallerySorushTrialPhotoMatchInfo {
+  bool is_change_stage = 1;
+  bool is_hide_time_end = 2;
+}
+
+message SceneGallerySorushTrialHitmanInfo {
+  uint64 trans_no = 1;
+}
+
+message SceneGalleryJourneyDiceInfo {
+  repeated uint32 dice_list = 1;
+  uint32 kill_normal_monster_num = 2;
+  uint32 kill_elite_monster_num = 3;
+  uint32 score = 4;
+}
+
+message CustomGalleryProgressInfo {
+  repeated string score_board_list = 1;
+  uint32 progress_id = 2;
+  uint32 show_state = 3;
+}
+
+message CustomGalleryNormalScoreBoard {
+}
+
+message CustomGalleryCountdownScoreBoard {
+  uint32 start_time = 1;
+  int32 passed_time = 2;
+  bool is_paused = 3;
+}
+
+message CustomGalleryTimerScoreBoard {
+  uint32 start_time = 1;
+  int32 passed_time = 2;
+  bool is_paused = 3;
+}
+
+message CustomGalleryScoreBoardInfo {
+  string name = 1;
+  repeated uint32 progress_id_list = 2;
+  uint32 current_score = 3;
+  CustomGalleryScoreBoardType type = 4;
+  uint32 target_score = 5;
+  oneof detail {
+    CustomGalleryNormalScoreBoard normal = 6;
+    CustomGalleryCountdownScoreBoard countdown = 7;
+    CustomGalleryTimerScoreBoard timer = 8;
+  }
+}
+
+message CustomGalleryInfo {
+  repeated CustomGalleryScoreBoardInfo score_board_list = 1;
+  repeated CustomGalleryProgressInfo progress_list = 2;
+  repeated uint32 modified_progress_id_list = 3;
+  bool is_need_update = 4;
+}
+
+message SceneGalleryInfo {
+  CustomGalleryInfo custom_gallery_info = 1;
+  repeated SceneGalleryProgressInfo progress_info_list = 2;
+  uint32 gallery_id = 3;
+  uint32 player_count = 4;
+  GalleryStageType stage = 5;
+  uint32 end_time = 6;
+  uint32 owner_uid = 7;
+  uint32 pre_start_end_time = 8;
+  uint32 start_time = 9;
+  oneof info {
+    SceneGalleryBalloonInfo balloon_info = 10;
+    SceneGalleryFallInfo fall_info = 11;
+    SceneGalleryFlowerInfo flower_info = 12;
+    SceneGalleryBulletInfo bullet_info = 13;
+    SceneGalleryBrokenFloorInfo broken_floor_info = 14;
+    SceneGalleryHideAndSeekInfo hide_and_seek_info = 15;
+    SceneGalleryBuoyantCombatInfo buoyant_combat_info = 16;
+    SceneGalleryBounceConjuringInfo bounce_conjuring_info = 17;
+    SceneGalleryHandballInfo handball_info = 18;
+    SceneGallerySumoInfo sumo_info = 19;
+    SceneGallerySalvagePreventInfo salvage_prevent_info = 20;
+    SceneGallerySalvageEscortInfo salvage_escort_info = 21;
+    SceneGalleryHomeBalloonInfo home_balloon_info = 22;
+    SceneGalleryCrystalLinkInfo crystal_link_info = 23;
+    SceneGalleryIrodoriMasterInfo irodori_master_info = 24;
+    SceneGalleryLuminanceStoneChallengeInfo luminance_stone_challenge_info = 25;
+    SceneGalleryHomeSeekFurnitureInfo home_seek_furniture_info = 26;
+    SceneGalleryIslandPartyDownHillInfo island_party_down_hill_info = 27;
+    SceneGallerySummerTimeV2BoatInfo summer_time_v2_boat_info = 28;
+    SceneGalleryIslandPartyRaftInfo island_party_raft_info = 29;
+    SceneGalleryIslandPartySailInfo island_party_sail_info = 30;
+    SceneGalleryInstableSprayInfo instable_spray_info = 31;
+    SceneGalleryMuqadasPotionInfo muqadas_potion_info = 32;
+    SceneGalleryTreasureSeelieInfo treasure_seelie_info = 33;
+    SceneGalleryVintageHuntingInfo vintage_hunting_info = 34;
+    SceneGalleryWindFieldInfo wind_field_info = 35;
+    SceneGalleryFungusFighterTrainingInfo fungus_fighter_training_info = 36;
+    SceneGalleryEffigyChallengeV2Info effigy_challenge_info = 37;
+    SceneGalleryFungusFighterCaptureInfo fungus_fighter_capture_info = 38;
+    SceneGalleryCharAmusementInfo char_amusement_info = 39;
+    SceneGalleryCoinCollectInfo coin_collect_info = 40;
+    SceneGalleryTeamChainInfo team_chain_info = 41;
+    SceneGalleryDuelHeartInfo duel_heart_info = 42;
+    SceneGalleryLanV3BoatMultiInfo boat_multi_info = 43;
+    SceneGalleryPacmanInfo pacman_info = 44;
+    SceneGalleryFungusFighterV2Info fungus_fighter_v2_info = 45;
+    SceneGalleryAkaFesArchaeologyInfo aka_fes_archaeology_info = 46;
+    SceneGallerySandwormInfo sandworm_info = 47;
+    SceneGallerySorushTrialPhotoMatchInfo sorush_trial_photo_match_info = 48;
+    SceneGallerySorushTrialHitmanInfo sorush_trial_hitman_info = 49;
+    SceneGalleryAkaFesRhythmInfo aka_fes_rhythm_info = 50;
+    SceneGalleryJourneyDiceInfo journey_dice_info = 51;
+    SceneGalleryBrickBreakerInfo brick_breaker_info = 52;
+  }
+}
+
+message GetAllSceneGalleryInfoReq {
+}
+
+message GetAllSceneGalleryInfoRsp {
+  repeated SceneGalleryInfo gallery_info_list = 1;
+  int32 retcode = 2;
+}
+
+message GalleryFlowerCatchNotify {
+  uint32 add_score = 1;
+  uint32 cur_score = 2;
+  uint32 gallery_id = 3;
+}
+
+message GalleryPreStartNotify {
+  uint32 pre_start_end_time = 1;
+  uint32 gallery_id = 2;
+}
+
+message GalleryBulletHitNotify {
+  uint32 gallery_id = 1;
+  uint32 hit_count = 2;
+}
+
+message GalleryBrokenFloorFallNotify {
+  uint32 gallery_id = 1;
+  uint32 fall_count = 2;
+}
+
+message InterruptGalleryReq {
+  uint32 gallery_id = 1;
+}
+
+message InterruptGalleryRsp {
+  uint32 gallery_id = 1;
+  int32 retcode = 2;
+}
+
+message SceneGalleryInfoNotify {
+  SceneGalleryInfo gallery_info = 1;
+}
+
+message BuoyantCombatGallerySettleInfo {
+  uint32 kill_monster_count = 1;
+  uint32 kill_special_monster_count = 2;
+  uint32 final_score = 3;
+  uint32 gallery_level = 4;
+  uint32 gallery_id = 5;
+  uint32 kill_target_count = 6;
+  uint32 gallery_multiple = 7;
+}
+
+message BounceConjuringGallerySettleInfo {
+  map<uint32, uint32> gadget_count_map = 1;
+  OnlinePlayerInfo player_info = 2;
+  repeated ExhibitionDisplayInfo card_list = 3;
+  uint32 perfect_hit_count = 4;
+  float damage = 5;
+  uint32 fever_count = 6;
+  uint32 normal_hit_count = 7;
+  uint32 destroyed_machine_count = 8;
+  uint32 score = 9;
+}
+
+message GalleryBounceConjuringHitNotify {
+  bool is_perfect = 1;
+  uint32 add_score = 2;
+  uint32 gallery_id = 3;
+}
+
+message GallerySumoKillMonsterNotify {
+  uint32 score = 1;
+  uint32 gallery_id = 2;
+  uint32 kill_elite_monster_num = 3;
+  uint32 kill_normal_monster_num = 4;
+}
+
+message GalleryCrystalLinkKillMonsterNotify {
+  uint32 gallery_id = 1;
+  uint32 score = 2;
+}
+
+message GalleryCrystalLinkBuffInfoNotify {
+  bool is_buff_valid = 1;
+  uint32 gallery_id = 2;
+  uint32 buff_id = 3;
+}
+
+message FishInfo {
+  uint32 free_count = 1;
+  uint32 into_bag_count = 2;
+}
+
+message FishingScore {
+  bool is_new_record = 1;
+  uint32 fishing_score = 2;
+}
+
+message FishingGallerySettleInfo {
+  map<uint32, FishInfo> fish_map = 1;
+  repeated FishingScore fishing_score_list = 2;
+}
+
+message RacingGallerySettleInfo {
+  uint32 winner_uid = 1;
+  uint32 use_time = 2;
+  GalleryStopReason reason = 3;
+}
+
+message SalvagePreventGallerySettleInfo {
+  uint32 monster_count = 1;
+  uint32 time_remain = 2;
+  SalvagePreventStopReason reason = 3;
+  uint32 final_score = 4;
+}
+
+message SalvageEscortGallerySettleInfo {
+  uint32 time_remain = 1;
+  SalvageEscortStopReason reason = 2;
+}
+
+message BalloonGallerySettleInfo {
+  uint32 score = 1;
+  uint32 owner_uid = 2;
+  uint32 hit_count = 3;
+  GalleryStopReason reason = 4;
+}
+
+message IrodoriMasterGallerySettleInfo {
+  GalleryStopReason reason = 1;
+  uint32 difficult = 2;
+  uint32 finish_time = 3;
+  uint32 level_id = 4;
+  bool is_finish = 5;
+}
+
+message LuminanceStoneChallengeGallerySettleInfo {
+  uint32 kill_monster_count = 1;
+  uint32 final_score = 2;
+  uint32 kill_special_monster_count = 3;
+  GalleryStopReason reason = 4;
+  uint32 clean_mud_count = 5;
+  uint32 gallery_id = 6;
+}
+
+message HomeGalleryInPlayingNotify {
+  uint32 gallery_id = 1;
+}
+
+message SummerTimeV2BoatGallerySettleInfo {
+  uint32 param3 = 1;
+  uint32 param1 = 2;
+  uint32 gallery_id = 3;
+  uint32 param2 = 4;
+  uint32 used_time = 5;
+  GalleryStopReason reason = 6;
+}
+
+message GalleryIslandPartyDownHillInfoNotify {
+  uint32 coin = 1;
+  uint32 total_kill_monster_count = 2;
+  uint32 gallery_id = 3;
+}
+
+message IslandPartyRaftInfoNotify {
+  uint32 component = 1;
+  uint32 fuel = 2;
+  uint32 point_id = 3;
+  uint32 coin = 4;
+}
+
+message IslandPartySailInfoNotify {
+  uint32 progress = 1;
+  uint32 kill_monster_count = 2;
+  IslandPartySailStage stage = 3;
+  uint32 coin = 4;
+}
+
+message IslandPartyGallerySettleInfo {
+  repeated ExhibitionDisplayInfo card_list = 1;
+  OnlinePlayerInfo player_info = 2;
+}
+
+message BackRebornGalleryReq {
+  uint32 gallery_id = 1;
+}
+
+message BackRebornGalleryRsp {
+  uint32 gallery_id = 1;
+  int32 retcode = 2;
+}
+
+message GalleryWillStartCountdownNotify {
+  uint32 end_time = 1;
+  uint32 gallery_id = 2;
+  bool is_end = 3;
+  GalleryStartSource start_source = 4;
+}
+
+message InstableSprayGalleryInfoNotify {
+  uint32 score = 1;
+}
+
+message SceneGalleryMuqadasPotionInfo {
+  uint32 skill_energy = 1;
+  uint32 capture_weakness_count = 2;
+  uint32 score = 3;
+  uint32 skill_use_limit = 4;
+}
+
+message VintageHuntingFirstStageInfo {
+  uint32 elite_cnt = 1;
+  uint32 brutal_cnt = 2;
+  uint32 score = 3;
+  uint32 timid_cnt = 4;
+}
+
+message VintageHuntingSecondStageInfo {
+  uint32 capture_animal_num = 1;
+  uint32 total_num = 2;
+  uint32 left_num = 3;
+}
+
+message VintageHuntingThirdStageInfo {
+}
+
+message SceneGalleryVintageHuntingInfo {
+  uint32 stage_id = 1;
+  oneof info {
+    VintageHuntingFirstStageInfo first_stage_info = 2;
+    VintageHuntingSecondStageInfo second_stage_info = 3;
+    VintageHuntingThirdStageInfo third_stage_info = 4;
+  }
+}
+
+message WindFieldGalleryInfoNotify {
+  uint32 challenge_total_time = 1;
+  uint32 challenge_ball_max_count = 2;
+  uint32 show_id = 3;
+  uint32 coin_num = 4;
+  uint32 challenge_ball_cur_count = 5;
+  uint32 element_ball_num = 6;
+  uint32 killed_monster_num = 7;
+  uint32 challenge_timestamp = 8;
+}
+
+message WindFieldGalleryChallengeInfoNotify {
+  uint32 challenge_total_time = 1;
+  uint32 challenge_ball_cur_count = 2;
+  uint32 show_id = 3;
+  bool is_success = 4;
+  bool is_start = 5;
+  uint32 challenge_ball_max_count = 6;
+  uint32 challenge_timestamp = 7;
+}
+
+message FungusFighterTrainingInfoNotify {
+  uint32 buff_id = 1;
+  uint32 max_monster_count = 2;
+  uint32 buff_last_time = 3;
+  uint32 max_skill_count = 4;
+  uint32 killed_monster_count = 5;
+  uint32 rest_skill_count = 6;
+  uint32 buff_start_time = 7;
+}
+
+message FungusCaptureSettleNotify {
+  bool is_success = 1;
+}
+
+message HideAndSeekPlayerCapturedNotify {
+  uint32 ghost_skill_id = 1;
+}
+
+message CoinCollectGallerySettleNotify {
+  uint32 multistage_play_index = 1;
+  bool is_new_record = 2;
+  uint32 level_id = 3;
+  uint32 coin_collect_num = 4;
+  uint32 coin_collect_time = 5;
+  uint32 coin_total_num = 6;
+}
+
+message CustomGalleryScoreBoardUpdateNotify {
+  CustomGalleryScoreBoardInfo score_board = 1;
+  uint32 gallery_id = 2;
+}
+
+message CustomGalleryProgressUpdateNotify {
+  CustomGalleryProgressInfo progress = 1;
+  uint32 gallery_id = 2;
+}
+
+message CustomGalleryTargetNotify {
+  uint32 gallery_id = 1;
+  uint32 target_id = 2;
+}
+
+message GalleryInitNotify {
+  uint32 gallery_id = 1;
+}
+
+message GalleryEndTimeChangeNotify {
+  uint32 gallery_id = 1;
+  uint32 end_time = 2;
+}
+
+message SorushTrialRaceGallerySettleNotify {
+  uint32 gallery_id = 1;
+  uint32 total_coin_count = 2;
+  uint32 pick_up_coin_count = 3;
+  bool is_max_score = 4;
+  bool is_success = 5;
+  uint32 rest_time = 6;
+  uint32 score = 7;
+}
+
+message SorushTrialHitmanGallerySettleNotify {
+  uint32 gallery_id = 1;
+  bool is_success = 2;
+  uint32 hit_count = 3;
+}
+
+message SorushTrialPhotoMatchGallerySettleNotify {
+  bool is_success = 1;
+  uint32 gallery_id = 2;
+}
+
+message ElectroherculesStartParam {
+  uint32 difficulty = 1;
+}
+
+message SceneGalleryInstaleSprayInfo {
+  repeated SceneGalleryInstableSprayBuffInfo buff_info_list = 1;
+  uint32 score = 2;
+}
+
+message SceneGalleryBrickBreakerInfo {
+  uint32 score = 1;
+  uint32 life_count = 2;
+  uint32 fever = 3;
+  uint32 combo = 4;
+}
+
+message PhotoGallerySettleInfo {
+  GalleryStopReason reason = 1;
+}
+
+message FungusFighterTrainingSettleInfo {
+  uint32 used_time = 1;
+  GalleryStopReason reason = 2;
+  string transaction = 3;
+}

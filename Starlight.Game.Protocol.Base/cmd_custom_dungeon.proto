@@ -1,0 +1,279 @@
+syntax = "proto3";
+
+import "cmd_social.proto";
+import "define.proto";
+
+enum EnterCustomDungeonType {
+  ENTER_CUSTOM_DUNGEON_TYPE_NONE = 0;
+  ENTER_CUSTOM_DUNGEON_TYPE_EDIT = 1;
+  ENTER_CUSTOM_DUNGEON_TYPE_PLAY = 2;
+  ENTER_CUSTOM_DUNGEON_TYPE_OFFICIAL = 3;
+}
+
+enum CustomDungeonState {
+  CUSTOM_DUNGEON_STATE_EDIT = 0;
+  CUSTOM_DUNGEON_STATE_SELF_PASS = 1;
+  CUSTOM_DUNGEON_STATE_PUBLISHED = 2;
+}
+
+enum CustomDungeonBanType {
+  CUSTOM_DUNGEON_BAN_TYPE_NONE = 0;
+  CUSTOM_DUNGEON_BAN_TYPE_LAYOUT = 1;
+}
+
+enum TryCustomDungeonType {
+  TRY_CUSTOM_DUNGEON_TYPE_NONE = 0;
+  TRY_CUSTOM_DUNGEON_TYPE_ROOM = 1;
+  TRY_CUSTOM_DUNGEON_TYPE_ALL = 2;
+  TRY_CUSTOM_DUNGEON_TYPE_OFFICIAL_PLAY = 3;
+}
+
+message CustomDungeonBlock {
+  Vector rot = 1;
+  Vector pos = 2;
+  uint32 block_id = 3;
+  uint32 guid = 4;
+}
+
+message CustomDungeonRoom {
+  repeated CustomDungeonBlock block_list = 1;
+  uint32 room_id = 2;
+}
+
+message CustomDungeonSetting {
+  repeated uint32 open_room_list = 1;
+  uint32 start_room_id = 2;
+  uint32 life_num = 3;
+  uint32 coin_limit = 4;
+  bool is_forbid_skill = 5;
+  bool is_arrive_finish = 6;
+  uint32 time_limit = 7;
+}
+
+message CustomDungeon {
+  repeated CustomDungeonRoom room_list = 1;
+  CustomDungeonSetting setting = 2;
+  uint64 dungeon_guid = 3;
+  uint32 dungeon_id = 4;
+}
+
+message EnterCustomDungeonReq {
+  uint64 dungeon_guid = 1;
+  uint32 dungeon_id = 2;
+  EnterCustomDungeonType enter_type = 3;
+}
+
+message EnterCustomDungeonRsp {
+  CustomDungeon custom_dungeon = 1;
+  map<uint32, uint32> room_cost_map = 2;
+  EnterCustomDungeonType enter_type = 3;
+  int32 retcode = 4;
+}
+
+message SaveCustomDungeonRoomReq {
+  CustomDungeonSetting setting = 1;
+  CustomDungeonRoom custom_dungeon_room = 2;
+  bool is_update_setting = 3;
+}
+
+message SaveCustomDungeonRoomRsp {
+  repeated CustomDungeonBlock error_block_list = 1;
+  uint32 room_id = 2;
+  int32 retcode = 3;
+}
+
+message CustomDungeonAbstract {
+  map<uint32, uint32> brick_statistics_map = 1;
+  uint32 total_coin_num = 2;
+  uint32 first_publish_time = 3;
+  uint32 last_publish_time = 4;
+  uint32 finish_room_id = 5;
+}
+
+message CustomDungeonSocial {
+  uint32 like_num = 1;
+  uint32 win_num = 2;
+  uint32 store_num = 3;
+  uint32 play_num = 4;
+}
+
+message CustomDungeonBrief {
+  repeated uint32 tag_list = 1;
+  CustomDungeonSetting setting = 2;
+  CustomDungeonAbstract abstract = 3;
+  CustomDungeonSocial social = 4;
+  uint32 dungeon_id = 5;
+  CustomDungeonState state = 6;
+  bool is_psn_platform = 7;
+  uint32 battle_min_cost_time = 8;
+  uint32 last_save_time = 9;
+  uint64 dungeon_guid = 10;
+}
+
+message OtherCustomDungeonBrief {
+  CustomDungeonSetting setting = 1;
+  SocialDetail creator_detail = 2;
+  CustomDungeonAbstract abstract = 3;
+  repeated uint32 tag_list = 4;
+  CustomDungeonSocial social = 5;
+  uint32 dungeon_id = 6;
+  bool is_psn_platform = 7;
+  bool is_stored = 8;
+  bool is_adventure_dungeon = 9;
+  uint64 dungeon_guid = 10;
+  uint32 battle_min_cost_time = 11;
+}
+
+message CustomDungeonBanInfo {
+  uint64 dungeon_guid = 1;
+  uint32 expire_time = 2;
+  CustomDungeonBanType ban_type = 3;
+}
+
+message ChangeCustomDungeonRoomReq {
+  uint32 room_id = 1;
+}
+
+message ChangeCustomDungeonRoomRsp {
+  uint32 room_id = 1;
+  int32 retcode = 2;
+}
+
+message RemoveCustomDungeonReq {
+  uint64 dungeon_guid = 1;
+}
+
+message RemoveCustomDungeonRsp {
+  uint64 dungeon_guid = 1;
+  int32 retcode = 2;
+}
+
+message TryCustomDungeonReq {
+  uint32 room_id = 1;
+}
+
+message TryCustomDungeonRsp {
+  uint32 room_id = 1;
+  int32 retcode = 2;
+}
+
+message PublishCustomDungeonReq {
+  repeated uint32 tag_list = 1;
+  uint64 dungeon_guid = 2;
+}
+
+message PublishCustomDungeonRsp {
+  int32 retcode = 1;
+}
+
+message ExitCustomDungeonTryReq {
+}
+
+message ExitCustomDungeonTryRsp {
+  int32 retcode = 1;
+}
+
+message CustomDungeonUpdateNotify {
+  CustomDungeonBrief dungeon_brief = 1;
+}
+
+message GetRecommendCustomDungeonReq {
+  bool is_refresh = 1;
+}
+
+message GetRecommendCustomDungeonRsp {
+  repeated OtherCustomDungeonBrief custom_dungeon_list = 1;
+  int32 retcode = 2;
+}
+
+message GetStoreCustomDungeonReq {
+}
+
+message GetStoreCustomDungeonRsp {
+  repeated OtherCustomDungeonBrief custom_dungeon_list = 1;
+  int32 retcode = 2;
+}
+
+message SearchCustomDungeonReq {
+  string dungeon_code = 1;
+}
+
+message SearchCustomDungeonRsp {
+  OtherCustomDungeonBrief custom_dungeon_brief = 1;
+  int32 retcode = 2;
+}
+
+message StoreCustomDungeonReq {
+  bool is_cancel_store = 1;
+  uint64 dungeon_guid = 2;
+}
+
+message StoreCustomDungeonRsp {
+  int32 retcode = 1;
+}
+
+message LikeCustomDungeonReq {
+  bool is_cancel_like = 1;
+  uint64 dungeon_guid = 2;
+}
+
+message LikeCustomDungeonRsp {
+  int32 retcode = 1;
+}
+
+message GetCustomDungeonReq {
+}
+
+message GetCustomDungeonRsp {
+  CustomDungeonBanInfo ban_info = 1;
+  repeated CustomDungeonBrief brief_list = 2;
+  int32 retcode = 3;
+}
+
+message CustomDungeonRecoverNotify {
+  CustomDungeon custom_dungeon = 1;
+  repeated uint32 official_black_coin_list = 2;
+  EnterCustomDungeonType enter_type = 3;
+  TryCustomDungeonType try_type = 4;
+}
+
+message BackPlayCustomDungeonOfficialReq {
+  uint32 room_id = 1;
+}
+
+message BackPlayCustomDungeonOfficialRsp {
+  int32 retcode = 1;
+}
+
+message CustomDungeonOfficialNotify {
+  repeated uint32 official_black_coin_list = 1;
+  TryCustomDungeonType try_type = 2;
+  EnterCustomDungeonType enter_type = 3;
+}
+
+message ReplayCustomDungeonReq {
+}
+
+message ReplayCustomDungeonRsp {
+  int32 retcode = 1;
+}
+
+message CustomDungeonBattleRecordNotify {
+  uint64 dungeon_guid = 1;
+  uint32 min_cost_time = 2;
+}
+
+message OutStuckCustomDungeonReq {
+}
+
+message OutStuckCustomDungeonRsp {
+  int32 retcode = 1;
+}
+
+message CustomDungeonVerify {
+  uint64 dungeon_guid = 1;
+  uint32 uid = 2;
+  uint32 timestamp = 3;
+  string region = 4;
+  uint32 lang = 5;
+}

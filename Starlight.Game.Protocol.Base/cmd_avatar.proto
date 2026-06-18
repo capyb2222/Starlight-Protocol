@@ -1,0 +1,436 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message AvatarAddNotify {
+  AvatarInfo avatar = 1;
+  bool is_in_team = 2;
+}
+
+message AvatarDelNotify {
+  repeated uint64 avatar_guid_list = 1;
+}
+
+message AvatarTeam {
+  repeated uint64 avatar_guid_list = 1;
+  string team_name = 2;
+}
+
+message SetUpAvatarTeamReq {
+  repeated uint64 avatar_team_guid_list = 1;
+  uint64 cur_avatar_guid = 2;
+  uint32 team_id = 3;
+}
+
+message SetUpAvatarTeamRsp {
+  repeated uint64 avatar_team_guid_list = 1;
+  uint64 cur_avatar_guid = 2;
+  int32 retcode = 3;
+  uint32 team_id = 4;
+}
+
+message ChooseCurAvatarTeamReq {
+  uint32 team_id = 1;
+}
+
+message ChooseCurAvatarTeamRsp {
+  uint32 cur_team_id = 1;
+  int32 retcode = 2;
+}
+
+message ChangeAvatarReq {
+  Vector move_pos = 1;
+  uint32 skill_id = 2;
+  bool is_move = 3;
+  uint64 guid = 4;
+}
+
+message ChangeAvatarRsp {
+  int32 retcode = 1;
+  uint32 skill_id = 2;
+  uint64 cur_guid = 3;
+}
+
+message AvatarPromoteReq {
+  uint64 guid = 1;
+}
+
+message AvatarPromoteRsp {
+  int32 retcode = 1;
+  uint64 guid = 2;
+}
+
+message SpringUseReq {
+  uint64 guid = 1;
+}
+
+message SpringUseRsp {
+  int32 retcode = 1;
+  uint64 guid = 2;
+}
+
+message RefreshBackgroundAvatarReq {
+}
+
+message RefreshBackgroundAvatarRsp {
+  map<uint64, uint32> hp_full_time_map = 1;
+  int32 retcode = 2;
+}
+
+message AvatarTeamUpdateNotify {
+  map<uint32, AvatarTeam> avatar_team_map = 1;
+  repeated uint64 temp_avatar_guid_list = 2;
+}
+
+message AvatarDataNotify {
+  repeated uint32 owned_costume_list = 1;
+  repeated uint64 temp_avatar_guid_list = 2;
+  repeated AvatarInfo avatar_list = 3;
+  repeated uint32 owned_flycloak_list = 4;
+  repeated uint32 backup_avatar_team_order_list = 5;
+  repeated AvatarRenameInfo avatar_rename_list = 6;
+  map<uint32, AvatarTeam> avatar_team_map = 7;
+  uint32 cur_avatar_team_id = 8;
+  uint64 choose_avatar_guid = 9;
+  repeated uint32 owned_trails_list = 10;
+}
+
+message AvatarUpgradeReq {
+  uint32 count = 1;
+  uint32 item_id = 2;
+  uint64 avatar_guid = 3;
+}
+
+message AvatarUpgradeRsp {
+  map<uint32, float> cur_fight_prop_map = 1;
+  map<uint32, float> old_fight_prop_map = 2;
+  uint64 avatar_guid = 3;
+  uint32 cur_level = 4;
+  uint32 old_level = 5;
+  int32 retcode = 6;
+}
+
+message AvatarDieAnimationEndReq {
+  Vector reborn_pos = 1;
+  uint64 die_guid = 2;
+  uint32 skill_id = 3;
+}
+
+message AvatarDieAnimationEndRsp {
+  uint64 die_guid = 1;
+  uint32 skill_id = 2;
+  int32 retcode = 3;
+}
+
+message AvatarChangeElementTypeReq {
+  uint32 area_id = 1;
+  uint32 scene_id = 2;
+}
+
+message AvatarChangeElementTypeRsp {
+  int32 retcode = 1;
+}
+
+message AvatarFetterDataNotify {
+  map<uint64, AvatarFetterInfo> fetter_info_map = 1;
+}
+
+message AvatarExpeditionDataNotify {
+  map<uint64, AvatarExpeditionInfo> expedition_info_map = 1;
+}
+
+message AvatarExpeditionAllDataReq {
+}
+
+message AvatarExpeditionAllDataRsp {
+  repeated uint32 open_expedition_list = 1;
+  map<uint64, AvatarExpeditionInfo> expedition_info_map = 2;
+  int32 retcode = 3;
+  uint32 expedition_count_limit = 4;
+}
+
+message AvatarExpeditionStartReq {
+  uint64 avatar_guid = 1;
+  uint32 exp_id = 2;
+  uint32 hour_time = 3;
+}
+
+message AvatarExpeditionStartRsp {
+  map<uint64, AvatarExpeditionInfo> expedition_info_map = 1;
+  int32 retcode = 2;
+  repeated AvatarExpeditionBasicInfo basic_info_list = 3;
+
+  repeated int32 unknown_01 = 5000;
+}
+
+message AvatarExpeditionCallBackReq {
+  repeated uint64 avatar_guid = 1;
+}
+
+message AvatarExpeditionCallBackRsp {
+  map<uint64, AvatarExpeditionInfo> expedition_info_map = 1;
+  int32 retcode = 2;
+}
+
+message AvatarExpeditionGetRewardReq {
+  uint64 avatar_guid = 1;
+}
+
+message AvatarExpeditionGetRewardRsp {
+  repeated ItemParam extra_item_list = 1;
+  map<uint64, AvatarExpeditionInfo> expedition_info_map = 2;
+  repeated ItemParam item_list = 3;
+  int32 retcode = 4;
+  repeated AvatarExpeditionItemData item_data_list = 5;
+
+  repeated int32 unknown_01 = 5000;
+}
+
+message ChangeMpTeamAvatarReq {
+  repeated uint64 avatar_guid_list = 1;
+  uint64 cur_avatar_guid = 2;
+}
+
+message ChangeMpTeamAvatarRsp {
+  repeated uint64 avatar_guid_list = 1;
+  uint64 cur_avatar_guid = 2;
+  int32 retcode = 3;
+}
+
+message ChangeTeamNameReq {
+  string team_name = 1;
+  int32 team_id = 2;
+}
+
+message ChangeTeamNameRsp {
+  string team_name = 1;
+  int32 team_id = 2;
+  int32 retcode = 3;
+}
+
+message SceneTeamAvatar {
+  SceneAvatarInfo scene_avatar_info = 1;
+  AbilityControlBlock ability_control_block = 2;
+  AvatarInfo avatar_info = 3;
+  AbilitySyncStateInfo weapon_ability_info = 4;
+  SceneEntityInfo scene_entity_info = 5;
+  repeated ServerBuff server_buff_list = 6;
+  AbilitySyncStateInfo avatar_ability_info = 7;
+  uint64 weapon_guid = 8;
+  uint32 scene_id = 9;
+  uint32 weapon_entity_id = 10;
+  uint32 player_uid = 11;
+  uint32 entity_id = 12;
+  uint64 avatar_guid = 13;
+  bool is_on_scene = 14;
+  bool is_reconnect = 15;
+  bool is_player_cur_avatar = 16;
+}
+
+message SceneTeamUpdateNotify {
+  repeated SceneTeamAvatar scene_team_avatar_list = 1;
+  bool is_in_mp = 2;
+}
+
+message FocusAvatarReq {
+  uint64 avatar_guid = 1;
+  bool is_focus = 2;
+}
+
+message FocusAvatarRsp {
+  uint64 avatar_guid = 1;
+  bool is_focus = 2;
+  int32 retcode = 3;
+}
+
+message AvatarSatiationData {
+  float penalty_finish_time = 1;
+  float finish_time = 2;
+  uint64 avatar_guid = 3;
+}
+
+message AvatarSatiationDataNotify {
+  repeated AvatarSatiationData satiation_data_list = 1;
+}
+
+message AvatarWearFlycloakReq {
+  uint64 avatar_guid = 1;
+  uint32 flycloak_id = 2;
+}
+
+message AvatarWearFlycloakRsp {
+  uint64 avatar_guid = 1;
+  uint32 flycloak_id = 2;
+  int32 retcode = 3;
+
+  repeated uint64 unknown_02 = 5000;
+}
+
+message AvatarFlycloakChangeNotify {
+  uint32 flycloak_id = 1;
+  uint64 avatar_guid = 2;
+}
+
+message AvatarGainFlycloakNotify {
+  uint32 flycloak_id = 1;
+}
+
+message AvatarEquipAffixStartNotify {
+  AvatarEquipAffixInfo equip_affix_info = 1;
+  uint64 avatar_guid = 2;
+}
+
+message AvatarFetterLevelRewardReq {
+  uint64 avatar_guid = 1;
+  uint32 fetter_level = 2;
+}
+
+message AvatarFetterLevelRewardRsp {
+  uint32 reward_id = 1;
+  uint32 fetter_level = 2;
+  int32 retcode = 3;
+  uint64 avatar_guid = 4;
+
+  repeated uint32 unknown_01 = 5000;
+}
+
+message AddNoGachaAvatarCardTransferItem {
+  uint32 count = 1;
+  bool is_new = 2;
+  uint32 item_id = 3;
+}
+
+message AddNoGachaAvatarCardNotify {
+  repeated AddNoGachaAvatarCardTransferItem transfer_item_list = 1;
+  uint32 avatar_id = 2;
+  uint32 initial_promote_level = 3;
+  bool is_transfer_to_item = 4;
+  uint32 reason = 5;
+  uint32 item_id = 6;
+  uint32 initial_level = 7;
+}
+
+message AvatarPromoteGetRewardReq {
+  uint64 avatar_guid = 1;
+  uint32 promote_level = 2;
+}
+
+message AvatarPromoteGetRewardRsp {
+  uint32 promote_level = 1;
+  uint64 avatar_guid = 2;
+  uint32 reward_id = 3;
+  int32 retcode = 4;
+}
+
+message AvatarChangeCostumeReq {
+  uint64 avatar_guid = 1;
+  uint32 costume_id = 2;
+}
+
+message AvatarChangeCostumeRsp {
+  uint64 avatar_guid = 1;
+  int32 retcode = 2;
+  uint32 costume_id = 3;
+}
+
+message AvatarChangeCostumeNotify {
+  SceneEntityInfo entity_info = 1;
+  AvatarChangeCostumeReason avatar_change_costume_reason = 2;
+}
+
+message AvatarGainCostumeNotify {
+  uint32 costume_id = 1;
+}
+
+message AvatarChangeAnimHashReq {
+  uint32 anim_hash = 1;
+  uint64 avatar_guid = 2;
+}
+
+message AvatarChangeAnimHashRsp {
+  int32 retcode = 1;
+  uint32 anim_hash = 2;
+  uint64 avatar_guid = 3;
+}
+
+message PersistentDungeonSwitchAvatarReq {
+  repeated uint64 avatar_team_guid_list = 1;
+  uint64 cur_avatar_guid = 2;
+}
+
+message PersistentDungeonSwitchAvatarRsp {
+  repeated uint64 avatar_team_guid_list = 1;
+  uint64 cur_avatar_guid = 2;
+  int32 retcode = 3;
+}
+
+message AddBackupAvatarTeamReq {
+}
+
+message AddBackupAvatarTeamRsp {
+  int32 retcode = 1;
+}
+
+message DelBackupAvatarTeamReq {
+  uint32 backup_avatar_team_id = 1;
+}
+
+message DelBackupAvatarTeamRsp {
+  uint32 backup_avatar_team_id = 1;
+  int32 retcode = 2;
+}
+
+message AvatarTeamAllDataNotify {
+  repeated uint64 temp_avatar_guid_list = 1;
+  repeated uint32 backup_avatar_team_order_list = 2;
+  map<uint32, AvatarTeam> avatar_team_map = 3;
+
+  uint32 unknown_01 = 5000;
+}
+
+message AvatarRenameInfo {
+  string avatar_name = 1;
+  uint32 avatar_id = 2;
+}
+
+message AvatarRenameInfoNotify {
+  repeated AvatarRenameInfo avatar_rename_list = 1;
+}
+
+message ItemRenameAvatarReq {
+  string avatar_name = 1;
+  uint32 rename_id = 2;
+}
+
+message ItemRenameAvatarRsp {
+  uint32 cd_time = 1;
+  uint32 rename_id = 2;
+  int32 retcode = 3;
+  RenameCooldownInfo cooldown_info = 4;
+}
+
+message MirrorAvatarDataUpdateNotify {
+  repeated AvatarInfo avatar_list = 1;
+}
+
+message AvatarExpeditionBasicInfo {
+  uint32 exp_id = 1;
+  uint32 hour_time = 2;
+  uint32 start_time = 3;
+  float shorten_ratio = 4;
+}
+
+message AvatarExpeditionItemData {
+  repeated ItemParam extra_item_list = 1;
+  repeated ItemParam item_list = 2;
+  AvatarExpeditionBasicInfo basic_info = 3;
+}
+
+enum AvatarChangeCostumeReason {
+  AVATAR_CHANGE_COSTUME_REASON_NONE = 0;
+  AVATAR_CHANGE_COSTUME_REASON_SAVE = 1;
+  AVATAR_CHANGE_COSTUME_REASON_SWITCH = 2;
+  AVATAR_CHANGE_COSTUME_REASON_DELETE = 3;
+  AVATAR_CHANGE_COSTUME_REASON_TRIAL_TIMEOUT = 4;
+  AVATAR_CHANGE_COSTUME_REASON_CLIENT_REQ = 5;
+}

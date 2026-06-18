@@ -1,0 +1,410 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum FriendOnlineState {
+  FRIEND_ONLINE_STATE_DISCONNECT = 0;
+  FRIEND_ONLINE_STATE_ONLINE = 1;
+}
+
+enum DealAddFriendResultType {
+  DEAL_ADD_FRIEND_RESULT_TYPE_REJECT = 0;
+  DEAL_ADD_FRIEND_RESULT_TYPE_ACCEPT = 1;
+}
+
+message SocialShowAvatarInfo {
+  uint32 level = 1;
+  uint32 avatar_id = 2;
+  uint32 costume_id = 3;
+  uint32 talent_level = 4;
+  uint32 avatar_element_type = 5;
+}
+
+message SocialDetail {
+  enum Version {
+    VERSION_NONE = 0;
+    V50 = 1;
+    V57 = 2;
+  }
+
+  ProfilePicture profile_picture = 1;
+  string online_id = 2;
+  string ip_code = 3;
+  string signature = 4;
+  string remark_name = 5;
+  repeated SocialShowAvatarInfo show_avatar_info_list = 6;
+  repeated uint32 show_name_card_id_list = 7;
+  string nickname = 8;
+  Birthday birthday = 9;
+  repeated uint32 reserved_list = 10;
+  uint32 param = 11;
+  uint32 tower_floor_index = 12;
+  uint32 finish_achievement_num = 13;
+  uint32 name_card_id = 14;
+  bool is_friend = 15;
+  bool is_in_blacklist = 16;
+  bool is_chat_no_disturb = 17;
+  bool is_show_avatar = 18;
+  uint32 level = 19;
+  uint32 tower_level_index = 20;
+  bool is_mp_mode_available = 21;
+  FriendEnterHomeOption friend_enter_home_option = 22;
+  uint32 world_level = 23;
+  FriendOnlineState online_state = 24;
+  uint32 uid = 25;
+  uint32 avatar_id = 26;
+  PlatformType platform_type = 27;
+  Version data_version = 28;
+}
+
+message FriendBrief {
+  string nickname = 1;
+  string signature = 2;
+  repeated SocialShowAvatarInfo show_avatar_info_list = 3;
+  string online_id = 4;
+  string remark_name = 5;
+  ProfilePicture profile_picture = 6;
+  uint32 level = 7;
+  FriendOnlineState online_state = 8;
+  FriendEnterHomeOption friend_enter_home_option = 9;
+  uint32 world_level = 10;
+  uint32 last_active_time = 11;
+  uint32 chat_sequence = 12;
+  uint32 uid = 13;
+  uint32 avatar_id = 14;
+  uint32 name_card_id = 15;
+  uint32 mp_player_num = 16;
+  PlatformType platform_type = 17;
+  uint32 param = 18;
+  bool is_mp_mode_available = 19;
+  bool is_psn_source = 20;
+  bool is_game_source = 21;
+  bool is_chat_no_disturb = 22;
+}
+
+message ChatEmojiCollectionData {
+  repeated uint32 emoji_id_list = 1;
+}
+
+message GetPlayerFriendListReq {
+}
+
+message GetPlayerFriendListRsp {
+  repeated FriendBrief ask_friend_list = 1;
+  repeated FriendBrief friend_list = 2;
+  int32 retcode = 3;
+}
+
+message AskAddFriendReq {
+  uint32 target_uid = 1;
+}
+
+message AskAddFriendRsp {
+  uint32 param = 1;
+  uint32 target_uid = 2;
+  int32 retcode = 3;
+}
+
+message DealAddFriendReq {
+  uint32 target_uid = 1;
+  DealAddFriendResultType deal_add_friend_result = 2;
+}
+
+message DealAddFriendRsp {
+  uint32 target_uid = 1;
+  int32 retcode = 2;
+  DealAddFriendResultType deal_add_friend_result = 3;
+}
+
+message GetPlayerSocialDetailReq {
+  uint32 uid = 1;
+}
+
+message GetPlayerSocialDetailRsp {
+  SocialDetail detail_data = 1;
+  int32 retcode = 2;
+
+  uint32 unknown_1 = 5000;
+}
+
+message DeleteFriendReq {
+  uint32 target_uid = 1;
+}
+
+message DeleteFriendRsp {
+  int32 retcode = 1;
+  uint32 target_uid = 2;
+}
+
+message SetPlayerBirthdayReq {
+  Birthday birthday = 1;
+}
+
+message SetPlayerBirthdayRsp {
+  Birthday birthday = 1;
+  int32 retcode = 2;
+}
+
+message SetPlayerSignatureReq {
+  string signature = 1;
+}
+
+message SetPlayerSignatureRsp {
+  string signature = 1;
+  int32 retcode = 2;
+}
+
+message SetPlayerHeadImageReq {
+  uint32 avatar_id = 1;
+}
+
+message SetPlayerHeadImageRsp {
+  ProfilePicture profile_picture = 1;
+  int32 retcode = 2;
+  uint32 avatar_id = 3;
+}
+
+message UpdatePS4FriendListNotify {
+  repeated string psn_id_list = 1;
+}
+
+message DeleteFriendNotify {
+  uint32 target_uid = 1;
+}
+
+message AddFriendNotify {
+  FriendBrief target_friend_brief = 1;
+  uint32 target_uid = 2;
+}
+
+message AskAddFriendNotify {
+  FriendBrief target_friend_brief = 1;
+  uint32 target_uid = 2;
+}
+
+message SetNameCardReq {
+  uint32 name_card_id = 1;
+}
+
+message SetNameCardRsp {
+  int32 retcode = 1;
+  uint32 name_card_id = 2;
+}
+
+message GetAllUnlockNameCardReq {
+}
+
+message GetAllUnlockNameCardRsp {
+  repeated uint32 name_card_list = 1;
+  int32 retcode = 2;
+}
+
+message AddBlacklistReq {
+  uint32 target_uid = 1;
+}
+
+message AddBlacklistRsp {
+  FriendBrief target_friend_brief = 1;
+  int32 retcode = 2;
+}
+
+message RemoveBlacklistReq {
+  uint32 target_uid = 1;
+}
+
+message RemoveBlacklistRsp {
+  int32 retcode = 1;
+  uint32 target_uid = 2;
+}
+
+message UnlockNameCardNotify {
+  uint32 name_card_id = 1;
+}
+
+message GetRecentMpPlayerListReq {
+}
+
+message GetRecentMpPlayerListRsp {
+  repeated FriendBrief recent_mp_player_brief_list = 1;
+  int32 retcode = 2;
+
+  repeated uint32 unknown_1 = 5000;
+}
+
+message SocialDataNotify {
+  bool is_have_first_share = 1;
+}
+
+message TakeFirstShareRewardReq {
+}
+
+message TakeFirstShareRewardRsp {
+  int32 retcode = 1;
+}
+
+message UpdatePS4BlockListReq {
+  repeated string psn_id_list = 1;
+}
+
+message UpdatePS4BlockListRsp {
+  int32 retcode = 1;
+}
+
+message GetPlayerBlacklistReq {
+}
+
+message GetPlayerBlacklistRsp {
+  repeated FriendBrief blacklist = 1;
+  int32 retcode = 2;
+}
+
+message PlayerReportReq {
+  string content = 1;
+  string target_home_module_name = 2;
+  uint32 target_uid = 3;
+  ReportSubtype subtype = 4;
+  uint32 target_home_module_id = 5;
+  ReportReasonType reason = 6;
+}
+
+message PlayerReportRsp {
+  uint32 target_uid = 1;
+  uint32 cd_time = 2;
+  int32 retcode = 3;
+}
+
+message SetFriendRemarkNameReq {
+  string remark_name = 1;
+  uint32 uid = 2;
+}
+
+message SetFriendRemarkNameRsp {
+  string remark_name = 1;
+  int32 retcode = 2;
+  uint32 uid = 3;
+  bool is_clear_remark = 4;
+}
+
+message UpdatePlayerShowAvatarListReq {
+  repeated uint32 show_avatar_id_list = 1;
+  bool is_show_avatar = 2;
+}
+
+message UpdatePlayerShowAvatarListRsp {
+  repeated uint32 show_avatar_id_list = 1;
+  bool is_show_avatar = 2;
+  int32 retcode = 3;
+
+  bool unknown_1 = 5000;
+}
+
+message GetFriendShowAvatarInfoReq {
+  uint32 uid = 1;
+}
+
+message GetFriendShowAvatarInfoRsp {
+  repeated ShowAvatarInfo show_avatar_info_list = 1;
+  uint32 uid = 2;
+  int32 retcode = 3;
+}
+
+message UpdatePlayerShowNameCardListReq {
+  repeated uint32 show_name_card_id_list = 1;
+}
+
+message UpdatePlayerShowNameCardListRsp {
+  repeated uint32 show_name_card_id_list = 1;
+  int32 retcode = 2;
+}
+
+message GetFriendShowNameCardInfoReq {
+  uint32 uid = 1;
+}
+
+message GetFriendShowNameCardInfoRsp {
+  repeated uint32 show_name_card_id_list = 1;
+  int32 retcode = 2;
+  uint32 uid = 3;
+}
+
+message ForceAddPlayerFriendReq {
+  uint32 target_uid = 1;
+}
+
+message ForceAddPlayerFriendRsp {
+  FriendBrief target_friend_brief = 1;
+  uint32 target_uid = 2;
+  int32 retcode = 3;
+}
+
+message ProfilePictureChangeNotify {
+  ProfilePicture profile_picture = 1;
+}
+
+message PSNFriendListNotify {
+  repeated FriendBrief psn_friend_list = 1;
+}
+
+message PSNBlackListNotify {
+  repeated FriendBrief psn_blacklist = 1;
+}
+
+message GetPlayerAskFriendListReq {
+}
+
+message GetPlayerAskFriendListRsp {
+  repeated FriendBrief ask_friend_list = 1;
+  int32 retcode = 2;
+}
+
+message GetChatEmojiCollectionReq {
+}
+
+message GetChatEmojiCollectionRsp {
+  ChatEmojiCollectionData chat_emoji_collection_data = 1;
+  int32 retcode = 2;
+}
+
+message SetChatEmojiCollectionReq {
+  ChatEmojiCollectionData chat_emoji_collection_data = 1;
+}
+
+message SetChatEmojiCollectionRsp {
+  int32 retcode = 1;
+}
+
+message UpdatePS4FriendListReq {
+  repeated string psn_id_list = 1;
+}
+
+message UpdatePS4FriendListRsp {
+  repeated string psn_id_list = 1;
+  int32 retcode = 2;
+}
+
+message FriendInfoChangeNotify {
+  string online_id = 1;
+  uint32 uid = 2;
+
+  string unknown_1 = 5000;
+}
+
+message PlayerSignatureAuditDataNotify {
+  ContentAuditInfo info = 1;
+}
+
+message PlayerSignatureNotify {
+  string signature = 1;
+}
+
+message SignatureAuditConfigNotify {
+  bool is_open = 1;
+  uint32 submit_limit = 2;
+}
+
+message ReadSignatureAuditReq {
+}
+
+message ReadSignatureAuditRsp {
+  int32 retcode = 1;
+}

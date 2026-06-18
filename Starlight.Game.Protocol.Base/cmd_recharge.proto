@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message RechargeReq {
+  ShopConcertProduct concert_product = 1;
+  ShopMcoinProduct mcoin_product = 2;
+  PlayProduct play_product = 3;
+  ShopCardProduct card_product = 4;
+}
+
+message RechargeRsp {
+  string product_id = 1;
+  bool is_show_minors_hint = 2;
+  int32 retcode = 3;
+}
+
+message OrderFinishNotify {
+  repeated ItemParam item_list = 1;
+  string product_id = 2;
+  uint32 card_product_remain_days = 3;
+  uint32 order_id = 4;
+  uint32 add_mcoin = 5;
+
+  uint32 unknown_1 = 5000;
+}
+
+message CardProductRewardNotify {
+  string product_id = 1;
+  uint32 hcoin = 2;
+  uint32 remain_days = 3;
+
+  bool unknown_1 = 5000;
+}
+
+message ProductPriceTier {
+  string price_tier = 1;
+  string product_id = 2;
+}
+
+message ResinCardData {
+  uint32 last_daily_reward_time = 1;
+  uint32 config_id = 2;
+  uint32 remain_reward_days = 3;
+  uint32 expire_time = 4;
+}
+
+message PlayerRechargeDataNotify {
+  repeated ProductPriceTier product_price_tier_list = 1;
+  uint32 card_product_remain_days = 2;
+}
+
+message OrderDisplayNotify {
+  uint32 order_id = 1;
+}
+
+message ReportTrackingIOInfoNotify {
+  string appid = 1;
+  string rydevicetype = 2;
+  string client_tz = 3;
+  string mac = 4;
+  string deviceid = 5;
+}
+
+message TakeResinCardDailyRewardReq {
+  uint32 product_config_id = 1;
+}
+
+message TakeResinCardDailyRewardRsp {
+  repeated ItemParam item_vec = 1;
+  int32 retcode = 2;
+  uint32 product_config_id = 3;
+}
+
+message ResinCardDataUpdateNotify {
+  repeated ResinCardData card_data_list = 1;
+  uint32 today_start_time = 2;
+}

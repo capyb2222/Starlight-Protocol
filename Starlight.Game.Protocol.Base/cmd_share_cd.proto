@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+message ShareCDInfo {
+  uint32 index = 1;
+  uint32 share_cd_id = 2;
+  uint64 cd_start_time = 3;
+}
+
+message AllShareCDDataNotify {
+  map<uint32, ShareCDInfo> share_cd_info_map = 1;
+
+  bool unknown_01 = 5000;
+}
+
+message ShareCDBriefInfo {
+  repeated ShareCDInfo share_cd_info_list = 1;
+  uint32 share_cd_id = 2;
+}

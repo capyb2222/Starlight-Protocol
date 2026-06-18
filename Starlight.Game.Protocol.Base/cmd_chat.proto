@@ -1,0 +1,79 @@
+syntax = "proto3";
+
+import "cmd_scene.proto";
+
+message PrivateChatReq {
+  uint32 target_uid = 1;
+  oneof content {
+    string text = 2;
+    uint32 icon = 3;
+  }
+}
+
+message PrivateChatRsp {
+  uint32 chat_forbidden_endtime = 1;
+  int32 retcode = 2;
+}
+
+message PrivateChatNotify {
+  ChatInfo chat_info = 1;
+}
+
+message PullPrivateChatReq {
+  uint32 from_sequence = 1;
+  uint32 pull_num = 2;
+  uint32 target_uid = 3;
+}
+
+message PullPrivateChatRsp {
+  repeated ChatInfo chat_info = 1;
+  int32 retcode = 2;
+}
+
+message PullRecentChatReq {
+  uint32 pull_num = 1;
+  uint32 begin_sequence = 2;
+}
+
+message PullRecentChatRsp {
+  repeated ChatInfo chat_info = 1;
+  int32 retcode = 2;
+}
+
+message ReadPrivateChatReq {
+  uint32 target_uid = 1;
+}
+
+message ReadPrivateChatRsp {
+  int32 retcode = 1;
+}
+
+message ChatChannelUpdateNotify {
+  ChatChannelInfo channel_info = 1;
+  bool is_create = 2;
+  uint32 channel_id = 3;
+
+  ReadPrivateChatRsp unknown_01 = 5000;
+}
+
+message ChatChannelInfo {
+  bool is_shield = 1;
+  uint32 channel_id = 2;
+}
+
+message ChatChannelDataNotify {
+  repeated uint32 channel_list = 1;
+  repeated ChatChannelInfo channel_info_list = 2;
+
+  repeated ChatChannelUpdateNotify unknown_01 = 5000;
+  uint32 unknown_02 = 5001;
+}
+
+message ChatChannelShieldNotify {
+  uint32 channel_id = 1;
+  bool is_shield = 2;
+}
+
+message ChatChannelInfoNotify {
+  ChatChannelInfo channel_info = 1;
+}

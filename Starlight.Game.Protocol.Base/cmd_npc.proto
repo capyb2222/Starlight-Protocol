@@ -1,0 +1,44 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message NpcTalkReq {
+  uint32 entity_id = 1;
+  uint32 talk_id = 2;
+  uint32 npc_entity_id = 3;
+}
+
+message NpcTalkRsp {
+  int32 retcode = 1;
+  uint32 entity_id = 2;
+  uint32 cur_talk_id = 3;
+  uint32 npc_entity_id = 4;
+}
+
+message GetSceneNpcPositionReq {
+  repeated uint32 npc_id_list = 1;
+  uint32 scene_id = 2;
+}
+
+message GetSceneNpcPositionRsp {
+  repeated NpcPositionInfo npc_info_list = 1;
+  uint32 scene_id = 2;
+  int32 retcode = 3;
+}
+
+message MetNpcIdListNotify {
+  repeated uint32 npc_first_met_id_list = 1;
+}
+
+message MeetNpcReq {
+  uint32 npc_id = 1;
+}
+
+message MeetNpcRsp {
+  uint32 npc_first_met_id = 1;
+  int32 retcode = 2;
+}
+
+message FinishedTalkIdListNotify {
+  repeated uint32 finished_talk_id_list = 1;
+}

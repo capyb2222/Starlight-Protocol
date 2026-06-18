@@ -1,0 +1,118 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum ShopGoodsDisableType {
+  SHOP_GOODS_DISABLE_TYPE_NONE = 0;
+  SHOP_GOODS_DISABLE_TYPE_TALENT_FULL = 1;
+  SHOP_GOODS_DISABLE_TYPE_FURNITURE_FORMULA_UNLOCKED = 2;
+  SHOP_GOODS_DISABLE_TYPE_COSTUME_UNLOCKED = 3;
+  SHOP_GOODS_DISABLE_TYPE_BGM_UNLOCKED = 4;
+  SHOP_GOODS_DISABLE_TYPE_GCG_CARD_EXCEED = 5;
+  SHOP_GOODS_DISABLE_TYPE_GCG_CARD_FACE_UNLOCKED = 6;
+  SHOP_GOODS_DISABLE_TYPE_GCG_CARD_BACK_UNLOCKED = 7;
+  SHOP_GOODS_DISABLE_TYPE_GCG_FIELD_UNLOCKED = 8;
+  SHOP_GOODS_DISABLE_TYPE_FORMULA_HAS_LEARNED = 9;
+  SHOP_GOODS_DISABLE_TYPE_ITEM_REACHED_STACK_LIMIT = 10;
+  SHOP_GOODS_DISABLE_TYPE_ITEM_REACHED_GLOBAL_OUTPUT_LIMIT = 11;
+}
+
+message ShopGoods {
+  ItemParam goods_item = 1;
+  repeated ItemParam cost_item_list = 2;
+  repeated uint32 pre_goods_id_list = 3;
+  uint32 secondary_sheet_id = 4;
+  uint32 bought_num = 5;
+  uint32 max_level = 6;
+  uint32 next_refresh_time = 7;
+  uint32 discount_end_time = 8;
+  uint32 min_level = 9;
+  uint32 disable_type = 10;
+  uint32 discount_begin_time = 11;
+  uint32 mcoin = 12;
+  uint32 end_time = 13;
+  uint32 goods_id = 14;
+  uint32 hcoin = 15;
+  uint32 begin_time = 16;
+  uint32 single_limit = 17;
+  uint32 discount_id = 18;
+  uint32 buy_limit = 19;
+  uint32 scoin = 20;
+}
+
+message Shop {
+  repeated ShopGoods goods_list = 1;
+  repeated ShopMcoinProduct mcoin_product_list = 2;
+  repeated ShopCardProduct card_product_list = 3;
+  repeated ShopConcertProduct concert_product_list = 4;
+  uint32 next_refresh_time = 5;
+  uint32 shop_type = 6;
+  uint32 city_reputation_level = 7;
+  uint32 city_id = 8;
+}
+
+message GetShopReq {
+  uint32 shop_type = 1;
+}
+
+message GetShopRsp {
+  Shop shop = 1;
+  int32 retcode = 2;
+}
+
+message BuyGoodsReq {
+  ShopGoods goods = 1;
+  uint32 shop_type = 2;
+  uint32 buy_count = 3;
+}
+
+message BuyGoodsRsp {
+  repeated ShopGoods goods_list = 1;
+  ShopGoods goods = 2;
+  uint32 buy_count = 3;
+  int32 retcode = 4;
+  uint32 shop_type = 5;
+}
+
+message GetShopmallDataReq {
+}
+
+message GetShopmallDataRsp {
+  repeated uint32 shop_type_list = 1;
+  int32 retcode = 2;
+
+  uint32 unknown_1 = 5000;
+}
+
+message ActivityShopSheetInfo {
+  uint32 begin_time = 1;
+  uint32 end_time = 2;
+  uint32 sheet_id = 3;
+}
+
+message GetActivityShopSheetInfoReq {
+  uint32 shop_type = 1;
+}
+
+message GetActivityShopSheetInfoRsp {
+  repeated ActivityShopSheetInfo sheet_info_list = 1;
+  uint32 shop_type = 2;
+  int32 retcode = 3;
+}
+
+message BuyGoodsParam {
+  ShopGoods goods = 1;
+  uint32 buy_count = 2;
+}
+
+message BatchBuyGoodsReq {
+  repeated BuyGoodsParam buy_goods_list = 1;
+  uint32 shop_type = 2;
+}
+
+message BatchBuyGoodsRsp {
+  repeated ShopGoods goods_list = 1;
+  repeated BuyGoodsParam buy_goods_list = 2;
+  int32 retcode = 3;
+  uint32 shop_type = 4;
+}

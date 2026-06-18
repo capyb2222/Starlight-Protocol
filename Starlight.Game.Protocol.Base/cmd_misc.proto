@@ -1,0 +1,189 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum SvrMsgId {
+  SVR_MSG_ID_UNKNOWN = 0;
+  SVR_MSG_ID_BLOCK_REFRESH_COUNTDOWN = 1;
+  SVR_MSG_ID_AVATAR_REVIVE_BY_STATUE = 2;
+  SVR_MSG_ID_DAILY_TASK_REWARD_MAX_NUM = 3;
+  SVR_MSG_ID_ROUTINE_TYPE_NOT_OPEN = 4;
+  SVR_MSG_ID_ROUTINE_TYPE_REWARD_MAX_NUM = 5;
+  SVR_MSG_ID_MECHANICUS_COIN_LIMIT = 6;
+}
+
+enum ServerLogType {
+  SERVER_LOG_TYPE_NONE = 0;
+  SERVER_LOG_TYPE_ABILITY = 1;
+  SERVER_LOG_TYPE_LEVEL = 2;
+  SERVER_LOG_TYPE_ENTITY = 3;
+  SERVER_LOG_TYPE_LUA = 4;
+}
+
+enum ServerLogLevel {
+  SERVER_LOG_LEVEL_NONE = 0;
+  SERVER_LOG_LEVEL_DEBUG = 1;
+  SERVER_LOG_LEVEL_INFO = 2;
+  SERVER_LOG_LEVEL_WARNING = 3;
+  SERVER_LOG_LEVEL_ERROR = 4;
+}
+
+enum ClientReconnectReason {
+  CLIENT_RECONNECT_REASON_NONE = 0;
+  CLIENT_RECONNECT_REASON_QUIT_MP = 1;
+}
+
+message KeepAliveNotify {
+}
+
+message GmTalkReq {
+  string msg = 1;
+}
+
+message GmTalkRsp {
+  string retmsg = 1;
+  string msg = 2;
+  int32 retcode = 3;
+}
+
+message MsgParam {
+  oneof param {
+    uint32 int_param = 1;
+    float flt_param = 2;
+    string str_param = 3;
+  }
+}
+
+message ShowMessageNotify {
+  repeated MsgParam params = 1;
+  SvrMsgId msg_id = 2;
+}
+
+message PingReq {
+  bytes sc_data = 1;
+  uint32 seq = 2;
+  double total_tick_time = 3;
+  uint32 client_time = 4;
+  float ue_time = 5;
+  bytes sc_report = 6;
+  uint64 memory_usage = 7;
+  uint32 fps = 8;
+}
+
+message PingRsp {
+  int32 retcode = 1;
+  uint32 client_time = 2;
+  uint32 seq = 3;
+}
+
+message GetOnlinePlayerListReq {
+}
+
+message GetOnlinePlayerListRsp {
+  repeated OnlinePlayerInfo player_info_list = 1;
+  uint32 param = 2;
+  int32 retcode = 3;
+}
+
+message ServerTimeNotify {
+  uint64 server_time = 1;
+}
+
+message ServerLogNotify {
+  string server_log = 1;
+  ServerLogLevel log_level = 2;
+  ServerLogType log_type = 3;
+}
+
+message ClientReconnectNotify {
+  ClientReconnectReason reason = 1;
+}
+
+message RobotPushPlayerDataNotify {
+  bytes bin = 1;
+}
+
+message ClientReportNotify {
+  string report_value = 1;
+  string report_type = 2;
+}
+
+message UnionCmd {
+  bytes body = 1;
+  uint32 message_id = 2;
+}
+
+message UnionCmdNotify {
+  repeated UnionCmd cmd_list = 1;
+}
+
+message GetOnlinePlayerInfoReq {
+  bool is_online_id = 1;
+  oneof player_id {
+    uint32 target_uid = 2;
+    string online_id = 3;
+    string psn_id = 4;
+  }
+}
+
+message GetOnlinePlayerInfoRsp {
+  OnlinePlayerInfo target_player_info = 1;
+  uint32 param = 2;
+  uint32 target_uid = 3;
+  int32 retcode = 4;
+}
+
+message SegmentInfo {
+  uint32 offset = 1;
+  uint32 module = 2;
+  uint32 size = 3;
+}
+
+message SegmentCRCInfo {
+  string crc = 1;
+  uint32 size = 2;
+  int32 retcode = 3;
+  uint32 module = 4;
+  uint32 offset = 5;
+}
+
+message CheckSegmentCRCNotify {
+  repeated SegmentInfo info_list = 1;
+}
+
+message CheckSegmentCRCReq {
+  repeated SegmentCRCInfo info_list = 1;
+}
+
+message PlayerRTTInfo {
+  uint32 uid = 1;
+  uint32 rtt = 2;
+}
+
+message WorldPlayerRTTNotify {
+  repeated PlayerRTTInfo player_rtt_list = 1;
+}
+
+message EchoNotify {
+  string content = 1;
+  uint32 seq_id = 2;
+}
+
+message UpdateRedPointNotify {
+  repeated RedPointData red_point_list = 1;
+}
+
+message ClientBulletCreateNotify {
+  uint32 param = 1;
+}
+
+message ChangeServerGlobalValueNotify {
+  uint32 entity_id = 1;
+}
+
+message GmTalkNotify {
+  string msg = 1;
+}
+
+message LastPacketPrintNotify {
+}

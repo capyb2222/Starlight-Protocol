@@ -1,0 +1,133 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum PropChangeReason {
+  PROP_CHANGE_REASON_NONE = 0;
+  PROP_CHANGE_REASON_STATUE_RECOVER = 1;
+  PROP_CHANGE_REASON_ENERGY_BALL = 2;
+  PROP_CHANGE_REASON_ABILITY = 3;
+  PROP_CHANGE_REASON_LEVELUP = 4;
+  PROP_CHANGE_REASON_ITEM = 5;
+  PROP_CHANGE_REASON_AVATAR_CARD = 6;
+  PROP_CHANGE_REASON_CITY_LEVELUP = 7;
+  PROP_CHANGE_REASON_AVATAR_UPGRADE = 8;
+  PROP_CHANGE_REASON_AVATAR_PROMOTE = 9;
+  PROP_CHANGE_REASON_PLAYER_ADD_EXP = 10;
+  PROP_CHANGE_REASON_FINISH_QUEST = 11;
+  PROP_CHANGE_REASON_GM = 12;
+  PROP_CHANGE_REASON_MANUAL_ADJUST_WORLD_LEVEL = 13;
+}
+
+enum ChangeEnergyReason {
+  CHANGE_ENERGY_REASON_NONE = 0;
+  CHANGE_ENERGY_REASON_SKILL_START = 1;
+}
+
+message EntityPropNotify {
+  map<uint32, PropValue> prop_map = 1;
+  uint32 entity_id = 2;
+}
+
+message LifeStateChangeNotify {
+  string attack_tag = 1;
+  repeated ServerBuff server_buff_list = 2;
+  uint32 life_state = 3;
+  uint32 source_entity_id = 4;
+  uint32 move_reliable_seq = 5;
+  PlayerDieType die_type = 6;
+  uint32 entity_id = 7;
+
+  repeated string unknown_01 = 5000;
+  uint32 unknown_02 = 5001;
+  uint32 unknown_03 = 5002;
+}
+
+message EntityFightPropNotify {
+  map<uint32, float> fight_prop_map = 1;
+  uint32 entity_id = 2;
+}
+
+message EntityFightPropUpdateNotify {
+  map<uint32, float> fight_prop_map = 1;
+  uint32 entity_id = 2;
+}
+
+message AvatarFightPropNotify {
+  map<uint32, float> fight_prop_map = 1;
+  uint64 avatar_guid = 2;
+}
+
+message AvatarFightPropUpdateNotify {
+  map<uint32, float> fight_prop_map = 1;
+  uint64 avatar_guid = 2;
+}
+
+message EntityFightPropChangeReasonNotify {
+  repeated uint32 param_list = 1;
+  uint32 prop_type = 2;
+  ChangeEnergyReason change_energy_reason = 3;
+  PropChangeReason reason = 4;
+  ChangeHpReason change_hp_reason = 5;
+  float prop_delta = 6;
+  uint32 entity_id = 7;
+  ChangeHpDebts change_hp_debts = 8;
+
+  float unknown_02 = 5000;
+  AvatarFightPropUpdateNotify unknown_01 = 5001;
+  uint32 unknown_03 = 5002;
+}
+
+message AvatarLifeStateChangeNotify {
+  repeated ServerBuff server_buff_list = 1;
+  string attack_tag = 2;
+  uint32 life_state = 3;
+  uint32 source_entity_id = 4;
+  uint32 move_reliable_seq = 5;
+  PlayerDieType die_type = 6;
+  uint64 avatar_guid = 7;
+
+  repeated string unknown_01 = 5000;
+  uint32 unknown_02 = 5001;
+  uint32 unknown_03 = 5002;
+}
+
+message AvatarPropChangeReasonNotify {
+  uint64 avatar_guid = 1;
+  uint32 prop_type = 2;
+  float old_value = 3;
+  float cur_value = 4;
+  PropChangeReason reason = 5;
+}
+
+message PlayerPropChangeReasonNotify {
+  float old_value = 1;
+  float cur_value = 2;
+  uint32 prop_type = 3;
+  PropChangeReason reason = 4;
+}
+
+message AvatarPropNotify {
+  map<uint32, int64> prop_map = 1;
+  uint64 avatar_guid = 2;
+}
+
+message MarkNewNotify {
+  repeated uint32 id_list = 1;
+  uint32 mark_new_type = 2;
+}
+
+enum ChangeHpDebts {
+  CHANGE_HP_DEBTS_NONE = 0;
+  CHANGE_HP_DEBTS_PAY = 1;
+  CHANGE_HP_DEBTS_PAY_FINISH = 2;
+  CHANGE_HP_DEBTS_CLEAR = 21;
+  CHANGE_HP_DEBTS_REDUCE_ABILITY = 41;
+  CHANGE_HP_DEBTS_ADD_ABILITY = 51;
+}
+
+enum MarkNewType {
+  MARK_NEW_TYPE_NONE = 0;
+  MARK_NEW_TYPE_COMBINE = 1;
+  MARK_NEW_TYPE_FORGE = 2;
+}

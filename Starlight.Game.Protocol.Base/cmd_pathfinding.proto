@@ -1,0 +1,163 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message QueryFilter {
+  int32 area_mask = 1;
+  int32 type_id = 2;
+}
+
+message QueryPathReq {
+  enum OptionType {
+    OPTION_TYPE_NONE = 0;
+    OPTION_TYPE_NORMAL = 1;
+    OPTION_TYPE_FIRST_CAN_GO = 2;
+  }
+
+  Vector source_pos = 1;
+  repeated Vector destination_pos = 2;
+  QueryFilter filter = 3;
+  Vector3Int destination_extend = 4;
+  Vector3Int source_extend = 5;
+  OptionType query_type = 6;
+  int32 query_id = 7;
+  uint32 scene_id = 8;
+}
+
+message QueryPathRsp {
+  enum PathStatusType {
+    PATH_STATUS_TYPE_FAIL = 0;
+    PATH_STATUS_TYPE_SUCC = 1;
+    PATH_STATUS_TYPE_PARTIAL = 2;
+  }
+
+  repeated Vector corners = 1;
+  int32 retcode = 2;
+  PathStatusType query_status = 3;
+  int32 query_id = 4;
+}
+
+message ObstacleInfo {
+  enum ShapeType {
+    SHAPE_TYPE_OBSTACLE_SHAPE_CAPSULE = 0;
+    SHAPE_TYPE_OBSTACLE_SHAPE_BOX = 1;
+  }
+
+  Vector center = 1;
+  MathQuaternion rotation = 2;
+  Vector3Int extents = 3;
+  int32 obstacle_id = 4;
+  ShapeType shape = 5;
+}
+
+message ObstacleModifyNotify {
+  repeated ObstacleInfo add_obstacles = 1;
+  repeated int32 remove_obstacle_ids = 2;
+  uint32 scene_id = 3;
+}
+
+message PathfindingPingNotify {
+}
+
+message PathfindingEnterSceneReq {
+  repeated ObstacleInfo obstacles = 1;
+  uint32 scene_id = 2;
+  uint32 polygon_id = 3;
+  uint32 version = 4;
+  bool is_editor = 5;
+  uint32 scene_tag_hash = 6;
+  repeated uint32 activity_id = 7;
+}
+
+message PathfindingEnterSceneRsp {
+  int32 retcode = 1;
+}
+
+message GMShowObstacleReq {
+  int32 uid = 1;
+}
+
+message GMObstacleInfo {
+  MathQuaternion rotation = 1;
+  Vector center = 2;
+  Vector3Int extents = 3;
+  int32 obstacle_id = 4;
+  ObstacleInfo.ShapeType shape = 5;
+  int64 timestamp = 6;
+}
+
+message GMShowObstacleRsp {
+  repeated GMObstacleInfo obstacles = 1;
+  int32 retcode = 2;
+}
+
+message GMShowNavMeshReq {
+  Vector center = 1;
+  Vector extent = 2;
+  int32 uid = 3;
+}
+
+message PBNavMeshPoly {
+  enum EdgeType {
+    EDGE_TYPE_INNER = 0;
+    EDGE_TYPE_TILE_BOUND = 1;
+    EDGE_TYPE_TILE_BOUND_UNCONNECTED = 2;
+    EDGE_TYPE_TILE_BOUND_OVERRIDE = 3;
+  }
+
+  repeated EdgeType edge_types = 1;
+  repeated int32 vects = 2;
+  int32 area = 3;
+}
+
+message PBNavMeshTile {
+  repeated Vector vecs = 1;
+  repeated PBNavMeshPoly polys = 2;
+}
+
+message GMShowNavMeshRsp {
+  repeated PBNavMeshTile tiles = 1;
+  int32 retcode = 2;
+}
+
+message PbNavMeshStatsInfo {
+  int32 authority_ai_in_combat = 1;
+  int32 total_no_authority_ai = 2;
+  int32 total_authority_ai = 3;
+  int32 no_authority_ai_in_combat = 4;
+}
+
+message NavMeshStatsNotify {
+  repeated PbNavMeshStatsInfo infos = 1;
+}
+
+message GMPathPolygon {
+  repeated Vector points = 1;
+}
+
+message GMQueryPathReq {
+  QueryFilter filter = 1;
+  Vector source_pos = 2;
+  Vector3Int source_extend = 3;
+  Vector destination_pos = 4;
+  Vector3Int destination_extend = 5;
+  int32 uid = 6;
+  int32 query_id = 7;
+  uint32 scene_id = 8;
+}
+
+message GMQueryPathRsp {
+  enum PathStatusType {
+    PATH_STATUS_TYPE_FAIL = 0;
+    PATH_STATUS_TYPE_SUCC = 1;
+    PATH_STATUS_TYPE_PARTIAL = 2;
+  }
+
+  repeated Vector ICEFFKBDGJI = 1;
+  repeated GMPathPolygon result_polys = 2;
+  repeated GMPathPolygon path_polys = 3;
+  repeated Vector corners = 4;
+  int32 query_id = 5;
+  int32 retcode = 6;
+  PathStatusType query_status = 7;
+}

@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+import "cmd_gadget.proto";
+import "define.proto";
+
+message UseMiracleRingReq {
+  Vector rot = 1;
+  Vector pos = 2;
+  uint32 miracle_ring_op_type = 3;
+}
+
+message UseMiracleRingRsp {
+  int32 retcode = 1;
+  uint32 miracle_ring_op_type = 2;
+}
+
+message MiracleRingDataNotify {
+  uint32 gadget_entity_id = 1;
+  uint32 last_deliver_item_time = 2;
+  bool is_gadget_created = 3;
+  uint32 last_take_reward_time = 4;
+  uint32 miracle_ring_cd = 5;
+}
+
+message MiracleRingTakeRewardReq {
+  uint32 gadget_entity_id = 1;
+  uint32 gadget_id = 2;
+}
+
+message MiracleRingTakeRewardRsp {
+  int32 retcode = 1;
+}
+
+message MiracleRingDropResultNotify {
+  uint32 last_take_reward_time = 1;
+  int32 drop_result = 2;
+}
+
+message MiracleRingDeliverItemReq {
+  repeated ItemParam item_param_list = 1;
+  repeated uint64 food_weapon_guid_list = 2;
+  uint32 gadget_entity_id = 3;
+  uint32 gadget_id = 4;
+  InterOpType op_type = 5;
+}
+
+message MiracleRingDeliverItemRsp {
+  InteractType interact_type = 1;
+  int32 retcode = 2;
+  InterOpType op_type = 3;
+  uint32 gadget_entity_id = 4;
+  uint32 gadget_id = 5;
+}
+
+message MiracleRingDestroyNotify {
+  uint32 entity_id = 1;
+}

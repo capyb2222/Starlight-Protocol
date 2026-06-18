@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message PlayerOfferingData {
+  map<uint32, uint32> taken_random_level_reward_map = 1;
+  repeated uint32 taken_level_reward_list = 2;
+  uint32 offering_id = 3;
+  bool is_new_max_level = 4;
+  bool is_first_interact = 5;
+  uint32 level = 6;
+  oneof detail {
+    OfferingPariDetailData offering_pari_detail_data = 7;
+  }
+}
+
+message OfferingPariDetailData {
+  bool is_taken_finish_reward = 1;
+  uint32 JDCCOJLEIBP = 2;
+}
+
+message PlayerOfferingDataNotify {
+  repeated PlayerOfferingData offering_data_list = 1;
+}
+
+message PlayerOfferingReq {
+  uint32 offering_id = 1;
+}
+
+message PlayerOfferingRsp {
+  repeated ItemParam item_list = 1;
+  PlayerOfferingData offering_data = 2;
+  int32 retcode = 3;
+}
+
+message TakeOfferingLevelRewardReq {
+  uint32 offering_id = 1;
+  uint32 level = 2;
+}
+
+message TakeOfferingLevelRewardRsp {
+  repeated ItemParam item_list = 1;
+  int32 retcode = 2;
+  uint32 take_level = 3;
+  uint32 offering_id = 4;
+}
+
+message OfferingInteractReq {
+  uint32 offering_id = 1;
+}
+
+message OfferingInteractRsp {
+  PlayerOfferingData offering_data = 1;
+  int32 retcode = 2;
+}
+
+message OfferingPariSearchReq {
+  uint32 offering_id = 1;
+}
+
+message OfferingPariSearchRsp {
+  uint32 offering_id = 1;
+  int32 retcode = 2;
+}
+
+message OfferingPariSearchResultNotify {
+  Vector hint_center_pos = 1;
+  uint32 offering_id = 2;
+  uint32 group_id = 3;
+  uint32 config_id = 4;
+  uint32 hint_radius = 5;
+}
+
+message OfferingPariSearchFinishNotify {
+  uint32 offering_id = 1;
+  uint32 config_id = 2;
+  uint32 group_id = 3;
+}
+
+message OfferingPariTakeFinishRewardReq {
+  uint32 offering_id = 1;
+}
+
+message OfferingPariTakeFinishRewardRsp {
+  repeated ItemParam item_list = 1;
+  uint32 offering_id = 2;
+  int32 retcode = 3;
+}

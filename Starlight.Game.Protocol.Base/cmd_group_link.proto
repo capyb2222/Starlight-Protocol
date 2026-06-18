@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message GroupLinkBundle {
+  Vector center = 1;
+  uint32 bundle_id = 2;
+  uint32 scene_id = 3;
+  bool is_show_mark = 4;
+  bool is_activated = 5;
+  uint32 radius = 6;
+  GroupLinkShowAreaState show_area_state = 7;
+}
+
+message GroupLinkAllNotify {
+  repeated GroupLinkBundle bundle_list = 1;
+}
+
+message GroupLinkChangeNotify {
+  GroupLinkBundle bundle = 1;
+}
+
+message GroupLinkDeleteNotify {
+  uint32 bundle_id = 1;
+}
+
+message GroupLinkMarkUpdateNotify {
+  GroupLinkBundle bundle = 1;
+}
+
+message GroupLinkShowAreaStateUpdateNotify {
+  GroupLinkBundle bundle = 1;
+}

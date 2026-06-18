@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum BlossomScheduleState {
+  BLOSSOM_SCHEDULE_STATE_NONE = 0;
+  BLOSSOM_SCHEDULE_STATE_INIT = 1;
+  BLOSSOM_SCHEDULE_STATE_IN_PROGRESS = 2;
+  BLOSSOM_SCHEDULE_STATE_REWARD = 3;
+}
+
+message BlossomBriefInfo {
+  Vector pos = 1;
+  uint32 city_id = 2;
+  uint32 reward_id = 3;
+  uint32 monster_level = 4;
+  uint32 state = 5;
+  uint32 refresh_id = 6;
+  uint32 circle_camp_id = 7;
+  uint32 scene_id = 8;
+  bool is_guide_opened = 9;
+  uint32 resin = 10;
+}
+
+message GetBlossomBriefInfoListReq {
+  repeated uint32 city_id_list = 1;
+}
+
+message GetBlossomBriefInfoListRsp {
+  repeated BlossomBriefInfo brief_info_list = 1;
+  int32 retcode = 2;
+}
+
+message BlossomBriefInfoNotify {
+  repeated BlossomBriefInfo brief_info_list = 1;
+}
+
+message WorldOwnerBlossomBriefInfoNotify {
+  repeated BlossomBriefInfo brief_info_list = 1;
+}
+
+message BlossomScheduleInfo {
+  uint32 progress = 1;
+  uint32 finish_progress = 2;
+  uint32 circle_camp_id = 3;
+  uint32 round = 4;
+  uint32 state = 5;
+  uint32 refresh_id = 6;
+}
+
+message WorldOwnerBlossomScheduleInfoNotify {
+  BlossomScheduleInfo schedule_info = 1;
+}
+
+message BlossomChestCreateNotify {
+  uint32 circle_camp_id = 1;
+  uint32 refresh_id = 2;
+}
+
+message OpenBlossomCircleCampGuideNotify {
+  repeated uint32 circle_camp_id_list = 1;
+  uint32 refresh_id = 2;
+}

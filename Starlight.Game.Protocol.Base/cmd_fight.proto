@@ -1,0 +1,627 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum ForwardType {
+  FORWARD_TYPE_LOCAL = 0;
+  FORWARD_TYPE_TO_ALL = 1;
+  FORWARD_TYPE_TO_ALL_EXCEPT_CUR = 2;
+  FORWARD_TYPE_TO_HOST = 3;
+  FORWARD_TYPE_TO_ALL_GUEST = 4;
+  FORWARD_TYPE_TO_PEER = 5;
+  FORWARD_TYPE_TO_PEERS = 6;
+  FORWARD_TYPE_ONLY_SERVER = 7;
+  FORWARD_TYPE_TO_ALL_EXIST_EXCEPT_CUR = 8;
+}
+
+enum HitColliderType {
+  HIT_COLLIDER_TYPE_INVALID = 0;
+  HIT_COLLIDER_TYPE_HIT_BOX = 1;
+  HIT_COLLIDER_TYPE_WET_HIT_BOX = 2;
+  HIT_COLLIDER_TYPE_HEAD_BOX = 3;
+}
+
+enum CombatTypeArgument {
+  COMBAT_TYPE_ARGUMENT_NONE = 0;
+  COMBAT_TYPE_ARGUMENT_EVT_BEING_HIT = 1;
+  COMBAT_TYPE_ARGUMENT_ANIMATOR_STATE_CHANGED = 2;
+  COMBAT_TYPE_ARGUMENT_FACE_TO_DIR = 3;
+  COMBAT_TYPE_ARGUMENT_SET_ATTACK_TARGET = 4;
+  COMBAT_TYPE_ARGUMENT_RUSH_MOVE = 5;
+  COMBAT_TYPE_ARGUMENT_ANIMATOR_PARAMETER_CHANGED = 6;
+  COMBAT_TYPE_ARGUMENT_ENTITY_MOVE = 7;
+  COMBAT_TYPE_ARGUMENT_SYNC_ENTITY_POSITION = 8;
+  COMBAT_TYPE_ARGUMENT_STEER_MOTION_INFO = 9;
+  COMBAT_TYPE_ARGUMENT_FORCE_SET_POS_INFO = 10;
+  COMBAT_TYPE_ARGUMENT_COMPENSATE_POS_DIFF = 11;
+  COMBAT_TYPE_ARGUMENT_MONSTER_DO_BLINK = 12;
+  COMBAT_TYPE_ARGUMENT_FIXED_RUSH_MOVE = 13;
+  COMBAT_TYPE_ARGUMENT_SYNC_TRANSFORM = 14;
+  COMBAT_TYPE_ARGUMENT_LIGHT_CORE_MOVE = 15;
+  COMBAT_TYPE_ARGUMENT_BEING_HEALED_NTF = 16;
+  COMBAT_TYPE_ARGUMENT_SKILL_ANCHOR_POSITION_NTF = 17;
+  COMBAT_TYPE_ARGUMENT_GRAPPLING_HOOK_MOVE = 18;
+}
+
+message HitCollision {
+  Vector hit_dir = 1;
+  Vector hit_point = 2;
+  HitColliderType hit_collider_type = 3;
+  int32 hit_box_index = 4;
+  float attackee_hit_entity_angle = 5;
+  float attackee_hit_force_angle = 6;
+}
+
+message AttackHitEffectResult {
+  float retreat_strength = 1;
+  uint32 original_hit_eff_level = 2;
+  float air_strength = 3;
+  uint32 hit_eff_level = 4;
+  float hit_halt_time_scale = 5;
+  float hit_halt_time = 6;
+}
+
+message AbilityIdentifier {
+  uint32 ability_caster_id = 1;
+  uint32 instanced_modifier_id = 2;
+  bool is_serverbuff_modifier = 3;
+  int32 local_id = 4;
+  uint32 instanced_ability_id = 5;
+  uint32 modifier_owner_id = 6;
+}
+
+message AttackResult {
+  Vector resolved_dir = 1;
+  HitCollision hit_collision = 2;
+  AttackHitEffectResult hit_eff_result = 3;
+  AbilityIdentifier ability_identifier = 4;
+  string anim_event_id = 5;
+  uint32 hashed_anim_event_id = 6;
+  uint32 bullet_fly_time_ms = 7;
+  uint32 endure_break = 8;
+  uint32 attack_timestamp_ms = 9;
+  uint32 amplify_reaction_type = 10;
+  float element_amplify_rate = 11;
+  uint32 gadget_damage_action_idx = 12;
+  bool is_resist_text = 13;
+  bool is_crit = 14;
+  bool mute_element_hurt = 15;
+  bool use_gadget_damage_action = 16;
+  uint32 attack_count = 17;
+  float element_durability_attenuation = 18;
+  uint32 target_type = 19;
+  float damage = 20;
+  float damage_shield = 21;
+  float endure_delta = 22;
+  uint32 defense_id = 23;
+  uint32 addhurt_reaction_type = 24;
+  uint32 critical_rand = 25;
+  uint32 create_count_sync_to_server = 26;
+  uint32 attacker_id = 27;
+  int32 hit_retreat_angle_compat = 28;
+  uint32 element_type = 29;
+  uint32 hit_pos_type = 30;
+}
+
+message EvtBeingHitInfo {
+  AttackResult attack_result = 1;
+  uint32 peer_id = 2;
+  uint32 frame_num = 3;
+}
+
+message EvtBeingHitNotify {
+  EvtBeingHitInfo being_hit_info = 1;
+  ForwardType forward_type = 2;
+}
+
+message EvtAnimatorParameterInfo {
+  AnimatorParameterValueInfo value = 1;
+  int32 name_id = 2;
+  bool is_server_cache = 3;
+  uint32 entity_id = 4;
+}
+
+message EvtAnimatorParameterNotify {
+  EvtAnimatorParameterInfo animator_param_info = 1;
+  ForwardType forward_type = 2;
+}
+
+message HostPlayerNotify {
+  uint32 host_uid = 1;
+  uint32 host_peer_id = 2;
+}
+
+message EvtDoSkillSuccNotify {
+  Vector forward = 1;
+  ForwardType forward_type = 2;
+  uint32 skill_id = 3;
+  uint32 caster_id = 4;
+}
+
+message EvtCreateGadgetNotify {
+  Vector init_pos = 1;
+  Vector init_euler_angles = 2;
+  repeated uint32 target_lock_point_index_list = 3;
+  repeated uint32 target_entity_id_list = 4;
+  uint32 owner_entity_id = 5;
+  uint32 prop_owner_entity_id = 6;
+  uint32 config_id = 7;
+  uint64 guid = 8;
+  uint32 entity_id = 9;
+  bool sight_group_with_owner = 10;
+  bool is_true_life_time_by_owner = 11;
+  bool is_async_load = 12;
+  bool is_peer_id_from_player = 13;
+  ForwardType forward_type = 14;
+  uint32 room_id = 15;
+  uint32 camp_type = 16;
+  uint32 target_lock_point_index = 17;
+  uint32 target_entity_id = 18;
+  uint32 camp_id = 19;
+}
+
+message EvtDestroyGadgetNotify {
+  uint32 entity_id = 1;
+  ForwardType forward_type = 2;
+}
+
+message EvtFaceToEntityNotify {
+  uint32 entity_id = 1;
+  uint32 face_entity_id = 2;
+  ForwardType forward_type = 3;
+}
+
+message EvtFaceToDirInfo {
+  Vector face_dir = 1;
+  uint32 entity_id = 2;
+}
+
+message EvtFaceToDirNotify {
+  EvtFaceToDirInfo evt_face_to_dir_info = 1;
+  ForwardType forward_type = 2;
+}
+
+message EvtCostStaminaNotify {
+  uint32 skill_id = 1;
+  float cost_stamina = 2;
+}
+
+message EvtSetAttackTargetInfo {
+  uint32 select_point_index = 1;
+  uint32 entity_id = 2;
+  uint32 attack_target_id = 3;
+}
+
+message EvtSetAttackTargetNotify {
+  EvtSetAttackTargetInfo evt_set_attack_target_info = 1;
+  ForwardType forward_type = 2;
+}
+
+message EvtAnimatorStateChangedInfo {
+  Vector pos = 1;
+  float fade_duration = 2;
+  uint32 normalized_time_compact = 3;
+  bool handle_animator_state_immediately = 4;
+  bool force_sync = 5;
+  uint32 entity_id = 6;
+  uint32 to_state_hash = 7;
+  int32 face_angle_compact = 8;
+  uint32 layer = 9;
+}
+
+message EvtCompensatePosDiffInfo {
+  Vector cur_pos = 1;
+  uint32 cur_hash = 2;
+  uint32 entity_id = 3;
+  int32 face_angle_compact = 4;
+  uint32 normalized_time_compact = 5;
+}
+
+message EvtMonsterDoBlink {
+  Vector target_rot = 1;
+  Vector target_pos = 2;
+  uint32 entity_id = 3;
+}
+
+message EvtFixedRushMove {
+  repeated uint32 animator_state_id_list = 1;
+  Vector target_pos = 2;
+  string override_collider = 3;
+  uint32 entity_id = 4;
+  float speed = 5;
+  bool need_set_is_in_air = 6;
+  bool check_animator_state_on_exit_only = 7;
+}
+
+message EvtSyncTransform {
+  Vector entity_pos = 1;
+  Vector entity_rot = 2;
+  uint32 entity_id = 3;
+}
+
+message EvtLightCoreMove {
+  Vector target_pos = 1;
+  float accelerate = 2;
+  float max_absorb_time = 3;
+  uint32 entity_id = 4;
+  float speed = 5;
+}
+
+message EvtGrapplingHookMove {
+  string override_collider = 1;
+  Vector target_pos = 2;
+  repeated uint32 animator_state_id_list = 3;
+  float max_speed = 4;
+  float acceleration = 5;
+  float speed = 6;
+  uint32 entity_id = 7;
+  bool need_set_is_in_air = 8;
+  bool check_animator_state_on_exit_only = 9;
+}
+
+message EvtAnimatorStateChangedNotify {
+  EvtAnimatorStateChangedInfo evt_animator_state_changed_info = 1;
+  ForwardType forward_type = 2;
+}
+
+message EvtRushMoveInfo {
+  Vector velocity = 1;
+  Vector rush_attack_target_pos = 2;
+  Vector pos = 3;
+  Vector rush_to_pos = 4;
+  uint32 entity_id = 5;
+  float time_range = 6;
+  int32 state_name_hash = 7;
+  int32 face_angle_compact = 8;
+}
+
+message EvtCombatSteerMotionInfo {
+  Vector velocity = 1;
+  Vector face_dir = 2;
+  Vector pos = 3;
+  uint32 entity_id = 4;
+}
+
+message EvtCombatForceSetPosInfo {
+  Vector target_pos = 1;
+  uint32 collider_entity_id = 2;
+  uint32 entity_id = 3;
+  uint32 ice_id = 4;
+}
+
+message EvtSyncEntityPositionInfo {
+  Vector pos = 1;
+  int32 face_angle_compact = 2;
+  uint32 entity_id = 3;
+  uint32 normalized_time_compact = 4;
+  uint32 state_hash = 5;
+}
+
+message EvtRushMoveNotify {
+  EvtRushMoveInfo evt_rush_move_info = 1;
+  ForwardType forward_type = 2;
+}
+
+message EvtBulletHitNotify {
+  Vector hit_normal = 1;
+  Vector hit_point = 2;
+  ForwardType forward_type = 3;
+  uint32 entity_id = 4;
+  int32 hit_box_index = 5;
+  uint32 forward_peer = 6;
+  uint32 single_bullet_id = 7;
+  uint32 hit_entity_id = 8;
+  HitColliderType hit_collider_type = 9;
+}
+
+message EvtBulletDeactiveNotify {
+  Vector disappear_pos = 1;
+  ForwardType forward_type = 2;
+  uint32 entity_id = 3;
+}
+
+message EvtEntityStartDieEndNotify {
+  bool immediately = 1;
+  uint32 entity_id = 2;
+  ForwardType forward_type = 3;
+  uint32 die_state_flag = 4;
+}
+
+message EvtBulletMoveNotify {
+  Vector cur_pos = 1;
+  ForwardType forward_type = 2;
+  uint32 entity_id = 3;
+
+  bool unknown_01 = 5000;
+}
+
+message EvtAvatarEnterFocusNotify {
+  Vector focus_forward = 1;
+  bool use_auto_focus = 2;
+  bool use_focus_sticky = 3;
+  bool fast_focus = 4;
+  bool enter_holding_focus_shoot = 5;
+  ForwardType forward_type = 6;
+  uint32 entity_id = 7;
+  bool use_gyro = 8;
+  bool disable_aim_layer = 9;
+  bool disable_anim = 10;
+  bool can_move = 11;
+  bool enter_normal_focus_shoot = 12;
+  bool show_cross_hair = 13;
+
+  int32 unknown_01 = 5000;
+}
+
+message EvtAvatarExitFocusNotify {
+  Vector finish_forward = 1;
+  ForwardType forward_type = 2;
+  uint32 entity_id = 3;
+}
+
+message EvtAvatarUpdateFocusNotify {
+  Vector focus_forward = 1;
+  uint32 entity_id = 2;
+  ForwardType forward_type = 3;
+}
+
+message AuthorityChange {
+  EntityAuthorityInfo entity_authority_info = 1;
+  uint32 authority_peer_id = 2;
+  uint32 entity_id = 3;
+}
+
+message EntityAuthorityChangeNotify {
+  repeated AuthorityChange authority_change_list = 1;
+}
+
+message AvatarBuffAddNotify {
+  uint32 buff_id = 1;
+  uint64 avatar_guid = 2;
+}
+
+message AvatarBuffDelNotify {
+  uint64 avatar_guid = 1;
+  uint32 buff_id = 2;
+}
+
+message MonsterAlertChangeNotify {
+  repeated uint32 monster_entity_list = 1;
+  uint32 is_alert = 2;
+  uint32 avatar_entity_id = 3;
+}
+
+message MonsterForceAlertNotify {
+  uint32 monster_entity_id = 1;
+}
+
+message AvatarEnterElementViewNotify {
+  bool is_triggered = 1;
+  uint32 avatar_entity_id = 2;
+}
+
+message TriggerCreateGadgetToEquipPartNotify {
+  string equip_part = 1;
+  uint32 entity_id = 2;
+  uint32 gadget_entity_id = 3;
+  uint32 gadget_id = 4;
+}
+
+message EvtEntityRenderersChangedNotify {
+  EntityRendererChangedInfo renderer_changed_info = 1;
+  bool is_server_cache = 2;
+  ForwardType forward_type = 3;
+  uint32 entity_id = 4;
+}
+
+message AnimatorForceSetAirMoveNotify {
+  uint32 entity_id = 1;
+  ForwardType forward_type = 2;
+  bool in_air_move = 3;
+}
+
+message AiSkillCdInfo {
+  map<uint32, uint32> skill_group_cd_map = 1;
+  map<uint32, uint32> skill_cd_map = 2;
+}
+
+message EvtAiSyncSkillCdNotify {
+  map<uint32, AiSkillCdInfo> ai_cd_map = 1;
+}
+
+message EvtBeingHitsCombineNotify {
+  repeated EvtBeingHitInfo evt_being_hit_info_list = 1;
+  ForwardType forward_type = 2;
+}
+
+message EvtAvatarSitDownNotify {
+  Vector position = 1;
+  uint64 chair_id = 2;
+  uint32 entity_id = 3;
+
+  int32 unknown_01 = 5000;
+}
+
+message EvtAvatarStandUpNotify {
+  uint32 entity_id = 1;
+  uint64 chair_id = 2;
+  int32 perform_id = 3;
+  int32 direction = 4;
+  int32 performID = 5;
+}
+
+message CreateMassiveEntityReq {
+  repeated ClientMassiveEntity massive_entity_list = 1;
+}
+
+message CreateMassiveEntityRsp {
+  int32 retcode = 1;
+}
+
+message CreateMassiveEntityNotify {
+  repeated ServerMassiveEntity massive_entity_list = 1;
+}
+
+message DestroyMassiveEntityNotify {
+  repeated ClientMassiveEntity massive_entity_list = 1;
+}
+
+message MassiveEntityStateChangedNotify {
+  repeated MassiveEntityState massive_entity_state_list = 1;
+}
+
+message TeamEntityInfo {
+  AbilitySyncStateInfo team_ability_info = 1;
+  uint32 team_entity_id = 2;
+  uint32 authority_peer_id = 3;
+}
+
+message SyncTeamEntityNotify {
+  repeated TeamEntityInfo team_entity_info_list = 1;
+  uint32 scene_id = 2;
+}
+
+message DelTeamEntityNotify {
+  repeated uint32 del_entity_id_list = 1;
+  uint32 scene_id = 2;
+}
+
+message EvtSyncSkillAnchorPosition {
+  Vector skill_anchor_position = 1;
+  uint32 entity_id = 2;
+}
+
+message CombatInvokeEntry {
+  bytes combat_data = 1;
+  CombatTypeArgument argument_type = 2;
+  ForwardType forward_type = 3;
+}
+
+message CombatInvocationsNotify {
+  repeated CombatInvokeEntry invoke_list = 1;
+
+  uint32 unknown_1 = 5000;
+}
+
+message ServerBuffChangeNotify {
+  enum ServerBuffChangeType {
+    SERVER_BUFF_CHANGE_TYPE_ADD_SERVER_BUFF = 0;
+    SERVER_BUFF_CHANGE_TYPE_DEL_SERVER_BUFF = 1;
+  }
+
+  repeated uint64 avatar_guid_list = 1;
+  repeated uint32 entity_id_list = 2;
+  repeated ServerBuff server_buff_list = 3;
+  bool is_creature_buff = 4;
+  ServerBuffChangeType server_buff_change_type = 5;
+}
+
+message AiThreatInfo {
+  map<uint32, uint32> ai_threat_map = 1;
+}
+
+message EvtAiSyncCombatThreatInfoNotify {
+  map<uint32, AiThreatInfo> combat_threat_info_map = 1;
+}
+
+message MassiveEntityElementOpBatchNotify {
+  int32 entity_type = 1;
+  int32 source_element_type = 2;
+  uint32 user_id = 3;
+  float attack_element_durability = 4;
+  uint32 op_idx = 5;
+  int32 reaction_source_type = 6;
+  uint32 attacker_id = 7;
+  oneof check_shape {
+    ShapeSphere shape_sphere = 8;
+    ShapeBox shape_box = 9;
+  }
+}
+
+message AiSyncInfo {
+  uint32 entity_id = 1;
+  bool is_self_killing = 2;
+  bool has_path_to_target = 3;
+}
+
+message EntityAiSyncNotify {
+  repeated uint32 local_avatar_alerted_monster_list = 1;
+  repeated AiSyncInfo info_list = 2;
+}
+
+message LuaSetOptionNotify {
+  enum LuaOptionType {
+    LUA_OPTION_TYPE_NONE = 0;
+    LUA_OPTION_TYPE_PLAYER_INPUT = 1;
+  }
+
+  string lua_set_param = 1;
+  LuaOptionType option_type = 2;
+}
+
+message EvtDestroyServerGadgetNotify {
+  uint32 entity_id = 1;
+}
+
+message EntityAiKillSelfNotify {
+  uint32 entity_id = 1;
+}
+
+message EvtAvatarLockChairReq {
+  Vector position = 1;
+  uint64 chair_id = 2;
+
+  int32 unknown_01 = 5000;
+}
+
+message EvtAvatarLockChairRsp {
+  Vector position = 1;
+  uint64 chair_id = 2;
+  int32 retcode = 3;
+  uint32 entity_id = 4;
+
+  int32 unknown_01 = 5000;
+}
+
+message ReportFightAntiCheatNotify {
+  uint32 cheat_type = 1;
+  uint32 cheat_count = 2;
+}
+
+message EvtBeingHealedNotify {
+  float real_heal_amount = 1;
+  uint32 target_id = 2;
+  float heal_amount = 3;
+  uint32 source_id = 4;
+}
+
+message EvtLocalGadgetOwnerLeaveSceneNotify {
+  uint32 entity_id = 1;
+  repeated LifeByOwner life_by_owners = 2;
+}
+
+message EvtHittingOtherInfo {
+  AttackResult attack_result = 1;
+  uint32 peer_id = 2;
+}
+
+message AbilityArgument {
+  oneof arg {
+    uint32 int_arg = 1;
+    float float_arg = 2;
+    string str_arg = 3;
+  }
+}
+
+message EvtMotionInfoDuringSteerAttack {
+  Vector face_dir = 1;
+  Vector velocity = 2;
+  Vector pos = 3;
+  uint32 entity_id = 4;
+}
+
+enum LifeByOwner {
+  LIFE_BY_OWNER_NONE = 0;
+  LIFE_BY_OWNER_V2 = 1;
+  LIFE_BY_OWNER_V3 = 2;
+}

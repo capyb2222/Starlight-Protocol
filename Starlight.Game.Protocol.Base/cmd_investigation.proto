@@ -1,0 +1,162 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message Investigation {
+  enum State {
+    STATE_INVALID = 0;
+    STATE_IN_PROGRESS = 1;
+    STATE_COMPLETE = 2;
+    STATE_REWARD_TAKEN = 3;
+  }
+
+  uint32 progress = 1;
+  uint32 total_progress = 2;
+  State state = 3;
+  uint32 id = 4;
+}
+
+message InvestigationTarget {
+  enum State {
+    STATE_INVALID = 0;
+    STATE_IN_PROGRESS = 1;
+    STATE_COMPLETE = 2;
+    STATE_REWARD_TAKEN = 3;
+  }
+
+  State state = 1;
+  uint32 investigation_id = 2;
+  uint32 quest_id = 3;
+  uint32 progress = 4;
+  uint32 total_progress = 5;
+}
+
+message PlayerInvestigationAllInfoNotify {
+  repeated InvestigationTarget investigation_target_list = 1;
+  repeated Investigation investigation_list = 2;
+}
+
+message TakeInvestigationRewardReq {
+  uint32 id = 1;
+}
+
+message TakeInvestigationRewardRsp {
+  uint32 id = 1;
+  int32 retcode = 2;
+}
+
+message TakeInvestigationTargetRewardReq {
+  uint32 quest_id = 1;
+}
+
+message TakeInvestigationTargetRewardRsp {
+  uint32 quest_id = 1;
+  int32 retcode = 2;
+}
+
+message GetInvestigationMonsterReq {
+  repeated uint32 city_id_list = 1;
+  bool is_for_mark = 2;
+}
+
+message InvestigationMonster {
+  enum LockState {
+    LOCK_STATE_NONE = 0;
+    LOCK_STATE_QUEST = 1;
+  }
+
+  Vector pos = 1;
+  WeeklyBossResinDiscountInfo weekly_boss_resin_discount_info = 2;
+  uint32 next_refresh_time = 3;
+  uint32 max_boss_chest_num = 4;
+  uint32 resin = 5;
+  uint32 id = 6;
+  uint32 level = 7;
+  uint32 monster_id = 8;
+  bool is_alive = 9;
+  bool is_area_locked = 10;
+  uint32 boss_chest_num = 11;
+  uint32 city_id = 12;
+  uint32 refresh_interval = 13;
+  uint32 group_id = 14;
+  uint32 scene_id = 15;
+  uint32 next_boss_chest_refresh_time = 16;
+  LockState lock_state = 17;
+  repeated InvestigationMonsterInfo investigation_monster_list = 18;
+}
+
+message GetInvestigationMonsterRsp {
+  repeated InvestigationMonster monster_list = 1;
+  int32 retcode = 2;
+  bool is_for_mark = 3;
+}
+
+message PlayerInvestigationNotify {
+  repeated Investigation investigation_list = 1;
+}
+
+message PlayerInvestigationTargetNotify {
+  repeated InvestigationTarget investigation_target_list = 1;
+}
+
+message MarkTargetInvestigationMonsterNotify {
+  uint32 monster_id = 1;
+  uint32 investigation_monster_id = 2;
+  uint32 scene_id = 3;
+  uint32 group_id = 4;
+  uint32 selected_investigation_id = 5;
+  InvestigationMonsterBasicInfo selected_monster = 6;
+  repeated InvestigationMonsterBasicInfo detected_point_list = 7;
+}
+
+message InvestigationMonsterUpdateNotify {
+  InvestigationMonster investigation_monster = 1;
+
+  bool unknown_01 = 5000;
+}
+
+message InvestigationQuestDailyNotify {
+}
+
+message InvestigationReadQuestDailyNotify {
+}
+
+message InvestigationMonsterBasicInfo {
+  uint32 group_id = 1;
+  uint32 scene_id = 2;
+  uint32 monster_id = 3;
+}
+
+message InvestigationMonsterInfo {
+  bool is_alive = 1;
+  uint32 refresh_interval = 2;
+  uint32 level = 3;
+  uint32 boss_chest_num = 4;
+  WeeklyBossResinDiscountInfo weekly_boss_resin_discount_info = 5;
+  Vector pos = 6;
+  uint32 resin = 7;
+  uint32 max_boss_chest_num = 8;
+  uint32 next_refresh_time = 9;
+  bool is_area_locked = 10;
+  uint32 next_boss_chest_refresh_time = 11;
+  InvestigationMonsterBasicInfo monster_basic_info = 12;
+}
+
+message MaterialHintRsp {
+  int32 retcode = 1;
+  string client_params = 2;
+}
+
+message MaterialHint {
+  VectorPlane center = 1;
+  float radius = 2;
+  uint32 EHNEMEHJMEA = 3;
+  uint32 scene_id = 4;
+  uint32 collectible = 5;
+}
+
+message MaterialHintNotify {
+  repeated MaterialHint hints = 1;
+  string client_params = 2;
+  uint32 item_id = 3;
+}

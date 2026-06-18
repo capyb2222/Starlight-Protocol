@@ -1,0 +1,82 @@
+syntax = "proto3";
+
+enum DraftInviteFailReason {
+  DRAFT_INVITE_FAIL_REASON_UNKNOWN = 0;
+  DRAFT_INVITE_FAIL_REASON_ACTIVITY_NOT_OPEN = 1;
+  DRAFT_INVITE_FAIL_REASON_ACTIVITY_PLAY_NOT_OPEN = 2;
+  DRAFT_INVITE_FAIL_REASON_SCENE_NOT_MEET = 3;
+  DRAFT_INVITE_FAIL_REASON_WORLD_NOT_MEET = 4;
+  DRAFT_INVITE_FAIL_REASON_PLAY_LIMIT_NOT_MEET = 5;
+}
+
+message DraftOwnerStartInviteReq {
+  uint32 draft_id = 1;
+}
+
+message DraftInviteFailInfo {
+  uint32 uid = 1;
+  DraftInviteFailReason reason = 2;
+}
+
+message DraftOwnerStartInviteRsp {
+  repeated DraftInviteFailInfo invite_fail_info_list = 1;
+  uint32 draft_id = 2;
+  int32 retcode = 3;
+  uint32 wrong_uid = 4;
+}
+
+message DraftOwnerInviteNotify {
+  uint32 invite_deadline_time = 1;
+  uint32 draft_id = 2;
+}
+
+message DraftGuestReplyInviteReq {
+  bool is_agree = 1;
+  uint32 draft_id = 2;
+}
+
+message DraftGuestReplyInviteRsp {
+  bool is_agree = 1;
+  int32 retcode = 2;
+  uint32 draft_id = 3;
+}
+
+message DraftGuestReplyInviteNotify {
+  uint32 guest_uid = 1;
+  bool is_agree = 2;
+  uint32 draft_id = 3;
+}
+
+message DraftInviteResultNotify {
+  bool is_all_agree = 1;
+  uint32 draft_id = 2;
+
+  repeated uint32 unknown_1 = 5000;
+}
+
+message DraftOwnerTwiceConfirmNotify {
+  uint32 twice_confirm_deadline_time = 1;
+  uint32 draft_id = 2;
+}
+
+message DraftGuestReplyTwiceConfirmReq {
+  bool is_agree = 1;
+  uint32 draft_id = 2;
+}
+
+message DraftGuestReplyTwiceConfirmRsp {
+  int32 retcode = 1;
+  bool is_agree = 2;
+  uint32 draft_id = 3;
+}
+
+message DraftTwiceConfirmResultNotify {
+  uint32 draft_id = 1;
+  bool is_all_agree = 2;
+}
+
+message DraftGuestReplyTwiceConfirmNotify {
+  uint32 guest_uid = 1;
+  uint32 draft_id = 2;
+  bool is_agree = 3;
+}

@@ -1,0 +1,145 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum ScenePlayBattleState {
+  SCENE_PLAY_BATTLE_STATE_NONE = 0;
+  SCENE_PLAY_BATTLE_STATE_INIT = 1;
+  SCENE_PLAY_BATTLE_STATE_PREPARE = 2;
+  SCENE_PLAY_BATTLE_STATE_READY = 3;
+  SCENE_PLAY_BATTLE_STATE_PRESTART = 4;
+  SCENE_PLAY_BATTLE_STATE_START = 5;
+  SCENE_PLAY_BATTLE_STATE_STOP = 6;
+}
+
+message ScenePlayBattleInfo {
+  repeated uint32 progress_stage_list = 1;
+  uint32 mode = 2;
+  uint32 play_type = 3;
+  uint32 type = 4;
+  uint32 play_id = 5;
+  uint32 progress = 6;
+  uint32 start_time = 7;
+  uint32 prepare_end_time = 8;
+  uint32 duration = 9;
+  uint32 state = 10;
+}
+
+message ScenePlayBattleInfoNotify {
+  ScenePlayBattleInfo battle_info = 1;
+}
+
+message ScenePlayOwnerCheckReq {
+  bool is_skip_match = 1;
+  uint32 play_id = 2;
+}
+
+message ScenePlayOwnerCheckRsp {
+  repeated uint32 param_list = 1;
+  uint32 play_id = 2;
+  bool is_skip_match = 3;
+  uint32 wrong_uid = 4;
+  int32 retcode = 5;
+}
+
+message ScenePlayOwnerStartInviteReq {
+  bool is_skip_match = 1;
+  uint32 play_id = 2;
+}
+
+message ScenePlayOwnerStartInviteRsp {
+  bool is_skip_match = 1;
+  uint32 play_id = 2;
+  int32 retcode = 3;
+}
+
+message ScenePlayOwnerInviteNotify {
+  uint32 play_id = 1;
+  uint32 invite_cd = 2;
+  bool is_remain_reward = 3;
+}
+
+message ScenePlayGuestReplyInviteReq {
+  uint32 play_id = 1;
+  bool is_agree = 2;
+}
+
+message ScenePlayGuestReplyInviteRsp {
+  int32 retcode = 1;
+  bool is_agree = 2;
+  uint32 play_id = 3;
+}
+
+message ScenePlayGuestReplyNotify {
+  bool is_agree = 1;
+  uint32 guest_uid = 2;
+  uint32 play_id = 3;
+}
+
+message ScenePlayInviteResultNotify {
+  bool is_all_agree = 1;
+  uint32 play_id = 2;
+}
+
+message ScenePlayInfo {
+  uint32 play_type = 1;
+  uint32 entry_id = 2;
+  uint32 play_id = 3;
+  bool is_open = 4;
+}
+
+message ScenePlayInfoListNotify {
+  repeated ScenePlayInfo play_info_list = 1;
+}
+
+message ScenePlayBattleInterruptNotify {
+  uint32 play_type = 1;
+  uint32 interrupt_state = 2;
+  uint32 play_id = 3;
+}
+
+message ScenePlayBattleSettlePlayerInfo {
+  string nickname = 1;
+  ProfilePicture profile_picture = 2;
+  string online_id = 3;
+  repeated ExhibitionDisplayInfo card_list = 4;
+  uint32 uid = 5;
+  uint32 head_image = 6;
+  uint32 statistic_id = 7;
+  int64 param = 8;
+}
+
+message ScenePlayBattleSettleRewardInfo {
+  repeated ItemParam reward_item_list = 1;
+  uint32 uid = 2;
+}
+
+message ScenePlayBattleResultNotify {
+  repeated ScenePlayBattleSettleRewardInfo settle_reward_info_list = 1;
+  repeated ScenePlayBattleSettlePlayerInfo settle_player_info_list = 2;
+  uint32 play_id = 3;
+  bool is_win = 4;
+  uint32 cost_time = 5;
+  uint32 play_type = 6;
+}
+
+message ScenePlayBattleUidOpNotify {
+  string param_str = 1;
+  repeated uint32 param_list = 2;
+  repeated uint32 uid_list = 3;
+  repeated uint32 param_target_list = 4;
+  uint32 entity_id = 5;
+  uint32 play_id = 6;
+  uint32 param_duration = 7;
+  uint32 param_index = 8;
+  uint32 op = 9;
+  uint32 play_type = 10;
+}
+
+message ScenePlayBattleInfoListNotify {
+  repeated ScenePlayBattleInfo battle_info_list = 1;
+}
+
+message ScenePlayOutofRegionNotify {
+  uint32 play_id = 1;
+}

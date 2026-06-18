@@ -1,0 +1,409 @@
+syntax = "proto3";
+
+import "define.proto";
+
+enum ChapterState {
+  CHAPTER_STATE_INVALID = 0;
+  CHAPTER_STATE_UNABLE_TO_BEGIN = 1;
+  CHAPTER_STATE_BEGIN = 2;
+  CHAPTER_STATE_END = 3;
+}
+
+enum BargainResultType {
+  BARGAIN_RESULT_TYPE_COMPLETE_SUCC = 0;
+  BARGAIN_RESULT_TYPE_SINGLE_FAIL = 1;
+  BARGAIN_RESULT_TYPE_COMPLETE_FAIL = 2;
+}
+
+message QuestListNotify {
+  repeated Quest quest_list = 1;
+}
+
+message QuestListUpdateNotify {
+  repeated Quest quest_list = 1;
+}
+
+message QuestDelNotify {
+  uint32 quest_id = 1;
+}
+
+message ChildQuest {
+  uint32 quest_config_id = 1;
+  uint32 quest_id = 2;
+  uint32 state = 3;
+}
+
+message ParentQuestRandomInfo {
+  repeated uint32 factor_list = 1;
+  uint32 template_id = 2;
+  uint32 entrance_id = 3;
+}
+
+message InferenceWordInfo {
+  uint32 word_id = 1;
+  uint32 unlock_by_word_id = 2;
+  bool is_associate = 3;
+  bool is_submit = 4;
+  bool is_interpret = 5;
+}
+
+message InferencePageInfo {
+  repeated InferenceWordInfo unlock_word_list = 1;
+  uint32 page_id = 2;
+}
+
+message ParentQuest {
+  repeated int32 quest_var = 1;
+  repeated ChildQuest child_quest_list = 2;
+  map<uint32, uint32> time_var_map = 3;
+  repeated InferencePageInfo inference_page_list = 4;
+  ParentQuestRandomInfo random_info = 5;
+  uint32 parent_quest_state = 6;
+  uint32 parent_quest_id = 7;
+  bool is_random = 8;
+  bool is_finished = 9;
+  uint32 accept_time = 10;
+  uint32 quest_var_seq = 11;
+  uint64 video_key = 12;
+}
+
+message FinishedParentQuestNotify {
+  repeated ParentQuest parent_quest_list = 1;
+}
+
+message FinishedParentQuestUpdateNotify {
+  repeated ParentQuest parent_quest_list = 1;
+}
+
+message AddQuestContentProgressReq {
+  uint32 param = 1;
+  uint32 content_type = 2;
+  uint32 add_progress = 3;
+}
+
+message AddQuestContentProgressRsp {
+  int32 retcode = 1;
+  uint32 content_type = 2;
+}
+
+message QuestCreateEntityReq {
+  CreateEntityInfo entity = 1;
+  bool is_rewind = 2;
+  uint32 parent_quest_id = 3;
+  uint32 quest_id = 4;
+}
+
+message QuestCreateEntityRsp {
+  CreateEntityInfo entity = 1;
+  uint32 entity_id = 2;
+  bool is_rewind = 3;
+  int32 retcode = 4;
+  uint32 quest_id = 5;
+  uint32 parent_quest_id = 6;
+}
+
+message QuestDestroyEntityReq {
+  uint32 scene_id = 1;
+  uint32 entity_id = 2;
+  uint32 quest_id = 3;
+}
+
+message QuestDestroyEntityRsp {
+  int32 retcode = 1;
+  uint32 scene_id = 2;
+  uint32 quest_id = 3;
+  uint32 entity_id = 4;
+}
+
+message ChapterStateNotify {
+  message NeedPlayerLevel {
+    bool is_limit = 1;
+    uint32 config_need_player_level = 2;
+  }
+
+  message NeedBeginTime {
+    uint32 config_need_begin_time = 1;
+    bool is_limit = 2;
+  }
+
+  NeedPlayerLevel need_player_level = 1;
+  NeedBeginTime need_begin_time = 2;
+  uint32 chapter_id = 3;
+  ChapterState chapter_state = 4;
+}
+
+message QuestProgressUpdateNotify {
+  repeated uint32 finish_progress_list = 1;
+  repeated uint32 fail_progress_list = 2;
+  uint32 quest_id = 3;
+}
+
+message QuestVarOp {
+  bool is_add = 1;
+  int32 value = 2;
+  uint32 index = 3;
+}
+
+message QuestUpdateQuestVarReq {
+  repeated QuestVarOp quest_var_op_list = 1;
+  uint32 parent_quest_id = 2;
+  uint32 parent_quest_var_seq = 3;
+  uint32 quest_id = 4;
+}
+
+message QuestUpdateQuestVarRsp {
+  uint32 parent_quest_id = 1;
+  uint32 quest_id = 2;
+  uint32 parent_quest_var_seq = 3;
+  int32 retcode = 4;
+}
+
+message QuestUpdateQuestVarNotify {
+  repeated int32 quest_var = 1;
+  uint32 parent_quest_var_seq = 2;
+  uint32 parent_quest_id = 3;
+}
+
+message QuestDestroyNpcReq {
+  uint32 npc_id = 1;
+  uint32 parent_quest_id = 2;
+}
+
+message QuestDestroyNpcRsp {
+  uint32 npc_id = 1;
+  uint32 parent_quest_id = 2;
+  int32 retcode = 3;
+}
+
+message BargainSnapshot {
+  uint32 price_low_limit = 1;
+  uint32 expected_price = 2;
+  uint32 bargain_id = 3;
+  int32 cur_mood = 4;
+}
+
+message BargainStartNotify {
+  BargainSnapshot snapshot = 1;
+  uint32 bargain_id = 2;
+}
+
+message BargainOfferPriceReq {
+  uint32 price = 1;
+  uint32 bargain_id = 2;
+}
+
+message BargainOfferPriceRsp {
+  uint32 result_param = 1;
+  BargainResultType bargain_result = 2;
+  int32 retcode = 3;
+  int32 cur_mood = 4;
+}
+
+message BargainTerminateNotify {
+  uint32 bargain_id = 1;
+}
+
+message GetBargainDataReq {
+  uint32 bargain_id = 1;
+}
+
+message GetBargainDataRsp {
+  BargainSnapshot snapshot = 1;
+  int32 retcode = 2;
+  uint32 bargain_id = 3;
+}
+
+message GetAllActivatedBargainDataReq {
+}
+
+message GetAllActivatedBargainDataRsp {
+  repeated BargainSnapshot snapshot_list = 1;
+  int32 retcode = 2;
+}
+
+message ServerCondMeetQuestListUpdateNotify {
+  repeated uint32 del_quest_id_list = 1;
+  repeated uint32 add_quest_id_list = 2;
+}
+
+message QuestGlobalVar {
+  int32 value = 1;
+  uint32 key = 2;
+}
+
+message QuestGlobalVarNotify {
+  repeated QuestGlobalVar var_list = 1;
+}
+
+message QuestTransmitReq {
+  uint32 point_id = 1;
+  uint32 quest_id = 2;
+}
+
+message QuestTransmitRsp {
+  uint32 quest_id = 1;
+  uint32 point_id = 2;
+  int32 retcode = 3;
+}
+
+message PersonalLineAllDataReq {
+}
+
+message LockedPersonallineData {
+  message QuestParam {
+    uint32 chapter_id = 1;
+    uint32 quest_id = 2;
+  }
+
+  enum LockReason {
+    LOCK_REASON_LEVEL = 0;
+    LOCK_REASON_QUEST = 1;
+  }
+
+  uint32 personal_line_id = 1;
+  LockReason lock_reason = 2;
+  oneof param {
+    uint32 chapter_id = 3;
+    uint32 level = 4;
+    QuestParam quest_param = 5;
+  }
+}
+
+message PersonalLineAllDataRsp {
+  repeated uint32 can_be_unlocked_personal_line_list = 1;
+  repeated uint32 ongoing_personal_line_list = 2;
+  repeated LockedPersonallineData locked_personal_line_list = 3;
+  uint32 legendary_key_count = 4;
+  int32 retcode = 5;
+  uint32 cur_finished_daily_task_count = 6;
+
+  repeated uint32 unknown_01 = 5000;
+}
+
+message RedeemLegendaryKeyReq {
+}
+
+message RedeemLegendaryKeyRsp {
+  uint32 legendary_key_count = 1;
+  int32 retcode = 2;
+}
+
+message UnlockPersonalLineReq {
+  uint32 personal_line_id = 1;
+}
+
+message UnlockPersonalLineRsp {
+  uint32 personal_line_id = 1;
+  int32 retcode = 2;
+  oneof param {
+    uint32 level = 3;
+    uint32 chapter_id = 4;
+  }
+}
+
+message CancelFinishParentQuestNotify {
+  uint32 parent_quest_id = 1;
+}
+
+message QuestUpdateQuestTimeVarNotify {
+  map<uint32, uint32> time_var_map = 1;
+  uint32 parent_quest_id = 2;
+}
+
+message PersonalLineNewUnlockNotify {
+  repeated uint32 personal_line_id_list = 1;
+}
+
+message NpcTalkStateNotify {
+  bool is_ban = 1;
+}
+
+message GetQuestLackingResourceReq {
+  uint32 quest_id = 1;
+}
+
+message GetQuestLackingResourceRsp {
+  map<uint32, uint32> lacked_npc_map = 1;
+  repeated uint32 lacked_place_list = 2;
+  map<uint32, uint32> lacked_place_map = 3;
+  repeated uint32 lacked_npc_list = 4;
+  uint32 quest_id = 5;
+  int32 retcode = 6;
+
+  GetQuestLackingResourceReq unknown_01 = 5000;
+}
+
+message GetParentQuestVideoKeyReq {
+  uint32 parent_quest_id = 1;
+}
+
+message GetParentQuestVideoKeyRsp {
+  uint32 parent_quest_id = 1;
+  int32 retcode = 2;
+  uint64 video_key = 3;
+}
+
+message ParentQuestInferenceDataNotify {
+  repeated InferencePageInfo inference_page_list = 1;
+  uint32 parent_quest_id = 2;
+
+  bool unknown_01 = 5000;
+}
+
+message InterpretInferenceWordReq {
+  uint32 page_id = 1;
+  uint32 word_id = 2;
+}
+
+message InterpretInferenceWordRsp {
+  uint32 word_id = 1;
+  uint32 page_id = 2;
+  int32 retcode = 3;
+}
+
+message AssociateInferenceWordReq {
+  uint32 page_id = 1;
+  uint32 associate_word_id = 2;
+  uint32 base_word_id = 3;
+}
+
+message AssociateInferenceWordRsp {
+  uint32 page_id = 1;
+  uint32 base_word_id = 2;
+  int32 retcode = 3;
+  uint32 associate_word_id = 4;
+}
+
+message SubmitInferenceWordReq {
+  uint32 page_id = 1;
+  uint32 word_id = 2;
+}
+
+message SubmitInferenceWordRsp {
+  uint32 word_id = 1;
+  uint32 page_id = 2;
+  int32 retcode = 3;
+  uint32 conclusion_id = 4;
+}
+
+message QuestRenameAvatarReq {
+  string avatar_name = 1;
+  bool is_check = 2;
+  uint32 rename_id = 3;
+}
+
+message QuestRenameAvatarRsp {
+  string avatar_name = 1;
+  int32 retcode = 2;
+  uint32 rename_id = 3;
+  bool is_check = 4;
+  RenameCooldownInfo cooldown_info = 5;
+}
+
+message InfernceWordInfo {
+  uint32 word_id = 1;
+  bool is_interpret = 2;
+  bool is_submit = 3;
+  bool is_associate = 4;
+  uint32 unlock_by_word_id = 5;
+}

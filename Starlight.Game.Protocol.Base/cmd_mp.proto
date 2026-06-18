@@ -1,0 +1,180 @@
+syntax = "proto3";
+
+import "define.proto";
+
+message PlayerApplyEnterMpNotify {
+  OnlinePlayerInfo src_player_info = 1;
+  uint32 src_app_id = 2;
+  uint32 src_thread_index = 3;
+
+  bool unknown_01 = 5000;
+}
+
+message PlayerApplyEnterMpReq {
+  uint32 target_uid = 1;
+}
+
+message PlayerApplyEnterMpRsp {
+  uint32 target_uid = 1;
+  uint32 param = 2;
+  int32 retcode = 3;
+}
+
+message PlayerApplyEnterMpResultNotify {
+  enum Reason {
+    REASON_PLAYER_JUDGE = 0;
+    REASON_SCENE_CANNOT_ENTER = 1;
+    REASON_PLAYER_CANNOT_ENTER_MP = 2;
+    REASON_SYSTEM_JUDGE = 3;
+    REASON_ALLOW_ENTER_PLAYER_FULL = 4;
+    REASON_WORLD_LEVEL_LOWER_THAN_HOST = 5;
+    REASON_HOST_IN_MATCH = 6;
+    REASON_PLAYER_IN_BLACKLIST = 7;
+    REASON_PS_PLAYER_NOT_ACCEPT_OTHERS = 8;
+    REASON_HOST_IS_BLOCKED = 9;
+    REASON_OTHER_DATA_VERSION_NOT_LATEST = 10;
+    REASON_DATA_VERSION_NOT_LATEST = 11;
+    REASON_PLAYER_NOT_IN_PLAYER_WORLD = 12;
+    REASON_MAX_PLAYER = 13;
+  }
+
+  string target_nickname = 1;
+  Reason reason = 2;
+  bool is_agreed = 3;
+  uint32 target_uid = 4;
+}
+
+message PlayerApplyEnterMpResultReq {
+  uint32 apply_uid = 1;
+  bool is_agreed = 2;
+}
+
+message PlayerApplyEnterMpResultRsp {
+  uint32 apply_uid = 1;
+  int32 retcode = 2;
+  bool is_agreed = 3;
+  uint32 param = 4;
+}
+
+message PlayerQuitFromMpNotify {
+  enum QuitReason {
+    QUIT_REASON_INVALID = 0;
+    QUIT_REASON_HOST_NO_OTHER_PLAYER = 1;
+    QUIT_REASON_KICK_BY_HOST = 2;
+    QUIT_REASON_BACK_TO_MY_WORLD = 3;
+    QUIT_REASON_KICK_BY_HOST_LOGOUT = 4;
+    QUIT_REASON_KICK_BY_HOST_BLOCK = 5;
+    QUIT_REASON_BE_BLOCKED = 6;
+    QUIT_REASON_KICK_BY_HOST_ENTER_HOME = 7;
+    QUIT_REASON_HOST_SCENE_INVALID = 8;
+    QUIT_REASON_KICK_BY_PLAY = 9;
+    QUIT_REASON_KICK_BY_ISLAND_PARTY_GALLERY_START_FAILED = 10;
+  }
+
+  QuitReason reason = 1;
+}
+
+message PlayerPreEnterMpNotify {
+  enum State {
+    STATE_INVALID = 0;
+    STATE_START = 1;
+    STATE_TIMEOUT = 2;
+  }
+
+  string nickname = 1;
+  State state = 2;
+  uint32 uid = 3;
+}
+
+message GetPlayerMpModeAvailabilityReq {
+}
+
+message GetPlayerMpModeAvailabilityRsp {
+  repeated uint32 param_list = 1;
+  int32 mp_ret = 2;
+  int32 retcode = 3;
+}
+
+message PlayerSetOnlyMPWithPSPlayerReq {
+  bool is_only = 1;
+}
+
+message PlayerSetOnlyMPWithPSPlayerRsp {
+  bool is_only = 1;
+  int32 retcode = 2;
+}
+
+message PSPlayerApplyEnterMpReq {
+  string target_psn_id = 1;
+}
+
+message PSPlayerApplyEnterMpRsp {
+  string target_psn_id = 1;
+  int32 retcode = 2;
+  uint32 param = 3;
+}
+
+message MpPlayOwnerCheckReq {
+  uint32 mp_play_id = 1;
+  bool is_skip_match = 2;
+}
+
+message MpPlayOwnerCheckRsp {
+  bool is_skip_match = 1;
+  int32 retcode = 2;
+  uint32 wrong_uid = 3;
+  uint32 mp_play_id = 4;
+}
+
+message MpPlayOwnerStartInviteReq {
+  uint32 mp_play_id = 1;
+  bool is_skip_match = 2;
+}
+
+message MpPlayOwnerStartInviteRsp {
+  uint32 mp_play_id = 1;
+  int32 retcode = 2;
+  bool is_skip_match = 3;
+}
+
+message MpPlayOwnerInviteNotify {
+  uint32 cd = 1;
+  bool is_remain_reward = 2;
+  uint32 mp_play_id = 3;
+}
+
+message MpPlayGuestReplyInviteReq {
+  bool is_agree = 1;
+  uint32 mp_play_id = 2;
+}
+
+message MpPlayGuestReplyInviteRsp {
+  int32 retcode = 1;
+  uint32 mp_play_id = 2;
+}
+
+message MpPlayGuestReplyNotify {
+  bool is_agree = 1;
+  uint32 uid = 2;
+  uint32 mp_play_id = 3;
+}
+
+message MpPlayPrepareNotify {
+  uint32 prepare_end_time = 1;
+  uint32 mp_play_id = 2;
+}
+
+message MpPlayInviteResultNotify {
+  bool all_agree = 1;
+  uint32 mp_play_id = 2;
+}
+
+message MpPlayPrepareInterruptNotify {
+  uint32 mp_play_id = 1;
+}
+
+message MpBlockNotify {
+  uint32 end_time = 1;
+
+  bool unknown_01 = 5000;
+}

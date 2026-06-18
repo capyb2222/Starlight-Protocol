@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+message H5ActivityInfo {
+  string prefab_path = 1;
+  string url = 2;
+  uint32 h5_activity_id = 3;
+  uint32 begin_time = 4;
+  uint32 content_close_time = 5;
+  uint32 h5_schedule_id = 6;
+  uint32 end_time = 7;
+  bool is_entrance_open = 8;
+}
+
+message GetAllH5ActivityInfoReq {
+}
+
+message GetAllH5ActivityInfoRsp {
+  repeated H5ActivityInfo h5_activity_info_list = 1;
+  uint32 client_red_dot_timestamp = 2;
+  int32 retcode = 3;
+}
+
+message H5ActivityIdsNotify {
+  map<uint32, uint32> h5_activity_map = 1;
+  uint32 client_red_dot_timestamp = 2;
+}
+
+message SetH5ActivityRedDotTimestampReq {
+  uint32 client_red_dot_timestamp = 1;
+}
+
+message SetH5ActivityRedDotTimestampRsp {
+  int32 retcode = 1;
+}
