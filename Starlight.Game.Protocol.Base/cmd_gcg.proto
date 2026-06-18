@@ -437,8 +437,8 @@ message GCGDuelChallenge {
 }
 
 message GCGOpTimer {
-  uint64 begin_time = 1;
-  uint64 time_stamp = 2;
+  fixed64 begin_time = 1;
+  fixed64 time_stamp = 2;
   uint32 controller_id = 3;
 }
 

@@ -14,10 +14,10 @@ enum UgcDungeonSettleType {
   UGC_DUNGEON_SETTLE_TYPE_TIME_UP = 2;
 }
 
-enum GLNOHEBLMJP {
-  GLNOHEBLMJP_EDIT_UGC_DUNGEON_EDIT = 0;
-  GLNOHEBLMJP_EDIT_UGC_DUNGEON_AUDIT = 1;
-  GLNOHEBLMJP_EDIT_UGC_DUNGEON_PUBLISHED = 2;
+enum EditUgcDungeonState {
+  EditUgcDungeonState_EDIT_UGC_DUNGEON_EDIT = 0;
+  EditUgcDungeonState_EDIT_UGC_DUNGEON_AUDIT = 1;
+  EditUgcDungeonState_EDIT_UGC_DUNGEON_PUBLISHED = 2;
 }
 
 enum EnterUgcDungeonType {
@@ -264,7 +264,7 @@ message UgcDungeonBrief {
   uint32 first_publish_time = 15;
   uint32 dungeon_id = 16;
   uint32 publish_time = 17;
-  GLNOHEBLMJP edit_state = 18;
+  EditUgcDungeonState edit_state = 18;
 }
 
 message UgcDungeonCandidateTeamAvatarInfo {

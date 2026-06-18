@@ -284,9 +284,9 @@ message ForgeQueueManipulateReq {
 }
 
 message ForgeQueueManipulateRsp {
-  repeated ItemParam return_item_list = 1;
-  repeated ItemParam extra_output_item_list = 2;
-  repeated ItemParam output_item_list = 3;
+  repeated ItemHint return_item_list = 1;
+  repeated ItemHint extra_output_item_list = 2;
+  repeated ItemHint output_item_list = 3;
   ForgeQueueManipulateType manipulate_type = 4;
   int32 retcode = 5;
 }

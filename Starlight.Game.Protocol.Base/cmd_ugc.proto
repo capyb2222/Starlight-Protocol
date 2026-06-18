@@ -88,12 +88,34 @@ message GetUgcBriefInfoReq {
   uint64 ugc_guid = 2;
 }
 
+message MusicGameSocial {
+  uint32 like_num = 1;
+  uint32 play_num = 2;
+}
+
+message MusicBriefInfo {
+  MusicGameSocial social = 1;
+  string creator_nickname = 2;
+  string psn_id = 3;
+  string xbox_id = 4;
+  repeated uint32 beatmap_category_id_list = 5;
+  uint32 beatmap_entry_type = 6;
+  uint32 max_score = 7;
+  uint64 ugc_guid = 8;
+  bool is_stored = 9;
+  bool is_played = 10;
+  bool is_allow_import = 11;
+  bool is_psn_platform = 12;
+  uint32 publish_time = 13;
+  uint32 music_id = 14;
+}
+
 message GetUgcBriefInfoRsp {
   int32 retcode = 1;
   UgcType ugc_type = 2;
   uint64 ugc_guid = 3;
   oneof brief {
-    UgcMusicBriefInfo music_brief_info = 4;
+    MusicBriefInfo music_brief_info = 4;
   }
 }
 
@@ -185,10 +207,14 @@ message LanV5CardEntry {
   uint32 unknown_5 = 5004;
 }
 
+message LanV5CardSocial {
+  uint32 like_num = 1;
+}
+
 message LanV5CardBriefInfo {
   bool is_liked = 1;
   bool is_stored = 2;
-  UnknownMessage social = 3;
+  LanV5CardSocial social = 3;
   uint32 slot_id = 4;
   string creator_nickname = 5;
   uint32 audit_state = 6;

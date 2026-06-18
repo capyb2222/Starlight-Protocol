@@ -261,14 +261,33 @@ message DungeonSettleNotify {
     UnknownMessage natlan_drill_battle_settle_info_unknown_ = 55;
     UnknownMessage natlan_arena_settle_info_unknown_ = 56;
     UnknownMessage saurus1_v3_settle_info = 57;
-    UnknownMessage diversity_battle_settle_info = 58;
-    UnknownMessage theme_park_parkour_settle_info = 59;
-    UnknownMessage theme_park_triathlon_settle_info = 60;
+    DiversityBattleSettleInfo diversity_battle_settle_info = 58;
+    ThemeParkParkourSettleInfo theme_park_parkour_settle_info = 59;
+    ThemeParkTriathlonSettleInfo theme_park_triathlon_settle_info = 60;
     UnknownMessage mvm2_pve_settle_info = 61;
     UnknownMessage mvm2_simulate_settle_info = 62;
   }
 
   repeated uint32 unknown_32 = 5000;
+}
+
+message DiversityBattleSettleInfo {
+  uint32 difficulty_id = 1;
+  uint32 level_id = 2;
+  repeated uint32 score_list = 3;
+  bool is_new_record = 4;
+}
+
+message ThemeParkParkourSettleInfo {
+  // PFGDKNIPEKG
+  bool unknown_1 = 1;
+  uint32 level_id = 2;
+}
+
+message ThemeParkTriathlonSettleInfo {
+  // PFGDKNIPEKG
+  bool unknown_1 = 1;
+  uint32 level_id = 2;
 }
 
 message DungeonPlayerDieNotify {
