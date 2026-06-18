@@ -1,6 +1,6 @@
 import { unlinkSync } from "node:fs";
 
-const ID_REGEX = /CmdId: (\d+)/;
+const ID_REGEX = /(CmdId): (\d+)/i;
 const MESSAGE_REGEX = /message (.+) {/;
 const ENUM_REGEX = /enum (.+) {/;
 const OBFUSCATED_REGEX = /[A-Z]{11}/;
