@@ -1,3 +1,5 @@
+root = true
+
 [*]
 charset = utf-8
 indent_size = 4
@@ -6,6 +8,9 @@ insert_final_newline = true
 max_line_length = 120
 tab_width = 4
 trim_trailing_whitespace = true
+
+[{*.sh,*.md,.gitignore,.gitattributes}]
+end_of_line = lf
 
 [*.proto]
 indent_size = 2
