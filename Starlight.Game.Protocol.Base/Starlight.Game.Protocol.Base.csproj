@@ -12,18 +12,15 @@
     </ItemGroup>
 
     <ItemGroup>
+        <AdditionalFiles Include="cmd_*.proto" SLProtoRole="Base">
+            <Link>Protos\%(Filename)%(Extension)</Link>
+        </AdditionalFiles>
+
         <!-- Version-independent shared types: emitted once here as self-serializable
              POCOs/enums (define.proto messages + enums, retcode.proto's Retcode enum). -->
         <AdditionalFiles Include="extra.proto" SLProtoRole="Independent"/>
         <AdditionalFiles Include="define.proto" SLProtoRole="Independent"/>
         <AdditionalFiles Include="retcode.proto" SLProtoRole="Independent"/>
-    </ItemGroup>
-
-    <!-- Display-only: cmd_*.proto files grouped under a Protos\ folder in Solution Explorer -->
-    <ItemGroup>
-        <AdditionalFiles Include="cmd_*.proto" SLProtoRole="Base">
-            <Link>Protos\%(Filename)%(Extension)</Link>
-        </AdditionalFiles>
     </ItemGroup>
 
     <ItemGroup>
