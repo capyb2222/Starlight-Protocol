@@ -7,13 +7,13 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <ProjectReference Include="..\..\Libraries\Starlight.Protobuf\Starlight.Protobuf.csproj" />
-        <ProjectReference Include="..\..\Libraries\Starlight.Protobuf.Compiler\Starlight.Protobuf.Compiler.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
-        <ProjectReference Include="..\Starlight.Game.Protocol.Base\Starlight.Game.Protocol.Base.csproj" />
+        <ProjectReference Include="..\..\Libraries\Starlight.Protobuf\Starlight.Protobuf.csproj"/>
+        <ProjectReference Include="..\..\Libraries\Starlight.Protobuf.Compiler\Starlight.Protobuf.Compiler.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+        <ProjectReference Include="..\Starlight.Game.Protocol.Base\Starlight.Game.Protocol.Base.csproj"/>
     </ItemGroup>
 
     <ItemGroup>
-        <AdditionalFiles Include="_meta.proto" SLProtoRole="Version" />
+        <AdditionalFiles Include="_meta.proto" SLProtoRole="Version"/>
 
         <!-- Base protos: parsed for name/field correlation, no POCO emission.
              The canonical POCOs are emitted once by Starlight.Game.Protocol.Base. -->
@@ -23,9 +23,9 @@
 
         <!-- Shared base imports: present only so version proto `import` statements resolve.
              Not correlated, not emitted. -->
-        <AdditionalFiles Include="..\Starlight.Game.Protocol.Base\extra.proto" SLProtoRole="Import" Link="Base\extra.proto" />
-        <AdditionalFiles Include="..\Starlight.Game.Protocol.Base\define.proto" SLProtoRole="Import" Link="Base\define.proto" />
-        <AdditionalFiles Include="..\Starlight.Game.Protocol.Base\retcode.proto" SLProtoRole="Import" Link="Base\retcode.proto" />
+        <AdditionalFiles Include="..\Starlight.Game.Protocol.Base\extra.proto" SLProtoRole="Import" Link="Base\extra.proto"/>
+        <AdditionalFiles Include="..\Starlight.Game.Protocol.Base\define.proto" SLProtoRole="Import" Link="Base\define.proto"/>
+        <AdditionalFiles Include="..\Starlight.Game.Protocol.Base\retcode.proto" SLProtoRole="Import" Link="Base\retcode.proto"/>
     </ItemGroup>
 
     <ItemGroup>
@@ -35,7 +35,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="SLProtoRole" />
+        <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="SLProtoRole"/>
     </ItemGroup>
 
 </Project>
