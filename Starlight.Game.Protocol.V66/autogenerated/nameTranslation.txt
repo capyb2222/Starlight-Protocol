@@ -52,7 +52,7 @@ ABKPJEOIJGM⇨group_map
 ABLJIIPIFLA⇨TakeOfferingLevelRewardReq
 ABLMFKHEDJL⇨gacha_schedule_id
 ABMBFAANFIG⇨rod_id
-ABMMMEJHCPD⇨_ReunionReportType
+ABMMMEJHCPD⇨_ReunionReportedType
 ABMNGAPGFCI⇨DungeonCandidateTeamDismissReason
 ABOCAKHBPIN⇨_BeyondClientEntityAiConfigTemplate
 ABOGBAJLOHN⇨SceneGalleryTeamChainInfo
@@ -715,7 +715,7 @@ BMEIGMBMFFD⇨PlayerLoginReq
 BMEJOPLMMDO⇨VehicleInteractType
 BMFAIAIBKFA⇨_AnimalViewDetailInfo
 BMGEGHGKHGE⇨SetCodexPushtipsReadRsp
-BMGFDPJIKIO⇨_DetailVersionType
+BMGFDPJIKIO⇨Version
 BMGLJGPLLHI⇨_HideAndSeekV4PlayerBattleInfo
 BMGLLOAKFOO⇨TakeMaterialDeleteReturnReq
 BMGPMNPMBKL⇨scene_id
@@ -1704,7 +1704,7 @@ EDBLGIMDFDD⇨_is_gift_received
 EDCAAFCNPEF⇨BlossomScheduleInfo
 EDCGGHJPHGC⇨chat_sequence
 EDCIDGAOHNA⇨TeamChainDungeonInfoNotify
-EDDLAKBBKHG⇨_ChangeReason
+EDDLAKBBKHG⇨_StoreItemChangeReason
 EDEGGDOAGLK⇨EnterWorldAreaRsp
 EDENAHCAHKD⇨target_nickname
 EDFBMPBANJG⇨GCGMsgCardUpdate
@@ -2772,7 +2772,7 @@ GKKDECCKJEN⇨PlayTeamEntityInfo
 GKKOAAACHLD⇨TakeEffigyFirstPassRewardReq
 GKLJCHMHEDH⇨unlocked_point_list
 GKNPAOBECJE⇨QuestUpdateQuestVarNotify
-GKNPCPOMKCB⇨_DungeonCandidateAvatarType
+GKNPCPOMKCB⇨_UgcDungeonCandidateAvatarType
 GKOFBIMMDBO⇨_accepted_chat_list
 GKPCONJPJJN⇨trader_id
 GKPEENCCOJD⇨_FeverBattleSettleInfo
@@ -3062,7 +3062,7 @@ HFPNDMEEFHL⇨GCGMsgRemoveCards
 HGAELOAAEJP⇨_DailyAttendanceDataNotify
 HGBIHJIKADM⇨security_cmd_reply
 HGBPFOJGAHP⇨RogueSwitchAvatarRsp
-HGDCPLPIMHJ⇨ChangHpReason
+HGDCPLPIMHJ⇨ChangeHpReason
 HGDEBDPLPBO⇨_SetReliquaryStarStateRsp
 HGDJJJLPFIL⇨VintageMarketStoreUnlockSlotReq
 HGDNABFGMHG⇨HomeGetBlueprintSlotInfoReq
@@ -3467,6 +3467,7 @@ IELICDDFKNI⇨AreaPlayType
 IEOKCJJNOLL⇨main_prop_id
 IEPBIDLCOKO⇨HomeKickPlayerRsp
 IEPCGFEHLMP⇨_mirrored_scene_id
+IFAAFDHMADK⇨_PacmanDungeonStopReason
 IFAAOBIJPHI⇨point_type
 IFAKEOJAHMG⇨TakeCoopRewardRsp
 IFBIBBOPMDM⇨no_reward_reason
@@ -5270,7 +5271,7 @@ MLEKOPOLDHB⇨opened_op_activity_info_list
 MLFGEMFCCKK⇨evt_face_to_dir_info
 MLFIMOKMOGO⇨reward_config_list
 MLFMKBJGBEB⇨challenge_mode_difficulty
-MLFOHICHEFN⇨_gate_ticket
+MLFOHICHEFN⇨ticket
 MLGMDMOCMPM⇨BargainOfferPriceReq
 MLGNIOFCEJF⇨execution_game_time
 MLIJBJGDEOH⇨_LanternRiteV6DanmakuTechInfo

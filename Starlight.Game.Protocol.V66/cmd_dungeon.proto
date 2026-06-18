@@ -462,7 +462,7 @@ message DungeonCandidateTeamCreateReq {
 message _UgcDungeonAvatarInfo {
   uint32 _ugc_avatar_id = 12;
   uint32 costume_id = 9;
-  _DungeonCandidateAvatarType avatar_type = 10;
+  _UgcDungeonCandidateAvatarType avatar_type = 10;
 }
 
 enum WindFieldDungeonFailReason {
@@ -693,14 +693,6 @@ message _MusicPartySettleInfo {
   uint32 FLKEBECBNOL = 6;
 }
 
-message ChannellerSlabLoopDungeonResultInfo {
-  uint32 challenge_score = 11;
-  bool is_in_time_limit = 4;
-  bool is_success = 6;
-  uint32 challenge_max_score = 13;
-  uint32 dungeon_index = 12;
-}
-
 message _ThemeParkTriathlonSettleInfo {
   bool PFGDKNIPEKG = 5;
   uint32 level_id = 7;
@@ -847,7 +839,7 @@ message _BladeDanceSettleInfo {
 message _PacmanSettleInfo {
   bool is_new_record = 11;
   uint32 killed_monster_num = 2;
-  IFAAFDHMADK reason = 4;
+  _PacmanDungeonStopReason reason = 4;
   uint32 final_score = 9;
   uint32 coin_num = 6;
 }
@@ -1069,10 +1061,10 @@ enum DungeonCandidateTeamDismissReason {
   DungeonCandidateTeamDismissReason_DUNGEON_CANDIDATE_TPDR_DISCONNECT = 2;
 }
 
-enum _DungeonCandidateAvatarType {
-  _DungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_NONE = 0;
-  _DungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_FORMAL = 1;
-  _DungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_UGC = 2;
+enum _UgcDungeonCandidateAvatarType {
+  _UgcDungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_NONE = 0;
+  _UgcDungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_FORMAL = 1;
+  _UgcDungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_UGC = 2;
 }
 
 message _UgcDungeonBrief {
@@ -1119,14 +1111,14 @@ message HHEOIBNKOHI {
   uint32 JALNDLJAEFB = 14;
 }
 
-enum IFAAFDHMADK {
-  IFAAFDHMADK_PACMAN_DUNGEON_STOP_NONE = 0;
-  IFAAFDHMADK_PACMAN_DUNGEON_STOP_SUCCESS = 1;
-  IFAAFDHMADK_PACMAN_DUNGEON_STOP_TIMEUP = 2;
-  IFAAFDHMADK_PACMAN_DUNGEON_STOP_CLIENT_INTERRUPT = 3;
-  IFAAFDHMADK_PACMAN_DUNGEON_STOP_CANCEL = 4;
-  IFAAFDHMADK_PACMAN_DUNGEON_STOP_ACTIVITY_CLOSED = 5;
-  IFAAFDHMADK_PACMAN_DUNGEON_STOP_FAIL = 6;
+enum _PacmanDungeonStopReason {
+  _PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_NONE = 0;
+  _PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_SUCCESS = 1;
+  _PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_TIMEUP = 2;
+  _PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_CLIENT_INTERRUPT = 3;
+  _PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_CANCEL = 4;
+  _PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_ACTIVITY_CLOSED = 5;
+  _PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_FAIL = 6;
 }
 
 message MCDFHMMPCPG {

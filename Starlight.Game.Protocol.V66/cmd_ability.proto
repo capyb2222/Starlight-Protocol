@@ -344,6 +344,10 @@ message AbilityInvocationsNotify {
   repeated AbilityInvokeEntry invokes = 12;
 }
 
+message AbilityActionFireAfterImgae {
+  Vector dir = 7;
+}
+
 message ModifierProperty {
   AbilityString key = 14;
   float value = 3;

@@ -275,6 +275,12 @@ message ClearRoguelikeCurseNotify {
   uint32 card_id = 7;
 }
 
+message ChannellerSlabLoopDungeonSelectConditionReq {
+  repeated uint32 condition_id_list = 3;
+  uint32 difficulty_id = 14;
+  uint32 dungeon_index = 10;
+}
+
 message LanternRiteDoFireworksReformReq {
   uint32 factor_id = 11;
   uint32 challenge_id = 13;
@@ -439,6 +445,19 @@ message RoguelikeResourceBonusPropUpdateNotify {
   float bonus_resource_prop = 9;
 }
 
+message ChannellerSlabAssistInfo {
+  uint32 uid = 10;
+  uint32 avatar_id = 1;
+  uint32 avatar_level = 3;
+}
+
+message ChannellerSlabLoopDungeonSelectConditionRsp {
+  repeated uint32 condition_id_list = 5;
+  uint32 dungeon_index = 14;
+  uint32 difficulty_id = 12;
+  int32 retcode = 3;
+}
+
 message GravenInnocenceCarveInfo {
   repeated uint32 has_edit_config_id_list = 5;
   repeated GravenInnocenceCarveStageInfo stage_info_list = 6;
@@ -506,6 +525,14 @@ message SalvageChallengeInfo {
   }
 }
 
+message ChannellerSlabLoopDungeonStageInfo {
+  repeated ChannellerSlabLoopDungeonInfo dungeon_info_list = 12;
+  repeated uint32 taken_reward_index_list = 9;
+  uint32 last_difficulty_id = 3;
+  bool is_open = 5;
+  uint32 open_time = 4;
+}
+
 message WinterCampRecvItemData {
   string nickname = 14;
   repeated ItemParam item_list = 5;
@@ -553,6 +580,10 @@ message BartenderCompleteOrderRsp {
 message MoonfinTrialActivityDetailInfo {
   map<uint32, MoonfinTrialLevelInfo> level_info_map = 2;
   uint32 special_fish_count = 8;
+}
+
+message MistTrialDunegonFailNotify {
+  int32 dungeon_id = 1;
 }
 
 message ActivityCondStateChangeNotify {
@@ -647,6 +678,12 @@ message LuminanceStoneChallengeActivityDetailInfo {
   uint32 current_stage_id = 9;
   bool is_content_closed = 3;
   bool is_final_gallery_complete = 8;
+}
+
+message ChannellerSlabBuffSchemeInfo {
+  map<uint32, uint32> slot_map = 9;
+  uint32 OALJGNCAFMC = 3;
+  uint32 GAOJBPDEFME = 1;
 }
 
 message FindHilichurlFinishSecondQuestNotify {
@@ -759,6 +796,11 @@ message ReceivedTrialAvatarActivityRewardReq {
   uint32 trial_avatar_index_id = 3;
 }
 
+message ChannellerSlabSaveAssistInfoRsp {
+  repeated ChannellerSlabAssistInfo assist_info_list = 6;
+  int32 retcode = 9;
+}
+
 message VintageMarketStartStorePlayReq {
   uint32 store_round = 11;
 }
@@ -856,6 +898,13 @@ message ChannelerSlabActivityDetailInfo {
   ChannellerSlabBuffInfo buff_info = 1;
   ChannellerSlabLoopDungeonStageInfo loop_dungeon_stage_info = 12;
   uint32 play_end_time = 5;
+}
+
+message ChannellerSlabBuffInfo {
+  repeated ChannellerSlabAssistInfo assist_info_list = 13;
+  repeated uint32 buff_id_list = 14;
+  ChannellerSlabBuffSchemeInfo KECBGCPJGLD = 3;
+  ChannellerSlabBuffSchemeInfo NPDDCNDBLPA = 8;
 }
 
 message SalesmanTakeRewardRsp {
@@ -1216,6 +1265,10 @@ message LuminanceStoneChallengeSettleInfo {
   bool is_new_record = 14;
 }
 
+message ChannellerSlabSaveAssistInfoReq {
+  repeated ChannellerSlabAssistInfo assist_info_list = 9;
+}
+
 message EnterTrialAvatarActivityDungeonReq {
   uint32 enter_point_id = 3;
   uint32 trial_avatar_index_id = 2;
@@ -1374,6 +1427,11 @@ message FleurFairMusicGameInfo {
   map<uint32, FleurFairMusicRecord> music_record_map = 3;
 }
 
+message ChannellerSlabLoopDungeonTakeFirstPassRewardRsp {
+  uint32 dungeon_index = 5;
+  int32 retcode = 2;
+}
+
 message EffigyChallengeResultNotify {
   uint32 challenge_id = 6;
   uint32 challenge_score = 12;
@@ -1504,6 +1562,14 @@ message LunaRiteHintPoint {
   LunaRiteHintPointType type = 5;
   uint32 index = 13;
   uint32 area_id = 1;
+}
+
+message ChannellerSlabLoopDungeonChallengeInfoNotify {
+  repeated uint32 scheme_buff_id_list = 14;
+  repeated uint32 condition_id_list = 11;
+  uint32 difficulty_id = 12;
+  uint32 challenge_score = 1;
+  uint32 dungeon_index = 10;
 }
 
 message RoguelikeRuneRecord {
@@ -1960,6 +2026,10 @@ message TreasureMapBonusChallengeNotify {
   TreasureMapBonusChallengeInfo info = 4;
 }
 
+message ChannellerSlabLoopDungeonTakeFirstPassRewardReq {
+  uint32 dungeon_index = 10;
+}
+
 message IrodoriMasterGallerySettleNotify {
   IrodoriMasterGallerySettleInfo settle_info = 12;
   uint32 gallery_id = 10;
@@ -2191,6 +2261,10 @@ message GravenInnocenceRaceSettleNotify {
   GalleryStopReason reason = 1;
   uint32 level_id = 6;
   uint32 gallery_id = 15;
+}
+
+message ChannellerSlabOneOffDungeonInfoNotify {
+  repeated uint32 scheme_buff_id_list = 15;
 }
 
 message StartRogueDiaryPlayReq {
@@ -2658,6 +2732,14 @@ message PotionEnterDungeonNotify {
   uint32 mode_id = 11;
 }
 
+message ChannellerSlabEnterLoopDungeonRsp {
+  repeated uint32 condition_id_list = 3;
+  uint32 point_id = 5;
+  uint32 difficulty_id = 8;
+  uint32 dungeon_index = 6;
+  int32 retcode = 10;
+}
+
 message SumoDungeonSettleNotify {
   uint32 kill_monster_num = 8;
   uint32 final_score = 13;
@@ -2799,6 +2881,14 @@ message ArenaChallengeChildChallengeInfo {
   uint32 challenge_index = 15;
 }
 
+message ChannellerSlabLoopDungeonResultInfo {
+  uint32 challenge_score = 11;
+  bool is_in_time_limit = 4;
+  bool is_success = 6;
+  uint32 challenge_max_score = 13;
+  uint32 dungeon_index = 12;
+}
+
 message CrystalLinkBuffInfo {
   uint32 GFKOJJGELHH = 2;
   uint32 DGFJDDFOCOD = 10;
@@ -2897,6 +2987,15 @@ message ActivityTakeAllScoreRewardRsp {
   repeated uint32 reward_config_list = 6;
   int32 retcode = 8;
   uint32 activity_id = 2;
+}
+
+message ChannellerSlabLoopDungeonInfo {
+  repeated uint32 last_condition_id_list = 5;
+  bool is_open = 12;
+  bool is_first_pass_reward_taken = 9;
+  uint32 open_time = 14;
+  uint32 dungeon_index = 2;
+  uint32 score = 7;
 }
 
 message RoguelikeGiveUpRsp {
@@ -3365,6 +3464,11 @@ message EnterChessDungeonRsp {
   uint32 map_id = 4;
 }
 
+message ChannellerSlabOneOffDungeonInfoRsp {
+  repeated uint32 scheme_buff_id_list = 13;
+  int32 retcode = 3;
+}
+
 message IrodoriMasterLevelInfo {
   repeated IrodoriMasterLevelDetailInfo detail_info = 8;
   uint32 level_id = 6;
@@ -3406,6 +3510,13 @@ message LanternRiteEndFireworksReformRsp {
   uint32 final_score = 15;
   uint32 stage_id = 12;
   int32 retcode = 9;
+}
+
+message ChannellerSlabEnterLoopDungeonReq {
+  repeated uint32 condition_id_list = 14;
+  uint32 dungeon_index = 5;
+  uint32 point_id = 15;
+  uint32 difficulty_id = 13;
 }
 
 message ChessActivityDetailInfo {
@@ -3605,21 +3716,6 @@ enum RogueDiaryAvatarDisableStatus {
   RogueDiaryAvatarDisableStatus_ROGUE_DIARY_AVATAR_DISABLE_DEATH = 1;
   RogueDiaryAvatarDisableStatus_ROGUE_DIARY_AVATAR_DISABLE_TIRED = 2;
   RogueDiaryAvatarDisableStatus_ROGUE_DIARY_AVATAR_DISABLE_DUPLICATED = 3;
-}
-
-message ChannellerSlabBuffInfo {
-  repeated ChannellerSlabAssistInfo assist_info_list = 13;
-  repeated uint32 buff_id_list = 14;
-  ChannellerSlabBuffSchemeInfo KECBGCPJGLD = 3;
-  ChannellerSlabBuffSchemeInfo NPDDCNDBLPA = 8;
-}
-
-message ChannellerSlabLoopDungeonStageInfo {
-  repeated ChannellerSlabLoopDungeonInfo dungeon_info_list = 12;
-  repeated uint32 taken_reward_index_list = 9;
-  uint32 last_difficulty_id = 3;
-  bool is_open = 5;
-  uint32 open_time = 4;
 }
 
 message _ClientPlayData {
@@ -4104,27 +4200,6 @@ message EADIFBJIJKN {
   bool HLLJMPFMAIF = 10;
   bool is_read = 11;
   uint32 LOJFMJCLKOI = 5;
-}
-
-message ChannellerSlabAssistInfo {
-  uint32 uid = 10;
-  uint32 avatar_id = 1;
-  uint32 avatar_level = 3;
-}
-
-message ChannellerSlabBuffSchemeInfo {
-  map<uint32, uint32> slot_map = 9;
-  uint32 OALJGNCAFMC = 3;
-  uint32 GAOJBPDEFME = 1;
-}
-
-message ChannellerSlabLoopDungeonInfo {
-  repeated uint32 last_condition_id_list = 5;
-  bool is_open = 12;
-  bool is_first_pass_reward_taken = 9;
-  uint32 open_time = 14;
-  uint32 dungeon_index = 2;
-  uint32 score = 7;
 }
 
 message _ClientPlayInfo {

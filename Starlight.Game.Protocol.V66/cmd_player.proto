@@ -421,7 +421,7 @@ message GameplayRecommendationElementReliquaryResponse {
 message GetPlayerTokenReq {
   string psn_id = 9;
   string HADOFGGLMDB = 1824;
-  string _gate_ticket = 156;
+  string ticket = 156;
   string online_id = 8;
   string MIPKNOMHEKL = 6;
   string GCNGCNFKGLE = 968;

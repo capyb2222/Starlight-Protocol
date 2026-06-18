@@ -12,14 +12,14 @@ message ForgeQueueManipulateReq {
 }
 
 message StoreItemChangeNotify {
-  enum _ChangeReason {
-    _ChangeReason_OTHERS = 0;
-    _ChangeReason_LOCK_OR_STAR = 1;
+  enum _StoreItemChangeReason {
+    _StoreItemChangeReason_OTHERS = 0;
+    _StoreItemChangeReason_LOCK_OR_STAR = 1;
   }
 
   repeated Item item_list = 4;
   StoreType store_type = 2;
-  _ChangeReason reason = 11;
+  _StoreItemChangeReason reason = 11;
 }
 
 message ReliquaryDecomposeReq {
@@ -126,6 +126,11 @@ message CombineFormulaDataNotify {
 message ReliquaryDecomposeRsp {
   repeated uint64 guid_list = 13;
   int32 retcode = 8;
+}
+
+message MaterilaInfo {
+  uint64 guid = 6;
+  uint32 count = 10;
 }
 
 message ForgeStartRsp {
@@ -388,11 +393,6 @@ message ItemAddHintNotify {
 enum ForgeQueueManipulateType {
   ForgeQueueManipulateType_RECEIVE_OUTPUT = 0;
   ForgeQueueManipulateType_STOP_FORGE = 1;
-}
-
-message MaterilaInfo {
-  uint64 guid = 6;
-  uint32 count = 10;
 }
 
 enum MaterialDeleteReturnType {

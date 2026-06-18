@@ -330,6 +330,15 @@ message FinishedParentQuestNotify {
   repeated ParentQuest parent_quest_list = 8;
 }
 
+message InfernceWordInfo {
+  uint32 associate_word_id = 6;
+  uint32 word_id = 3;
+  uint32 unlock_by_word_id = 2;
+  bool is_interpret = 10;
+  bool is_submit = 5;
+  bool is_associate = 14;
+}
+
 message BargainSnapshot {
   uint32 KEEMGGOIPHF = 7;
   uint32 bargain_id = 9;
@@ -374,15 +383,6 @@ message _LackingResourceInfo {
   repeated uint32 OGHPOOEOCEF = 7;
   repeated uint32 lacked_place_list = 3;
   uint32 MJBMDALJBIF = 10;
-}
-
-message InfernceWordInfo {
-  uint32 associate_word_id = 6;
-  uint32 word_id = 3;
-  uint32 unlock_by_word_id = 2;
-  bool is_interpret = 10;
-  bool is_submit = 5;
-  bool is_associate = 14;
 }
 
 enum ChapterState {

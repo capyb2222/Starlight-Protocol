@@ -276,6 +276,10 @@ message HomeLimitedShopInfoChangeNotify {
   repeated HomeLimitedShopGoods goods_list = 8;
 }
 
+message FunitureMakeMakeInfoChangeNotify {
+  FurnitureMakeMakeInfo make_info = 3;
+}
+
 message HomeBalloonRecord {
   repeated HomeBalloonGalleryRecord record_list = 2;
 }

@@ -307,6 +307,11 @@ message GCGMsgPhaseChange {
   GCGPhaseType NDAMGFGFHEO = 7;
 }
 
+message GCGMsgCharDie {
+  uint32 controller_id = 15;
+  uint32 card_guid = 7;
+}
+
 message GCGCardSkillLimitsInfo {
   repeated GCGSkillLimitsInfo skill_limits_list = 3;
   uint32 card_guid = 9;
@@ -1082,11 +1087,6 @@ message _GCGMsgAddAttachmentCard {
   GCGZoneType zone_type = 2;
   uint32 card_id = 3;
   uint32 controller_id = 1;
-}
-
-message GCGMsgCharDie {
-  uint32 controller_id = 15;
-  uint32 card_guid = 7;
 }
 
 message _GCGMsgDiscoverRefreshCount {

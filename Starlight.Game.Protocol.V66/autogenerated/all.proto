@@ -2767,13 +2767,13 @@ message FMECFGEGPKL {
 
 // CmdID: 20559
 message StoreItemChangeNotify {
-	enum _ChangeReason {
-		_ChangeReason_OTHERS = 0;
-		_ChangeReason_LOCK_OR_STAR = 1;
+	enum _StoreItemChangeReason {
+		_StoreItemChangeReason_OTHERS = 0;
+		_StoreItemChangeReason_LOCK_OR_STAR = 1;
 	}
 	repeated Item item_list = 4;
 	StoreType store_type = 2;
-	_ChangeReason reason = 11;
+	_StoreItemChangeReason reason = 11;
 }
 
 message LAOIEIKLHNI {
@@ -4161,7 +4161,7 @@ message RogueEffectRecord {
 
 // CmdID: 22615
 message GFNELJHAIEJ {
-	_ReunionReportType EKELAADGADC = 3;
+	_ReunionReportedType EKELAADGADC = 3;
 }
 
 // CmdID: 25276
@@ -12877,10 +12877,10 @@ message GNJIDHGCKOD {
 }
 
 message SocialDetail {
-	enum _DetailVersionType {
-		_DetailVersionType_VERSION_NONE = 0;
-		_DetailVersionType_V_50 = 1;
-		_DetailVersionType_V_57 = 2;
+	enum Version {
+		Version_VERSION_NONE = 0;
+		Version_V_50 = 1;
+		Version_V_57 = 2;
 	}
 	string HADOFGGLMDB = 29;
 	Birthday birthday = 6;
@@ -12895,7 +12895,7 @@ message SocialDetail {
 	string _xbox_id = 30;
 	ProfilePicture profile_picture = 25;
 	string nickname = 2;
-	_DetailVersionType data_version = 36;
+	Version data_version = 36;
 	uint32 _tower_star_count = 35;
 	uint32 tower_level_index = 20;
 	uint32 param = 10;
@@ -23255,7 +23255,7 @@ message _DailyAttendanceTakeRewardRsp {
 }
 
 message ReunionBriefInfo {
-	repeated _ReunionReportType reported_type_list = 15;
+	repeated _ReunionReportedType reported_type_list = 15;
 	ReunionPrivilegeInfo privilege_info = 4;
 	repeated uint32 PMNCGDFJAPI = 7;
 	repeated uint32 EDEKPNGBKCA = 1168;
@@ -23539,7 +23539,7 @@ message OfferingPariSearchRsp {
 message _PacmanSettleInfo {
 	bool is_new_record = 11;
 	uint32 killed_monster_num = 2;
-	IFAAFDHMADK reason = 4;
+	_PacmanDungeonStopReason reason = 4;
 	uint32 final_score = 9;
 	uint32 coin_num = 6;
 }
@@ -24994,14 +24994,14 @@ message AvatarFetterInfo {
 	uint32 exp_number = 1;
 }
 
-enum IFAAFDHMADK {
-	IFAAFDHMADK_PACMAN_DUNGEON_STOP_NONE = 0;
-	IFAAFDHMADK_PACMAN_DUNGEON_STOP_SUCCESS = 1;
-	IFAAFDHMADK_PACMAN_DUNGEON_STOP_TIMEUP = 2;
-	IFAAFDHMADK_PACMAN_DUNGEON_STOP_CLIENT_INTERRUPT = 3;
-	IFAAFDHMADK_PACMAN_DUNGEON_STOP_CANCEL = 4;
-	IFAAFDHMADK_PACMAN_DUNGEON_STOP_ACTIVITY_CLOSED = 5;
-	IFAAFDHMADK_PACMAN_DUNGEON_STOP_FAIL = 6;
+enum _PacmanDungeonStopReason {
+	_PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_NONE = 0;
+	_PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_SUCCESS = 1;
+	_PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_TIMEUP = 2;
+	_PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_CLIENT_INTERRUPT = 3;
+	_PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_CANCEL = 4;
+	_PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_ACTIVITY_CLOSED = 5;
+	_PacmanDungeonStopReason_PACMAN_DUNGEON_STOP_FAIL = 6;
 }
 
 // CmdID: 29271
@@ -29987,7 +29987,7 @@ message EntityFightPropChangeReasonNotify {
 	uint32 prop_type = 14;
 	PropChangeReason reason = 5;
 	float BJLOMIGAOFH = 7;
-	ChangHpReason change_hp_reason = 8;
+	ChangeHpReason change_hp_reason = 8;
 	ChangeEnergyReason change_energy_reson = 15;
 }
 
@@ -34294,10 +34294,10 @@ message JPEKEFLKDIP {
 	repeated uint32 PGODAGKFBMJ = 3;
 }
 
-enum _ReunionReportType {
-	_ReunionReportType_REUNION_REPORT_TYPE_NONE = 0;
-	_ReunionReportType_REUNION_REPORT_TYPE_START = 1;
-	_ReunionReportType_REUNION_REPORT_TYPE_DOUBLE = 2;
+enum _ReunionReportedType {
+	_ReunionReportedType_REUNION_REPORT_TYPE_NONE = 0;
+	_ReunionReportedType_REUNION_REPORT_TYPE_START = 1;
+	_ReunionReportedType_REUNION_REPORT_TYPE_DOUBLE = 2;
 }
 
 // CmdID: 21658
@@ -46914,7 +46914,7 @@ message DJOGPOBMIPH {
 message _UgcDungeonAvatarInfo {
 	uint32 _ugc_avatar_id = 12;
 	uint32 costume_id = 9;
-	_DungeonCandidateAvatarType avatar_type = 10;
+	_UgcDungeonCandidateAvatarType avatar_type = 10;
 }
 
 // CmdID: 3952
@@ -47820,7 +47820,7 @@ message OGCADBDDGBA {
 message GetPlayerTokenReq {
 	string psn_id = 9;
 	string HADOFGGLMDB = 1824;
-	string _gate_ticket = 156;
+	string ticket = 156;
 	string online_id = 8;
 	string MIPKNOMHEKL = 6;
 	string GCNGCNFKGLE = 968;
@@ -48021,47 +48021,47 @@ message HomeAvatarTalkRsp {
 	int32 retcode = 7;
 }
 
-enum ChangHpReason {
-	ChangHpReason_CHANGE_HP_NONE = 0;
-	ChangHpReason_CHANGE_HP_SUB_AVATAR = 1;
-	ChangHpReason_CHANGE_HP_SUB_MONSTER = 2;
-	ChangHpReason_CHANGE_HP_SUB_GEAR = 3;
-	ChangHpReason_CHANGE_HP_SUB_ENVIR = 4;
-	ChangHpReason_CHANGE_HP_SUB_FALL = 5;
-	ChangHpReason_CHANGE_HP_SUB_DRAWN = 6;
-	ChangHpReason_CHANGE_HP_SUB_ABYSS = 7;
-	ChangHpReason_CHANGE_HP_SUB_ABILITY = 8;
-	ChangHpReason_CHANGE_HP_SUB_SUMMON = 9;
-	ChangHpReason_CHANGE_HP_SUB_SCRIPT = 10;
-	ChangHpReason_CHANGE_HP_SUB_GM = 11;
-	ChangHpReason_CHANGE_HP_SUB_KILL_SELF = 12;
-	ChangHpReason_CHANGE_HP_SUB_CLIMATE_COLD = 13;
-	ChangHpReason_CHANGE_HP_SUB_STORM_LIGHTNING = 14;
-	ChangHpReason_CHANGE_HP_SUB_KILL_SERVER_GADGET = 15;
-	ChangHpReason_CHANGE_HP_SUB_REPLACE = 16;
-	ChangHpReason_CHANGE_HP_SUB_PLAYER_LEAVE = 17;
-	ChangHpReason_CHANGE_HP_ATTACK_BY_ENERGY = 18;
-	ChangHpReason_CHANGE_HP_ATTACK_BY_RECYCLE = 19;
-	ChangHpReason_CHANGE_HP_SUB_PLAYER_BACK = 20;
-	ChangHpReason_CHANGE_HP_SUB_UGC = 21;
-	ChangHpReason_CHANGE_HP_SUB_DIRTY_WATER_EROSION = 22;
-	ChangHpReason_CHANGE_HP_SUB_DESTROY_SELF = 23;
-	ChangHpReason_CHANGE_HP_SUB_LIQUID_PHLOGISTON = 24;
-	ChangHpReason_CHANGE_HP_SUB_LEVEL_FORCE_DIE = 25;
-	ChangHpReason_CHANGE_HP_SUB_HEART_BLOOD_USED_OUT = 26;
-	ChangHpReason_CHANGE_HP_SUB_BEYOND_BL_UEPRINT = 27;
-	ChangHpReason_CHANGE_HP_BY_LUA = 51;
-	ChangHpReason_CHANGE_HP_ADD_ABILITY = 101;
-	ChangHpReason_CHANGE_HP_ADD_ITEM = 102;
-	ChangHpReason_CHANGE_HP_ADD_REVIVE = 103;
-	ChangHpReason_CHANGE_HP_ADD_UPGRADE = 104;
-	ChangHpReason_CHANGE_HP_ADD_STATUE = 105;
-	ChangHpReason_CHANGE_HP_ADD_BACKGROUND = 106;
-	ChangHpReason_CHANGE_HP_ADD_GM = 107;
-	ChangHpReason_CHANGE_HP_ADD_TRIAL_AVATAR_ACTIVITY = 108;
-	ChangHpReason_CHANGE_HP_ADD_ROUGUELIKE_SPRING = 109;
-	ChangHpReason_CHANGE_HP_ADD_EFFIGY_CHALLENGE_V_5 = 110;
-	ChangHpReason_CHANGE_HP_ADD_BEYOND_BLUEPRINT = 111;
+enum ChangeHpReason {
+	ChangeHpReason_CHANGE_HP_NONE = 0;
+	ChangeHpReason_CHANGE_HP_SUB_AVATAR = 1;
+	ChangeHpReason_CHANGE_HP_SUB_MONSTER = 2;
+	ChangeHpReason_CHANGE_HP_SUB_GEAR = 3;
+	ChangeHpReason_CHANGE_HP_SUB_ENVIR = 4;
+	ChangeHpReason_CHANGE_HP_SUB_FALL = 5;
+	ChangeHpReason_CHANGE_HP_SUB_DRAWN = 6;
+	ChangeHpReason_CHANGE_HP_SUB_ABYSS = 7;
+	ChangeHpReason_CHANGE_HP_SUB_ABILITY = 8;
+	ChangeHpReason_CHANGE_HP_SUB_SUMMON = 9;
+	ChangeHpReason_CHANGE_HP_SUB_SCRIPT = 10;
+	ChangeHpReason_CHANGE_HP_SUB_GM = 11;
+	ChangeHpReason_CHANGE_HP_SUB_KILL_SELF = 12;
+	ChangeHpReason_CHANGE_HP_SUB_CLIMATE_COLD = 13;
+	ChangeHpReason_CHANGE_HP_SUB_STORM_LIGHTNING = 14;
+	ChangeHpReason_CHANGE_HP_SUB_KILL_SERVER_GADGET = 15;
+	ChangeHpReason_CHANGE_HP_SUB_REPLACE = 16;
+	ChangeHpReason_CHANGE_HP_SUB_PLAYER_LEAVE = 17;
+	ChangeHpReason_CHANGE_HP_ATTACK_BY_ENERGY = 18;
+	ChangeHpReason_CHANGE_HP_ATTACK_BY_RECYCLE = 19;
+	ChangeHpReason_CHANGE_HP_SUB_PLAYER_BACK = 20;
+	ChangeHpReason_CHANGE_HP_SUB_UGC = 21;
+	ChangeHpReason_CHANGE_HP_SUB_DIRTY_WATER_EROSION = 22;
+	ChangeHpReason_CHANGE_HP_SUB_DESTROY_SELF = 23;
+	ChangeHpReason_CHANGE_HP_SUB_LIQUID_PHLOGISTON = 24;
+	ChangeHpReason_CHANGE_HP_SUB_LEVEL_FORCE_DIE = 25;
+	ChangeHpReason_CHANGE_HP_SUB_HEART_BLOOD_USED_OUT = 26;
+	ChangeHpReason_CHANGE_HP_SUB_BEYOND_BL_UEPRINT = 27;
+	ChangeHpReason_CHANGE_HP_BY_LUA = 51;
+	ChangeHpReason_CHANGE_HP_ADD_ABILITY = 101;
+	ChangeHpReason_CHANGE_HP_ADD_ITEM = 102;
+	ChangeHpReason_CHANGE_HP_ADD_REVIVE = 103;
+	ChangeHpReason_CHANGE_HP_ADD_UPGRADE = 104;
+	ChangeHpReason_CHANGE_HP_ADD_STATUE = 105;
+	ChangeHpReason_CHANGE_HP_ADD_BACKGROUND = 106;
+	ChangeHpReason_CHANGE_HP_ADD_GM = 107;
+	ChangeHpReason_CHANGE_HP_ADD_TRIAL_AVATAR_ACTIVITY = 108;
+	ChangeHpReason_CHANGE_HP_ADD_ROUGUELIKE_SPRING = 109;
+	ChangeHpReason_CHANGE_HP_ADD_EFFIGY_CHALLENGE_V_5 = 110;
+	ChangeHpReason_CHANGE_HP_ADD_BEYOND_BLUEPRINT = 111;
 }
 
 message GNEEEIONJIP {
@@ -62091,10 +62091,10 @@ message MBMMLMECFFJ {
 	bool CCBCKDNIJCN = 501;
 }
 
-enum _DungeonCandidateAvatarType {
-	_DungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_NONE = 0;
-	_DungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_FORMAL = 1;
-	_DungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_UGC = 2;
+enum _UgcDungeonCandidateAvatarType {
+	_UgcDungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_NONE = 0;
+	_UgcDungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_FORMAL = 1;
+	_UgcDungeonCandidateAvatarType_DUNGEON_CANDIDATE_AVATAR_TYPE_UGC = 2;
 }
 
 // CmdID: 25521

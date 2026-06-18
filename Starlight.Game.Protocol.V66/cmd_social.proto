@@ -45,10 +45,10 @@ message SetPlayerBirthdayRsp {
 }
 
 message SocialDetail {
-  enum _DetailVersionType {
-    _DetailVersionType_VERSION_NONE = 0;
-    _DetailVersionType_V_50 = 1;
-    _DetailVersionType_V_57 = 2;
+  enum Version {
+    Version_VERSION_NONE = 0;
+    Version_V_50 = 1;
+    Version_V_57 = 2;
   }
 
   string HADOFGGLMDB = 29;
@@ -64,7 +64,7 @@ message SocialDetail {
   string _xbox_id = 30;
   ProfilePicture profile_picture = 25;
   string nickname = 2;
-  _DetailVersionType data_version = 36;
+  Version data_version = 36;
   uint32 _tower_star_count = 35;
   uint32 tower_level_index = 20;
   uint32 param = 10;

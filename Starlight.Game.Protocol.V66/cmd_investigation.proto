@@ -6,6 +6,11 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+message MaterialHintRsp {
+  string client_params = 9;
+  int32 retcode = 13;
+}
+
 message TakeInvestigationRewardRsp {
   uint32 id = 4;
   int32 retcode = 6;

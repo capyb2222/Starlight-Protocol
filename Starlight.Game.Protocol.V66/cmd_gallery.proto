@@ -425,6 +425,11 @@ message SceneGalleryWindFieldInfo {
   uint32 PMIHPBHDAGH = 14;
 }
 
+message SceneGalleryInstaleSprayInfo {
+  repeated SceneGalleryInstableSprayBuffInfo buff_info_list = 7;
+  uint32 score = 2;
+}
+
 message InterruptGalleryRsp {
   uint32 gallery_id = 6;
   int32 retcode = 1;
@@ -851,11 +856,6 @@ message _SceneGalleryTreasureHuntV4Info {
 message _SceneGalleryBoxMatchInfo {
   repeated GPJCJPNECFO FGGJHHALDEN = 10;
   repeated GPJCJPNECFO BEMCHKPHOGB = 12;
-}
-
-message SceneGalleryInstaleSprayInfo {
-  repeated SceneGalleryInstableSprayBuffInfo buff_info_list = 7;
-  uint32 score = 2;
 }
 
 message _SceneGalleryRemusArenaInfo {
