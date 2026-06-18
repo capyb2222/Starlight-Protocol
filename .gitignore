@@ -435,6 +435,9 @@ obj/
 riderModule.iml
 /_ReSharper.Caches/
 
+# Private (messy) workspaces
+workspace*/
+
 # dotNET files
 *.DotSettings*
 
@@ -442,3 +445,7 @@ riderModule.iml
 .idea
 .cursor
 .vscode
+
+# CI: transient generated child-pipeline config
+/generated-config.yml
+protocol.info.json

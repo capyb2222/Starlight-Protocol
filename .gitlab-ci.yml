@@ -1,0 +1,37 @@
+# Parent pipeline. Detects which protocol versions were touched by the push and
+# triggers one child pipeline per changed version (ci/version-pipeline.yml).
+# A change to the shared base (Starlight.Game.Protocol.Base) fans out to all versions.
+
+workflow:
+    rules:
+        - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages:
+    - generate
+    - trigger
+
+variables:
+    # Full history so the diff range (CI_COMMIT_BEFORE_SHA..CI_COMMIT_SHA) resolves.
+    GIT_DEPTH: 0
+
+generate:
+    stage: generate
+    image: oven/bun:1
+    before_script:
+        # The bun image has no git, which the detector needs to diff the push.
+        - apt-get update && apt-get install -y --no-install-recommends git
+    script:
+        - bun scripts/generate-ci.ts
+    artifacts:
+        paths:
+            - generated-config.yml
+
+versions:
+    stage: trigger
+    needs:
+        - generate
+    trigger:
+        include:
+            - artifact: generated-config.yml
+              job: generate
+        strategy: depend
