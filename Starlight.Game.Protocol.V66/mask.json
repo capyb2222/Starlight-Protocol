@@ -1,0 +1,324 @@
+{
+    "SetUpAvatarTeamRsp": {
+        "team_id": [
+            {
+                "op": "sub",
+                "value": 65504
+            },
+            {
+                "op": "xor",
+                "value": 27354
+            }
+        ],
+        "retcode": [
+            {
+                "op": "sub",
+                "value": 51228
+            },
+            {
+                "op": "xor",
+                "value": 9379
+            }
+        ],
+        "cur_avatar_guid": [
+            {
+                "op": "add",
+                "value": 3667
+            },
+            {
+                "op": "xor",
+                "value": 14049
+            }
+        ]
+    },
+    "EnterSceneDoneRsp": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 49009
+            },
+            {
+                "op": "sub",
+                "value": 34315
+            }
+        ],
+        "retcode": [
+            {
+                "op": "xor",
+                "value": 27936
+            },
+            {
+                "op": "sub",
+                "value": 48812
+            }
+        ]
+    },
+    "EnterSceneReadyReq": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 59587
+            },
+            {
+                "op": "add",
+                "value": 19457
+            }
+        ]
+    },
+    "PostEnterSceneReq": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 18690
+            },
+            {
+                "op": "sub",
+                "value": 46006
+            }
+        ]
+    },
+    "SetUpAvatarTeamReq": {
+        "cur_avatar_guid": [
+            {
+                "op": "add",
+                "value": 41090
+            },
+            {
+                "op": "xor",
+                "value": 1583
+            }
+        ],
+        "team_id": [
+            {
+                "op": "add",
+                "value": 19529
+            },
+            {
+                "op": "xor",
+                "value": 63709
+            }
+        ]
+    },
+    "SceneInitFinishReq": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 22131
+            },
+            {
+                "op": "add",
+                "value": 63693
+            }
+        ]
+    },
+    "EnterSceneReadyRsp": {
+        "enter_scene_token": [
+            {
+                "op": "add",
+                "value": 57396
+            },
+            {
+                "op": "xor",
+                "value": 8638
+            }
+        ],
+        "retcode": [
+            {
+                "op": "xor",
+                "value": 33726
+            },
+            {
+                "op": "add",
+                "value": 4215
+            }
+        ]
+    },
+    "PlayerEnterSceneNotify": {
+        "enter_reason": [
+            {
+                "op": "xor",
+                "value": 43962
+            },
+            {
+                "op": "add",
+                "value": 40350
+            }
+        ],
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 57361
+            },
+            {
+                "op": "sub",
+                "value": 22665
+            }
+        ],
+        "FCKJJGAHHLI": [
+            {
+                "op": "sub",
+                "value": 7304
+            },
+            {
+                "op": "xor",
+                "value": 7061
+            }
+        ],
+        "create_player_uid": [
+            {
+                "op": "sub",
+                "value": 50775
+            },
+            {
+                "op": "xor",
+                "value": 38388
+            }
+        ],
+        "target_uid": [
+            {
+                "op": "sub",
+                "value": 30259
+            },
+            {
+                "op": "xor",
+                "value": 4145
+            }
+        ],
+        "dungeon_id": [
+            {
+                "op": "xor",
+                "value": 27544
+            },
+            {
+                "op": "sub",
+                "value": 17829
+            }
+        ],
+        "_dungeon_difficulty_type": [
+            {
+                "op": "xor",
+                "value": 60001
+            },
+            {
+                "op": "add",
+                "value": 6461
+            }
+        ],
+        "scene_id": [
+            {
+                "op": "sub",
+                "value": 49379
+            },
+            {
+                "op": "xor",
+                "value": 11523
+            }
+        ],
+        "_template_loading_id": [
+            {
+                "op": "sub",
+                "value": 3554
+            },
+            {
+                "op": "xor",
+                "value": 2221
+            }
+        ],
+        "prev_scene_id": [
+            {
+                "op": "xor",
+                "value": 39512
+            },
+            {
+                "op": "sub",
+                "value": 40922
+            }
+        ],
+        "scene_begin_time": [
+            {
+                "op": "xor",
+                "value": 27843
+            },
+            {
+                "op": "add",
+                "value": 16749
+            }
+        ],
+        "world_level": [
+            {
+                "op": "xor",
+                "value": 31579
+            },
+            {
+                "op": "add",
+                "value": 19873
+            }
+        ],
+        "world_type": [
+            {
+                "op": "add",
+                "value": 30022
+            },
+            {
+                "op": "xor",
+                "value": 64981
+            }
+        ]
+    },
+    "EnterSceneDoneReq": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 8244
+            },
+            {
+                "op": "sub",
+                "value": 34313
+            }
+        ]
+    },
+    "SceneInitFinishRsp": {
+        "retcode": [
+            {
+                "op": "sub",
+                "value": 42120
+            },
+            {
+                "op": "xor",
+                "value": 30000
+            }
+        ],
+        "enter_scene_token": [
+            {
+                "op": "sub",
+                "value": 18277
+            },
+            {
+                "op": "xor",
+                "value": 51147
+            }
+        ]
+    },
+    "PostEnterSceneRsp": {
+        "retcode": [
+            {
+                "op": "sub",
+                "value": 3964
+            },
+            {
+                "op": "xor",
+                "value": 29623
+            }
+        ],
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 59003
+            },
+            {
+                "op": "add",
+                "value": 18565
+            }
+        ]
+    }
+}
