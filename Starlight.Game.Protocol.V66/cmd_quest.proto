@@ -42,13 +42,13 @@ message QuestDestroyNpcRsp {
 }
 
 message GetQuestLackingResourceRsp {
-  _LackingResourceInfo _lacking_resource_info = 3;
+  LackingResourceInfo lacking_resource_info = 3;
   int32 retcode = 7;
   uint32 quest_id = 1;
 }
 
 message QuestTransmitReq {
-  uint32 _template_loading_id = 15;
+  uint32 template_loading_id = 15;
   uint32 quest_id = 10;
   bool LNKLHMKJHNI = 1;
   uint32 point_id = 4;
@@ -86,7 +86,7 @@ message LockedPersonallineData {
     LockReason_QUEST = 1;
   }
 
-  message _QuestParam {
+  message QuestParam {
     uint32 chapter_id = 11;
     uint32 quest_id = 10;
   }
@@ -95,7 +95,7 @@ message LockedPersonallineData {
   uint32 personal_line_id = 1;
   oneof param {
     uint32 chapter_id = 15;
-    _QuestParam quest_param = 7;
+    QuestParam quest_param = 7;
     uint32 level = 8;
   }
 }
@@ -136,7 +136,7 @@ message CancelFinishParentQuestNotify {
 }
 
 message InferencePageInfo {
-  repeated InfernceWordInfo unlock_word_list = 2;
+  repeated InferenceWordInfo unlock_word_list = 2;
   uint32 page_id = 8;
 }
 
@@ -182,7 +182,7 @@ message ParentQuest {
   uint32 parent_quest_state = 11;
   bool is_random = 3;
   bool OFFFGMMAMIN = 5;
-  bool _is_focus_mode = 14;
+  bool is_focus_mode = 14;
   bool is_finished = 8;
   uint32 accept_time = 12;
   uint64 video_key = 6;
@@ -330,7 +330,7 @@ message FinishedParentQuestNotify {
   repeated ParentQuest parent_quest_list = 8;
 }
 
-message InfernceWordInfo {
+message InferenceWordInfo {
   uint32 associate_word_id = 6;
   uint32 word_id = 3;
   uint32 unlock_by_word_id = 2;
@@ -371,12 +371,12 @@ message QuestUpdateQuestTimeVarNotify {
   uint32 parent_quest_id = 8;
 }
 
-message _LackingResourceInfo {
+message LackingResourceInfo {
   map<uint32, uint32> PGLADLAKBLN = 11;
   repeated uint32 KPEAFFKDMDJ = 5;
   map<uint32, uint32> IELFJABNFGO = 6;
   map<uint32, uint32> lacked_npc_map = 2;
-  repeated uint32 _focused_parent_quest_id_list = 9;
+  repeated uint32 focused_parent_quest_id_list = 9;
   repeated uint32 OFCKJLBIPCD = 8;
   repeated uint32 lacked_npc_list = 1;
   map<uint32, uint32> lacked_place_map = 4;

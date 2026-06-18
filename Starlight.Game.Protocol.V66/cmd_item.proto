@@ -12,14 +12,14 @@ message ForgeQueueManipulateReq {
 }
 
 message StoreItemChangeNotify {
-  enum _StoreItemChangeReason {
-    _StoreItemChangeReason_OTHERS = 0;
-    _StoreItemChangeReason_LOCK_OR_STAR = 1;
+  enum StoreItemChangeReason {
+    StoreItemChangeReason_OTHERS = 0;
+    StoreItemChangeReason_LOCK_OR_STAR = 1;
   }
 
   repeated Item item_list = 4;
   StoreType store_type = 2;
-  _StoreItemChangeReason reason = 11;
+  StoreItemChangeReason reason = 11;
 }
 
 message ReliquaryDecomposeReq {
@@ -128,7 +128,7 @@ message ReliquaryDecomposeRsp {
   int32 retcode = 8;
 }
 
-message MaterilaInfo {
+message MaterialInfo {
   uint64 guid = 6;
   uint32 count = 10;
 }
@@ -144,7 +144,7 @@ message McoinExchangeHcoinRsp {
 }
 
 message DestroyMaterialReq {
-  repeated MaterilaInfo material_list = 10;
+  repeated MaterialInfo material_list = 10;
 }
 
 message TakeMaterialDeleteReturnReq {
@@ -280,7 +280,7 @@ message CheckAddItemExceedLimitNotify {
 }
 
 message UseItemReq {
-  repeated uint32 _option_idx_list = 8;
+  repeated uint32 option_idx_list = 8;
   bool is_enter_mp_dungeon_team = 3;
   uint32 count = 15;
   uint64 target_guid = 2;
@@ -345,7 +345,7 @@ message ReliquaryPromoteReq {
 
 message WeaponAwakenReq {
   repeated uint64 item_guid_list = 13;
-  uint32 _awaken_material_count = 9;
+  uint32 awaken_material_count = 9;
   uint64 target_weapon_guid = 6;
 }
 
@@ -365,7 +365,7 @@ message ForgeDataNotify {
 }
 
 message UseItemRsp {
-  repeated uint32 _option_idx_list = 1;
+  repeated uint32 option_idx_list = 1;
   int32 retcode = 9;
   uint32 item_id = 14;
   uint64 target_guid = 7;

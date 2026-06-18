@@ -11,7 +11,7 @@ message ChatChannelInfoNotify {
 }
 
 message ChatChannelDataNotify {
-  repeated _ChatChannelPlayerInfo _channel_player_info_list = 5;
+  repeated ChatChannelPlayerInfo channel_player_info_list = 5;
   repeated ChatChannelInfo channel_info_list = 6;
 }
 
@@ -29,7 +29,7 @@ message ReadPrivateChatRsp {
 }
 
 message ChatChannelUpdateNotify {
-  _ChatChannelPlayerInfo _channel_player_info = 5;
+  ChatChannelPlayerInfo channel_player_info = 5;
   ChatChannelInfo channel_info = 11;
   bool is_create = 4;
   uint32 channel_id = 15;
@@ -46,7 +46,7 @@ message PullPrivateChatRsp {
 }
 
 message PrivateChatReq {
-  message _BeyondCostumeShareCode {
+  message BeyondCostumeShareCode {
     bytes PGLHKNCCMOE = 13;
   }
 
@@ -54,7 +54,7 @@ message PrivateChatReq {
   oneof content {
     uint32 icon = 7;
     string text = 4;
-    _BeyondCostumeShareCode beyond_costume_share_code = 3;
+    BeyondCostumeShareCode beyond_costume_share_code = 3;
   }
 }
 

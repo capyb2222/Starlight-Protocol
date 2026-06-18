@@ -48,7 +48,7 @@ message GetSignInRewardReq {
 }
 
 message GetBonusActivityRewardReq {
-  uint32 _hexenzirkel_reward_index = 1;
+  uint32 hexenzirkel_reward_index = 1;
   uint32 bonus_activity_id = 10;
 }
 

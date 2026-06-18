@@ -41,36 +41,36 @@ message MultistagePlayInfo {
   uint32 begin_time = 4;
   uint32 stage_index = 11;
   oneof detail {
-    _Saurus1V3Info saurus_1_v_3_info = 491;
-    _PartyInfo party_info = 2034;
-    _NatlanDragonPartyStageInfo natlan_dragon_party_stage_info = 755;
+    Saurus1V3Info saurus_1_v_3_info = 491;
+    PartyInfo party_info = 2034;
+    NatlanDragonPartyStageInfo natlan_dragon_party_stage_info = 755;
     InBattleChessInfo chess_info = 1984;
-    _MonsterVsMonsterInfo monster_vs_monster_info = 223;
-    _SnowRaceHideStageInfo snow_race_hide_info = 688;
-    _ElectroherculesBattleV3Info electrohercules_battle_v_3_info = 1330;
+    MonsterVsMonsterInfo monster_vs_monster_info = 223;
+    SnowRaceHideStageInfo snow_race_hide_info = 688;
+    ElectroherculesBattleV3Info electrohercules_battle_v_3_info = 1330;
     LanV3BoatStageInfo lan_v_3_boat_info = 19;
-    _WatergunInfo watergun_info = 1538;
-    _BomberV3Info bomber_v_3_info = 692;
-    _Mvm2PvpInfo mvm_2_pvp_info = 269;
-    _BirdBallInfo bird_ball_info = 608;
+    WatergunInfo watergun_info = 1538;
+    BomberV3Info bomber_v_3_info = 692;
+    Mvm2PvpInfo mvm_2_pvp_info = 269;
+    BirdBallInfo bird_ball_info = 608;
     CoinCollectStageInfo coin_collect_info = 484;
     InBattleIrodoriChessInfo irodori_chess_info = 207;
     CharAmusementInfo char_amusement_info = 615;
     HideAndSeekStageInfo hide_and_seek_info = 1974;
-    _TargetShootingInfo target_shooting_info = 2035;
-    _HideAndSeekV4StageInfo hide_and_seek_v_4_info = 477;
+    TargetShootingInfo target_shooting_info = 2035;
+    HideAndSeekV4StageInfo hide_and_seek_v_4_info = 477;
     InBattleMechanicusInfo mechanicus_info = 932;
-    _CooperateChallengeInfo cooperate_challenge_info = 298;
-    _MusicPartyInfo music_party_info = 1838;
-    _ColorBallInfo color_ball_info = 1247;
+    CooperateChallengeInfo cooperate_challenge_info = 298;
+    MusicPartyInfo music_party_info = 1838;
+    ColorBallInfo color_ball_info = 1247;
     InBattleFleurFairInfo fleur_fair_info = 1777;
-    _FleurFairV2PacmanInfo fleur_fair_v_2_pacman_info = 1376;
-    _LanV4PartyLionInfo lan_v_4_party_lion_info = 24;
+    FleurFairV2PacmanInfo fleur_fair_v_2_pacman_info = 1376;
+    LanV4PartyLionInfo lan_v_4_party_lion_info = 24;
     BrickBreakerStageInfo brick_breaker_info = 1050;
-    _CeremonyGhostInfo ceremony_ghost_info = 1766;
-    _FishingJoyInfo fishing_joy_info = 1143;
-    _PitchPotInfo pitch_pot_info = 314;
-    _BallGameInfo ball_game_info = 506;
+    CeremonyGhostInfo ceremony_ghost_info = 1766;
+    FishingJoyInfo fishing_joy_info = 1143;
+    PitchPotInfo pitch_pot_info = 314;
+    BallGameInfo ball_game_info = 506;
   }
 }
 
@@ -488,76 +488,76 @@ message InBattleMechanicusBuildingInfo {
   uint32 level = 6;
 }
 
-message _Saurus1V3Info {
+message Saurus1V3Info {
   bool JIEJHDLHKHD = 7;
   uint32 level_id = 13;
 }
 
-message _PartyInfo {
+message PartyInfo {
   uint32 level_id = 10;
   bool JIEJHDLHKHD = 3;
 }
 
-message _NatlanDragonPartyStageInfo {
+message NatlanDragonPartyStageInfo {
   repeated MMBEPDFFAMH player_info_list = 10;
   uint32 level_id = 13;
 }
 
-message _MonsterVsMonsterInfo {
+message MonsterVsMonsterInfo {
   NIGOAEKIIBL DCPFHJIBCHD = 12;
   LJMLLOLOIDN EJIKJMBAFHH = 3;
   uint32 LKGHAKJFDBL = 7;
   uint32 FDEMCHHNJBJ = 8;
-  uint32 _round_num = 14;
+  uint32 round_num = 14;
 }
 
-message _SnowRaceHideStageInfo {
+message SnowRaceHideStageInfo {
   repeated uint32 hider_uid_list = 6;
-  repeated _SnowRaceHidePlayerBattleInfo CJGIMLGAOOC = 11;
+  repeated SnowRaceHidePlayerBattleInfo CJGIMLGAOOC = 11;
   bool is_record_score = 15;
   uint32 map_id = 7;
   uint32 hunter_uid = 3;
 }
 
-message _ElectroherculesBattleV3Info {
+message ElectroherculesBattleV3Info {
   bool is_single = 7;
   uint32 match_id = 5;
   uint32 level_id = 11;
 }
 
-message _WatergunInfo {
+message WatergunInfo {
   repeated NGNLNEFOJLP ENOPEKDKJBM = 7;
   uint32 level_id = 4;
   bool is_single = 8;
   uint32 match_id = 6;
 }
 
-message _BomberV3Info {
+message BomberV3Info {
   repeated MJLGMMDJOBA player_info_list = 7;
   uint32 level_id = 13;
-  uint32 _current_score = 8;
+  uint32 current_score = 8;
   uint32 NIBCADLKAEM = 11;
   uint32 cur_round = 6;
 }
 
-message _Mvm2PvpInfo {
+message Mvm2PvpInfo {
   CBHKKIEMDAH record = 8;
 }
 
-message _BirdBallInfo {
+message BirdBallInfo {
   repeated ALMAMDNIIHG player_info_list = 9;
   repeated uint32 player_uid_list = 3;
   MKNJEHEFJMH OFFKBFBCLEO = 10;
   MKNJEHEFJMH snapshot = 15;
   uint32 PDEPOJGCCDL = 11;
-  uint32 _cur_round_num = 2;
+  uint32 cur_round_num = 2;
   uint32 BLOBFOIOPAO = 14;
   uint32 match_id = 4;
   uint32 BJPIFJGKGIH = 8;
   uint64 DPCLBMLJELI = 13;
 }
 
-message _TargetShootingInfo {
+message TargetShootingInfo {
   repeated uint32 player_uid_list = 11;
   repeated LIKKPNGLMIK KAPOBBBOEEJ = 6;
   uint32 level_id = 10;
@@ -566,15 +566,15 @@ message _TargetShootingInfo {
   bool is_single = 12;
 }
 
-message _HideAndSeekV4StageInfo {
+message HideAndSeekV4StageInfo {
   repeated uint32 hider_uid_list = 2;
-  map<uint32, _HideAndSeekV4PlayerBattleInfo> battle_info_map = 9;
+  map<uint32, HideAndSeekV4PlayerBattleInfo> battle_info_map = 9;
   uint32 hunter_uid = 13;
   uint32 map_id = 1;
   bool is_record_score = 8;
 }
 
-message _CooperateChallengeInfo {
+message CooperateChallengeInfo {
   enum FGCBDAPCNHC {
     FGCBDAPCNHC_NONE = 0;
     FGCBDAPCNHC_OFFLINE = 1;
@@ -609,7 +609,7 @@ message _CooperateChallengeInfo {
     uint32 GJOMNIPBBOG = 1;
     uint32 level_id = 12;
     bool is_gallery_succ = 5;
-    uint32 _stop_reason = 13;
+    uint32 stop_reason = 13;
   }
 
   repeated uint32 DKNGEJAJDOH = 9;
@@ -622,34 +622,30 @@ message _CooperateChallengeInfo {
   uint32 HFKKDBKNJII = 2;
 }
 
-message _MusicPartyInfo {
+message MusicPartyInfo {
   uint32 level_id = 10;
   uint32 DCDALEDPDCC = 2;
   bool JIEJHDLHKHD = 8;
 }
 
-message _ColorBallInfo {
+message ColorBallInfo {
   uint32 match_id = 5;
   uint32 level_id = 4;
 }
 
-message _FleurFairV2PacmanInfo {
-  bool LCLKPBGJOEK = 8;
-}
-
-message _LanV4PartyLionInfo {
+message LanV4PartyLionInfo {
   repeated FIMBIGDMLOD player_info_list = 4;
   uint32 match_id = 11;
   uint32 level_id = 3;
 }
 
-message _CeremonyGhostInfo {
+message CeremonyGhostInfo {
   uint32 match_id = 15;
   bool HBODNPOOFGO = 14;
   uint32 level_id = 4;
 }
 
-message _FishingJoyInfo {
+message FishingJoyInfo {
   message EKDHDJHBOGO {
     string nickname = 10;
     uint32 EPCDLPDKGEC = 14;
@@ -666,13 +662,13 @@ message _FishingJoyInfo {
   uint32 DJFHMECHOAN = 5;
 }
 
-message _PitchPotInfo {
+message PitchPotInfo {
   repeated uint32 player_uid_list = 11;
   uint32 match_id = 8;
   uint32 level_id = 10;
 }
 
-message _BallGameInfo {
+message BallGameInfo {
   repeated KOGJGFNNLJM LIMNOKDMLED = 12;
   repeated GDCHHNPLAOC player_info_list = 1;
   uint32 match_id = 4;
@@ -728,7 +724,7 @@ message LJMLLOLOIDN {
   float GENGDFKGDEF = 6;
 }
 
-message _SnowRaceHidePlayerBattleInfo {
+message SnowRaceHidePlayerBattleInfo {
   uint32 uid = 5;
   bool is_ready = 15;
   uint32 costume_id = 10;
@@ -766,7 +762,7 @@ message LIKKPNGLMIK {
   uint32 uid = 13;
 }
 
-message _HideAndSeekV4PlayerBattleInfo {
+message HideAndSeekV4PlayerBattleInfo {
   repeated uint32 skill_list = 6;
   uint32 avatar_id = 8;
   uint32 costume_id = 10;

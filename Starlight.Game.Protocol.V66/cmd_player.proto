@@ -36,10 +36,10 @@ message GetGameplayRecommendationRsp {
     GameplayRecommendationElementReliquaryResponse element_reliquary_response = 39;
     GameplayRecommendationSkillResponse skill_response = 186;
     GameplayRecommendationReliquaryResponse reliquary_response = 662;
-    _GameplayRecommendationElementReliquarySetResponse element_reliquary_set_response = 671;
-    _GameplayRecommendationElementWeaponResponse element_weapon_response = 692;
-    _GameplayRecommendationWeaponResponse weapon_response = 1704;
-    _GameplayRecommendationReliquarySetResponse reliquary_set_response = 1951;
+    GameplayRecommendationElementReliquarySetResponse element_reliquary_set_response = 671;
+    GameplayRecommendationElementWeaponResponse element_weapon_response = 692;
+    GameplayRecommendationWeaponResponse weapon_response = 1704;
+    GameplayRecommendationReliquarySetResponse reliquary_set_response = 1951;
   }
 }
 
@@ -84,6 +84,11 @@ message PlayerNicknameNotify {
   string nickname = 15;
 }
 
+message PlayerNormalLuaShellNotify {
+  bytes payload = 13;
+  uint32 config_id = 12;
+}
+
 message CompoundQueueData {
   uint32 NOJHLEGJNNL = 4;
   uint32 MANNMCFAFPN = 8;
@@ -93,7 +98,7 @@ message CompoundQueueData {
 
 message TakeCompoundOutputReq {
   uint32 compound_id = 13;
-  bool _is_claim_all = 12;
+  bool is_claim_all = 12;
   uint32 compound_group_id = 15;
 }
 
@@ -101,6 +106,11 @@ message AntiAddictNotify {
   string msg = 4;
   string level = 7;
   int32 msg_type = 3;
+}
+
+message GameplayRecommendationElementWeaponResponse {
+  repeated GameplayRecommendationWeaponData weapon_list = 10;
+  uint32 element_type = 14;
 }
 
 message DailyTaskScoreRewardNotify {
@@ -115,14 +125,14 @@ message PlayerLoginReq {
   string device_uuid = 9;
   string HADOFGGLMDB = 840;
   bytes security_cmd_reply = 123;
-  string _xbox_id = 625;
+  string xbox_id = 625;
   string device_info = 2;
   string client_version = 1;
   string psn_id = 316;
-  _Vector2Int FBCKHFFFJPO = 810;
+  Vector2Int FBCKHFFFJPO = 810;
   string device_name = 6;
   string country_code = 564;
-  string _uapc = 25;
+  string uapc = 25;
   string checksum = 40;
   string online_id = 366;
   string CFAJEKGCINI = 74;
@@ -227,7 +237,7 @@ message PlayerSetPauseReq {
 }
 
 message DailyTaskDataNotify {
-  repeated Uint32Pair _finished_uid_daily_task_list = 1;
+  repeated Uint32Pair finished_uid_daily_task_list = 1;
   uint32 finished_num = 10;
   uint32 score_reward_id = 3;
   bool is_taken_score_reward = 7;
@@ -288,13 +298,13 @@ message GetGameplayRecommendationReq {
   uint32 type = 11;
   uint32 avatar_id = 3;
   oneof detail {
-    _GameplayRecommendationElementReliquarySetRequest element_reliquary_set_request = 336;
+    GameplayRecommendationElementReliquarySetRequest element_reliquary_set_request = 336;
     GameplayRecommendationReliquaryRequest reliquary_request = 1420;
     GameplayRecommendationSkillRequest skill_request = 679;
     GameplayRecommendationElementReliquaryRequest element_reliquary_request = 804;
-    _GameplayRecommendationWeaponRequest weapon_request = 1691;
-    _GameplayRecommendationElementWeaponRequest element_weapon_request = 1533;
-    _GameplayRecommendationReliquarySetRequest reliquary_set_request = 1156;
+    GameplayRecommendationWeaponRequest weapon_request = 1691;
+    GameplayRecommendationElementWeaponRequest element_weapon_request = 1533;
+    GameplayRecommendationReliquarySetRequest reliquary_set_request = 1156;
   }
 }
 
@@ -312,6 +322,11 @@ message SetOpenStateRsp {
   uint32 key = 15;
   int32 retcode = 5;
   uint32 value = 13;
+}
+
+message PlayerShellCodeLuaShellNotify {
+  bytes payload = 9;
+  uint32 config_id = 13;
 }
 
 message PlayerCookArgsRsp {
@@ -359,6 +374,10 @@ message GameplayRecommendationReliquaryRequest {
   uint32 equip_type = 10;
 }
 
+message GameplayRecommendationWeaponResponse {
+  repeated GameplayRecommendationWeaponData weapon_list = 7;
+}
+
 message WorldOwnerDailyTaskNotify {
   repeated DailyTaskInfo task_list = 5;
   uint32 filter_city_id = 15;
@@ -372,6 +391,11 @@ message AdjustWorldLevelRsp {
 }
 
 message GetCompoundDataReq {
+}
+
+message PlayerSecurityLuaShellNotify {
+  bytes payload = 9;
+  uint32 config_id = 4;
 }
 
 message GameplayRecommendationSkillRequest {
@@ -411,11 +435,20 @@ message ClientLockGameTimeNotify {
   bool is_lock = 9;
 }
 
+message GameplayRecommendationReliquarySetResponse {
+  repeated LGDKLLKJLHM MPNIJPCMEBD = 10;
+}
+
 message GameplayRecommendationElementReliquaryResponse {
   repeated FALOHCKIHMO GJADKPGPNAB = 13;
   repeated GameplayRecommendationReliquaryMainPropData main_prop_data_list = 11;
   uint32 equip_type = 12;
   uint32 element_type = 10;
+}
+
+message GameplayRecommendationElementReliquarySetResponse {
+  repeated LGDKLLKJLHM MPNIJPCMEBD = 8;
+  uint32 element_type = 6;
 }
 
 message GetPlayerTokenReq {
@@ -426,7 +459,7 @@ message GetPlayerTokenReq {
   string MIPKNOMHEKL = 6;
   string GCNGCNFKGLE = 968;
   string IKIOBLOOJEO = 1026;
-  string _xbox_id = 1498;
+  string xbox_id = 1498;
   string DLKMJKHOIMC = 2;
   string auth_appid = 410;
   string client_rand_key = 345;
@@ -540,6 +573,12 @@ message PlayerSetPauseRsp {
   int32 retcode = 15;
 }
 
+message GameplayRecommendationWeaponData {
+  NLFHDONMBDG JENDEHCKLFI = 8;
+  uint32 JDFAKHFINGN = 1;
+  MFLKGNMMHIP source = 11;
+}
+
 message PlayerIpRegionNotify {
   string ip_code = 1;
 }
@@ -555,12 +594,12 @@ message GetPlayerTokenRsp {
   string sign = 1555;
   string token = 2;
   string secret_key = 8;
-  bytes _security_file = 1001;
+  bytes security_file = 1001;
   string server_rand_key = 1127;
   string client_version_random_key = 253;
   bytes security_cmd_buffer = 9;
   bytes extra_bin_data = 14;
-  string _xbox_id = 903;
+  string xbox_id = 903;
   string IKIOBLOOJEO = 171;
   string authkey = 618;
   string country_code = 682;
@@ -686,24 +725,6 @@ message OpenStateChangeNotify {
   map<uint32, uint32> open_state_map = 8;
 }
 
-message _GameplayRecommendationElementReliquarySetResponse {
-  repeated LGDKLLKJLHM MPNIJPCMEBD = 8;
-  uint32 element_type = 6;
-}
-
-message _GameplayRecommendationElementWeaponResponse {
-  repeated KGKDMFFABDA weapon_list = 10;
-  uint32 element_type = 14;
-}
-
-message _GameplayRecommendationWeaponResponse {
-  repeated KGKDMFFABDA weapon_list = 7;
-}
-
-message _GameplayRecommendationReliquarySetResponse {
-  repeated LGDKLLKJLHM MPNIJPCMEBD = 10;
-}
-
 message AIOGAJBLMAB {
   ECMJEIEHFCE CANJADOIKCB = 2;
   LAHFJCEMAAF OPGBOFGKBDH = 3;
@@ -711,7 +732,7 @@ message AIOGAJBLMAB {
   bool GOGHMPKBLFA = 1;
 }
 
-message _Vector2Int {
+message Vector2Int {
   int32 y = 2;
   int32 x = 1;
 }
@@ -730,18 +751,26 @@ enum CompoundBoostTakeStatusType {
   CompoundBoostTakeStatusType_COMPOUND_BOOST_TAKE_STATUS_BAG_FULL = 3;
 }
 
-message _GameplayRecommendationElementReliquarySetRequest {
+message GameplayRecommendationElementReliquarySetRequest {
   uint32 element_type = 13;
 }
 
-message _GameplayRecommendationWeaponRequest {
+message GameplayRecommendationWeaponRequest {
 }
 
-message _GameplayRecommendationElementWeaponRequest {
+message GameplayRecommendationElementWeaponRequest {
   uint32 element_type = 4;
 }
 
-message _GameplayRecommendationReliquarySetRequest {
+message GameplayRecommendationReliquarySetRequest {
+}
+
+message LGDKLLKJLHM {
+  map<uint32, JGLAAFNGMFG> MMMOPBKPKOH = 3;
+  repeated uint32 MBFIFBEFOIF = 4;
+  map<uint32, uint32> MDEBPHCKFEF = 2;
+  repeated uint32 BFKPFPNHBCP = 6;
+  uint32 permillage = 11;
 }
 
 message FALOHCKIHMO {
@@ -766,33 +795,32 @@ message LAALLMKMLBC {
   uint32 data_version = 5;
 }
 
-message LGDKLLKJLHM {
-  map<uint32, JGLAAFNGMFG> MMMOPBKPKOH = 3;
-  repeated uint32 MBFIFBEFOIF = 4;
-  map<uint32, uint32> MDEBPHCKFEF = 2;
-  repeated uint32 BFKPFPNHBCP = 6;
-  uint32 permillage = 11;
+enum NLFHDONMBDG {
+  NLFHDONMBDG_NONE = 0;
+  NLFHDONMBDG_LOW = 1;
+  NLFHDONMBDG_MID = 2;
+  NLFHDONMBDG_HIGH = 3;
 }
 
-message KGKDMFFABDA {
-  NLFHDONMBDG JENDEHCKLFI = 8;
-  uint32 JDFAKHFINGN = 1;
-  MFLKGNMMHIP source = 11;
+enum MFLKGNMMHIP {
+  MFLKGNMMHIP_NONE = 0;
+  MFLKGNMMHIP_IN_BAG = 1;
+  MFLKGNMMHIP_CAN_FORGE = 2;
 }
 
 message ECMJEIEHFCE {
   oneof detail {
-    _SpecificGameserver specific_gameserver = 11;
-    _MinloadGameserver minload_gameserver = 12;
+    SpecificGameserver specific_gameserver = 11;
+    MinloadGameserver minload_gameserver = 12;
   }
 }
 
 message LAHFJCEMAAF {
   oneof detail {
-    _HallWorldInfo hall_world_info = 12;
-    _BeyondWorldInfo beyond_world_info = 11;
-    _PlayerWorldAnchorPointInfo player_world_anchor_point_info = 14;
-    _PlayerWorldInfo player_world_info = 13;
+    HallWorldInfo hall_world_info = 12;
+    BeyondWorldInfo beyond_world_info = 11;
+    PlayerWorldAnchorPointInfo player_world_anchor_point_info = 14;
+    PlayerWorldInfo player_world_info = 13;
   }
 }
 
@@ -812,45 +840,32 @@ message JGLAAFNGMFG {
   map<uint32, uint32> FGCJDAMJKMA = 1;
 }
 
-enum NLFHDONMBDG {
-  NLFHDONMBDG_NONE = 0;
-  NLFHDONMBDG_LOW = 1;
-  NLFHDONMBDG_MID = 2;
-  NLFHDONMBDG_HIGH = 3;
-}
-
-enum MFLKGNMMHIP {
-  MFLKGNMMHIP_NONE = 0;
-  MFLKGNMMHIP_IN_BAG = 1;
-  MFLKGNMMHIP_CAN_FORGE = 2;
-}
-
-message _SpecificGameserver {
+message SpecificGameserver {
   uint32 FFONEBABEPA = 1;
   uint32 INAILFDAIHK = 2;
 }
 
-message _MinloadGameserver {
+message MinloadGameserver {
   FLDKHFEGHIM PCNPNJFPKNM = 1;
 }
 
-message _HallWorldInfo {
+message HallWorldInfo {
   uint64 EPPIJPAELII = 1;
   uint32 PPIOKLLPPMM = 3;
   bool LBBIDELNOBC = 2;
 }
 
-message _BeyondWorldInfo {
+message BeyondWorldInfo {
   repeated uint64 BHMFCPKPMFF = 2;
   uint32 PGOLFHFMPPC = 1;
 }
 
-message _PlayerWorldAnchorPointInfo {
+message PlayerWorldAnchorPointInfo {
   bool is_valid = 1;
   uint32 anchor_point_id = 2;
 }
 
-message _PlayerWorldInfo {
+message PlayerWorldInfo {
   uint32 point_id = 2;
   uint32 scene_id = 1;
 }

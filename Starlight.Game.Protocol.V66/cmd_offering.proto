@@ -54,6 +54,11 @@ message OfferingInteractRsp {
   int32 retcode = 3;
 }
 
+message OfferingPariDetailData {
+  uint32 JDCCOJLEIBP = 3;
+  bool is_taken_finish_reward = 4;
+}
+
 message PlayerOfferingData {
   repeated uint32 taken_level_reward_list = 15;
   map<uint32, uint32> taken_random_level_reward_map = 13;
@@ -62,12 +67,7 @@ message PlayerOfferingData {
   bool is_first_interact = 5;
   bool is_new_max_level = 1;
   oneof detail {
-    _OfferingPariDetailData offering_pari_detail_data = 1887;
+    OfferingPariDetailData offering_pari_detail_data = 1887;
   }
-}
-
-message _OfferingPariDetailData {
-  uint32 JKJGEAHFGPK = 3;
-  bool AHMLMPPEAOJ = 4;
 }
 

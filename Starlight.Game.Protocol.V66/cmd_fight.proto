@@ -106,7 +106,7 @@ message EvtAnimatorStateChangedInfo {
 }
 
 message EvtLocalGadgetOwnerLeaveSceneNotify {
-  repeated _LifeByOwnerType _life_by_owner_type_list = 6;
+  repeated LifeByOwnerType life_by_owner_type_list = 6;
   uint32 entity_id = 9;
 }
 
@@ -270,7 +270,7 @@ message EvtCreateGadgetNotify {
   uint32 IAOLAMKOGKH = 1070;
   uint32 MDJKJOJGGCP = 1686;
   uint32 config_id = 9;
-  _LifeByOwnerType _life_by_owner_type = 625;
+  LifeByOwnerType life_by_owner_type = 625;
   uint32 GPOKEGFFDIK = 2;
   bool is_peer_id_from_player = 1703;
   bool PJBOKHOOLLC = 8;
@@ -549,10 +549,10 @@ message AJGGDJEHMOG {
   uint64 start_time = 1;
 }
 
-enum _LifeByOwnerType {
-  _LifeByOwnerType_LIFE_BY_OWNER_NONE = 0;
-  _LifeByOwnerType_LIFE_BY_OWNER_V_2 = 1;
-  _LifeByOwnerType_LIFE_BY_OWNER_V_3 = 2;
+enum LifeByOwnerType {
+  LifeByOwnerType_LIFE_BY_OWNER_NONE = 0;
+  LifeByOwnerType_LIFE_BY_OWNER_V_2 = 1;
+  LifeByOwnerType_LIFE_BY_OWNER_V_3 = 2;
 }
 
 enum CombatTypeArgument {

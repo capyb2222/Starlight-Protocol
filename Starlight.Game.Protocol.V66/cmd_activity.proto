@@ -160,9 +160,21 @@ message FleurFairMusicGameSettleReq {
   uint32 music_basic_id = 2;
 }
 
+message GCGPVEDetailInfo {
+  repeated GCGPVELevelDataInfo level_data_list = 4;
+  bool is_gcg_pve_mode_open = 12;
+}
+
 message FleurFairBalloonSettleInfo {
   BalloonSettleInfo settle_info = 5;
   bool is_new_record = 8;
+}
+
+message JourneyDetailInfo {
+  FFDICFPMCNC GJLBNLOJJEE = 2;
+  JourneyPickInfo OOLOHDNCNAG = 7;
+  BHJDFCOECPJ PCMHGBFKEKI = 5;
+  JourneySealInfo KCOPDJHIHBN = 6;
 }
 
 message VintageHuntingFirstStageSettleInfo {
@@ -258,9 +270,9 @@ message ActivityRecvGiftData {
   string remark_name = 14;
   string nickname = 2;
   fixed64 accept_time = 1;
-  fixed64 _recv_time = 12;
+  fixed64 recv_time = 12;
   uint32 uid = 13;
-  bool _is_gift_received = 8;
+  bool is_gift_received = 8;
 }
 
 message RoguelikeCardGachaNotify {
@@ -275,7 +287,7 @@ message ClearRoguelikeCurseNotify {
   uint32 card_id = 7;
 }
 
-message ChannellerSlabLoopDungeonSelectConditionReq {
+message ChannelerSlabLoopDungeonSelectConditionReq {
   repeated uint32 condition_id_list = 3;
   uint32 difficulty_id = 14;
   uint32 dungeon_index = 10;
@@ -326,6 +338,14 @@ message ActivityFriendGiftWishData {
   string nickname = 3;
   uint32 uid = 13;
   bool CCGLDFNOELK = 14;
+}
+
+message FleurFairV2PhotoPosData {
+  Vector center = 6;
+  uint32 open_time = 15;
+  uint32 pos_id = 12;
+  bool is_view = 8;
+  bool is_open = 14;
 }
 
 message RogueCellInfo {
@@ -402,6 +422,15 @@ message WinterCampActivityDetailInfo {
   bool is_content_closed = 3;
 }
 
+message JourneyDiceDungeonSettleNotify {
+  bool is_success = 4;
+  bool is_new_record = 10;
+  uint32 kill_elite_monster_num = 7;
+  uint32 score = 12;
+  uint32 difficulty = 14;
+  uint32 kill_normal_monster_num = 9;
+}
+
 message SeaLampTakePhaseRewardRsp {
   uint32 phase_id = 5;
   int32 retcode = 9;
@@ -415,7 +444,7 @@ message BlessingAcceptGivePicReq {
 message EffigyChallengeV2LevelData {
   bool is_level_open = 9;
   uint32 DLOKPJOBHIH = 5;
-  uint32 HNHHEBGHKLE = 12;
+  uint32 best_cost_time = 12;
   uint32 PHKBHDAEBEO = 10;
   uint32 level_id = 8;
   uint32 MKDBBLLALJC = 4;
@@ -445,13 +474,13 @@ message RoguelikeResourceBonusPropUpdateNotify {
   float bonus_resource_prop = 9;
 }
 
-message ChannellerSlabAssistInfo {
+message ChannelerSlabAssistInfo {
   uint32 uid = 10;
   uint32 avatar_id = 1;
   uint32 avatar_level = 3;
 }
 
-message ChannellerSlabLoopDungeonSelectConditionRsp {
+message ChannelerSlabLoopDungeonSelectConditionRsp {
   repeated uint32 condition_id_list = 5;
   uint32 dungeon_index = 14;
   uint32 difficulty_id = 12;
@@ -473,6 +502,11 @@ message StartEffigyChallengeReq {
   uint32 difficulty_id = 5;
   uint32 challenge_id = 9;
   uint32 point_id = 4;
+}
+
+message SandwormCannonLevelData {
+  uint32 level_id = 9;
+  SandwormLevelStateType level_state = 1;
 }
 
 message CommonPlayerTipsNotify {
@@ -525,8 +559,8 @@ message SalvageChallengeInfo {
   }
 }
 
-message ChannellerSlabLoopDungeonStageInfo {
-  repeated ChannellerSlabLoopDungeonInfo dungeon_info_list = 12;
+message ChannelerSlabLoopDungeonStageInfo {
+  repeated ChannelerSlabLoopDungeonInfo dungeon_info_list = 12;
   repeated uint32 taken_reward_index_list = 9;
   uint32 last_difficulty_id = 3;
   bool is_open = 5;
@@ -680,7 +714,7 @@ message LuminanceStoneChallengeActivityDetailInfo {
   bool is_final_gallery_complete = 8;
 }
 
-message ChannellerSlabBuffSchemeInfo {
+message ChannelerSlabBuffSchemeInfo {
   map<uint32, uint32> slot_map = 9;
   uint32 OALJGNCAFMC = 3;
   uint32 GAOJBPDEFME = 1;
@@ -796,8 +830,8 @@ message ReceivedTrialAvatarActivityRewardReq {
   uint32 trial_avatar_index_id = 3;
 }
 
-message ChannellerSlabSaveAssistInfoRsp {
-  repeated ChannellerSlabAssistInfo assist_info_list = 6;
+message ChannelerSlabSaveAssistInfoRsp {
+  repeated ChannelerSlabAssistInfo assist_info_list = 6;
   int32 retcode = 9;
 }
 
@@ -895,16 +929,16 @@ message MichiaeMatsuriChestPositionInfo {
 
 message ChannelerSlabActivityDetailInfo {
   repeated ChannelerSlabChallengeStage stage_list = 11;
-  ChannellerSlabBuffInfo buff_info = 1;
-  ChannellerSlabLoopDungeonStageInfo loop_dungeon_stage_info = 12;
+  ChannelerSlabBuffInfo buff_info = 1;
+  ChannelerSlabLoopDungeonStageInfo loop_dungeon_stage_info = 12;
   uint32 play_end_time = 5;
 }
 
-message ChannellerSlabBuffInfo {
-  repeated ChannellerSlabAssistInfo assist_info_list = 13;
+message ChannelerSlabBuffInfo {
+  repeated ChannelerSlabAssistInfo assist_info_list = 13;
   repeated uint32 buff_id_list = 14;
-  ChannellerSlabBuffSchemeInfo KECBGCPJGLD = 3;
-  ChannellerSlabBuffSchemeInfo NPDDCNDBLPA = 8;
+  ChannelerSlabBuffSchemeInfo KECBGCPJGLD = 3;
+  ChannelerSlabBuffSchemeInfo NPDDCNDBLPA = 8;
 }
 
 message SalesmanTakeRewardRsp {
@@ -1015,13 +1049,13 @@ message AkaFesAstrolabeInfo {
 message ActivityInfo {
   repeated uint32 taken_reward_list = 1022;
   repeated ActivityWatcherInfo watcher_info_list = 7;
-  _ClientPlayData _client_play_data = 270;
+  ClientPlayData client_play_data = 270;
   repeated uint64 KCAGGKGJGJC = 1063;
   repeated uint32 expire_cond_list = 4;
   map<uint32, uint32> activity_coin_map = 193;
   BDIILDOBHIO JCAFPINKDJO = 1466;
   repeated ActivityPushTipsData activity_push_tips_data_list = 1750;
-  _ClientPlayCurLevelInfo _client_play_cur_level_info = 830;
+  ClientPlayCurLevelInfo client_play_cur_level_info = 830;
   map<uint32, uint32> wish_gift_num_map = 22;
   repeated uint32 quick_open_pre_quest_list = 1035;
   repeated uint32 meet_cond_list = 11;
@@ -1044,157 +1078,157 @@ message ActivityInfo {
   uint32 first_day_start_time = 116;
   uint32 begin_time = 14;
   oneof detail {
-    _NatlanDrillDetailInfo natlan_drill_info = 1296;
-    _Mvm2DetailInfo mvm_2_detail_info = 1858;
-    _ElectroherculesBattleV3DetailInfo electrohercules_battle_v_3_detail_info = 1640;
-    _FishBlasterDetailInfo fish_blaster_info = 378;
-    _LostSamachurlDetailInfo lost_samachurl_info = 1687;
+    NatlanDrillDetailInfo natlan_drill_info = 1296;
+    Mvm2DetailInfo mvm_2_detail_info = 1858;
+    ElectroherculesBattleV3DetailInfo electrohercules_battle_v_3_detail_info = 1640;
+    FishBlasterDetailInfo fish_blaster_info = 378;
+    LostSamachurlDetailInfo lost_samachurl_info = 1687;
     ExpeditionActivityDetailInfo expedition_info = 394;
     CrucibleActivityDetailInfo crucible_info = 8;
-    _PoetryFestivalDetailInfo poetry_festival_detail_info = 509;
-    _TowerChallengeDetailInfo tower_challenge_detail_info = 624;
-    _FilmfestDetailInfo filmfest_detail_info = 396;
+    PoetryFestivalDetailInfo poetry_festival_detail_info = 509;
+    TowerChallengeDetailInfo tower_challenge_detail_info = 624;
+    FilmfestDetailInfo filmfest_detail_info = 396;
     ChannelerSlabActivityDetailInfo challneler_slab_info = 1031;
     TeamChainDetailInfo team_chain_info = 2011;
-    _QuickTimeCombatDetailInfo quick_time_combat_info = 1206;
+    QuickTimeCombatDetailInfo quick_time_combat_info = 1206;
     FindHilichurlDetailInfo find_hilichurl_info = 792;
     PotionActivityDetailInfo potion_info = 1253;
-    _FungusFighterV3DetailInfo fungus_fighter_v_3_info = 1118;
-    _BomberDodocoDetailInfo bomber_dodoco_detail_info = 1727;
-    _NahidaBirthDetailInfo nahida_birth_detail_info = 2005;
+    FungusFighterV3DetailInfo fungus_fighter_v_3_info = 1118;
+    BomberDodocoDetailInfo bomber_dodoco_detail_info = 1727;
+    NahidaBirthDetailInfo nahida_birth_detail_info = 2005;
     HideAndSeekActivityDetailInfo hide_and_seek_info = 1218;
     EchoShellDetailInfo echo_shell_info = 1556;
     GachaActivityDetailInfo gacha_info = 1461;
-    _SumeruAdventureTrainingDetailInfo sumeru_adventure_training_detail_info = 1175;
+    SumeruAdventureTrainingDetailInfo sumeru_adventure_training_detail_info = 1175;
     WaterSpiritActivityDetailInfo water_spirit_info = 1612;
-    _BoltbugAbyssDetailInfo boltbug_abyss_detail_info = 963;
+    BoltbugAbyssDetailInfo boltbug_abyss_detail_info = 963;
     LunaRiteDetailInfo luna_rite_info = 1448;
     DigActivityDetailInfo dig_info = 1550;
-    _AcrobaticsBattleDetailInfo acrobatics_battle_detail_info = 1351;
-    _AutochessDetailInfo autochess_info = 923;
-    _EffigyChallengeV4DetailInfo effigy_challenge_v_4_info = 71;
-    _LanternRiteV6DetailInfo lantern_rite_v_6_info = 1737;
-    _RainbowPrinceDetailInfo rainbow_prince_detail_info = 1047;
+    AcrobaticsBattleDetailInfo acrobatics_battle_detail_info = 1351;
+    AutochessDetailInfo autochess_info = 923;
+    EffigyChallengeV4DetailInfo effigy_challenge_v_4_info = 71;
+    LanternRiteV6DetailInfo lantern_rite_v_6_info = 1737;
+    RainbowPrinceDetailInfo rainbow_prince_detail_info = 1047;
     IslandPartyDetailInfo island_party_info = 1529;
-    _SorushTrialDetailInfo sorush_trial_info = 913;
-    _BlessingV2DetailInfo blessing_v_2_info = 1964;
-    _GreatFestivalV2DetailInfo great_festival_v_2_detail_info = 1027;
+    SorushTrialDetailInfo sorush_trial_info = 913;
+    BlessingV2DetailInfo blessing_v_2_info = 1964;
+    GreatFestivalV2DetailInfo great_festival_v_2_detail_info = 1027;
     LanternRiteActivityDetailInfo lantern_rite_activity_info = 1514;
-    _SlimeCannonDetailInfo slime_cannon_detail_info = 152;
+    SlimeCannonDetailInfo slime_cannon_detail_info = 152;
     MusicGameActivityDetailInfo music_game_info = 658;
-    _RechargeDiskDetailInfo recharge_disk_detail_info = 1434;
+    RechargeDiskDetailInfo recharge_disk_detail_info = 1434;
     FleurFairActivityDetailInfo fleur_fair_info = 788;
     PlantFlowerActivityDetailInfo plant_flower_info = 415;
     InstableSprayDetailInfo instable_spray_info = 1605;
     RockBoardExploreDetailInfo rock_board_explore_info = 1518;
-    _AkaFesDetailInfo aka_fes_info = 1212;
-    _WatergunDetailInfo watergun_info = 1239;
-    _ActivityMultiCharacterDetailInfo activity_multi_character_info = 435;
+    AkaFesDetailInfo aka_fes_info = 1212;
+    WatergunDetailInfo watergun_info = 1239;
+    ActivityMultiCharacterDetailInfo activity_multi_character_info = 435;
     FlightActivityDetailInfo flight_info = 800;
-    _GoalChallengeDetailInfo goal_challenge_info = 953;
-    _LoliFriendDetailInfo loli_friend_detail_info = 1377;
+    GoalChallengeDetailInfo goal_challenge_info = 953;
+    LoliFriendDetailInfo loli_friend_detail_info = 1377;
     BlessingActivityDetailInfo blessing_info = 323;
-    _GainBuffDetailInfo gain_buff_detail_info = 1101;
+    GainBuffDetailInfo gain_buff_detail_info = 1101;
     LuminanceStoneChallengeActivityDetailInfo luminance_stone_challenge_info = 785;
-    _GCGPveDetailInfo gcg_pve_info = 1942;
+    GCGPVEDetailInfo gcg_pve_info = 1942;
     HachiActivityDetailInfo hachi_info = 1776;
-    _TowerDefenseDetailInfo tower_defense_detail_info = 740;
+    TowerDefenseDetailInfo tower_defense_detail_info = 740;
     UgcActivityDetailInfo ugc_info = 770;
     RogueDiaryActivityDetailInfo rogue_diary_info = 1438;
     TanukiTravelActivityDetailInfo tanuki_travel_activity_info = 828;
-    _TreasureHuntV4DetailInfo treasure_hunt_v_4_info = 1207;
+    TreasureHuntV4DetailInfo treasure_hunt_v_4_info = 1207;
     MistTrialActivityDetailInfo mist_trial_activity_info = 2001;
-    _HolidayResortDetailInfo holiday_resort_detail_info = 1771;
+    HolidayResortDetailInfo holiday_resort_detail_info = 1771;
     CrystalLinkActivityDetailInfo crystal_link_info = 1796;
-    _AlchemySimDetailInfo alchemy_sim_detail_info = 1989;
-    _WeekActiveDetailInfo week_active_detail_info = 1441;
+    AlchemySimDetailInfo alchemy_sim_detail_info = 1989;
+    WeekActiveDetailInfo week_active_detail_info = 1441;
     EffigyActivityDetailInfo effigy_info = 130;
-    _MikawaFlowerDetailInfo mikawa_flower_detail_info = 1632;
-    _GCGPveInfiniteDetailInfo gcg_pve_infinite_info = 1828;
-    _JourneyDetailInfo journey_info = 1950;
+    MikawaFlowerDetailInfo mikawa_flower_detail_info = 1632;
+    GCGPveInfiniteDetailInfo gcg_pve_infinite_info = 1828;
+    JourneyDetailInfo journey_info = 1950;
     ElectroherculesBattleDetailInfo electrohercules_battle_info = 1112;
-    _UgcV2DetailInfo ugc_v_2_info = 680;
-    _NatlanTourDetailInfo natlan_tour_detail_info = 1953;
-    _CooperateChallengeDetailInfo cooperate_challenge_detail_info = 308;
+    UgcV2DetailInfo ugc_v_2_info = 680;
+    NatlanTourDetailInfo natlan_tour_detail_info = 1953;
+    CooperateChallengeDetailInfo cooperate_challenge_detail_info = 308;
     GearActivityDetailInfo gear_info = 1573;
-    _FishingJoyDetailInfo fishing_joy_detail_info = 946;
+    FishingJoyDetailInfo fishing_joy_detail_info = 946;
     SeaLampV3DetailInfo sea_lamp_v_3_info = 611;
-    _ThemeParkSimDetailInfo theme_park_sim_detail_info = 186;
+    ThemeParkSimDetailInfo theme_park_sim_detail_info = 186;
     DuelHeartDetailInfo duel_heart_info = 133;
     SeaLampActivityDetailInfo sam_lamp_info = 12;
     GCGFestivalDetailInfo gcg_festival_info = 1054;
     ChessActivityDetailInfo chess_info = 1778;
-    _MonsterChessDetailInfo monster_chess_detail_info = 995;
-    _CookGameDetailInfo cook_game_detail_info = 2004;
-    _SnowRaceDetailInfo snow_race_detail_info = 293;
-    _CatcafeDetailInfo catcafe_detail_info = 1594;
-    _ShortVideoDetailInfo short_video_detail_info = 1119;
+    MonsterChessDetailInfo monster_chess_detail_info = 995;
+    CookGameDetailInfo cook_game_detail_info = 2004;
+    SnowRaceDetailInfo snow_race_detail_info = 293;
+    CatcafeDetailInfo catcafe_detail_info = 1594;
+    ShortVideoDetailInfo short_video_detail_info = 1119;
     DragonSpineActivityDetailInfo dragon_spine_info = 1885;
-    _BulletHellDetailInfo bullet_hell_detail_info = 91;
-    _CollectUnderwaterDetailInfo collect_underwater_info = 1057;
-    _LanternRiteV5DetailInfo lantern_rite_v_5_detail_info = 1058;
+    BulletHellDetailInfo bullet_hell_detail_info = 91;
+    CollectUnderwaterDetailInfo collect_underwater_info = 1057;
+    LanternRiteV5DetailInfo lantern_rite_v_5_detail_info = 1058;
     TrialAvatarActivityDetailInfo trial_avatar_info = 1;
-    _ToyBattleDetailInfo toy_battle_info = 1938;
-    _ArenaChallengeV5DetailInfo arena_challenge_v_5_detail_info = 1452;
+    ToyBattleDetailInfo toy_battle_info = 1938;
+    ArenaChallengeV5DetailInfo arena_challenge_v_5_detail_info = 1452;
     BartenderActivityDetailInfo bartender_info = 1635;
     WinterCampActivityDetailInfo winter_camp_info = 902;
-    _FungusFighterV2DetailInfo fungus_fighter_v_2_info = 341;
-    _PenumbraAdventureDetailInfo penumbra_adventure_info = 1836;
-    _DiversityBattleDetailInfo diversity_battle_detail_info = 1932;
+    FungusFighterV2DetailInfo fungus_fighter_v_2_info = 341;
+    PenumbraAdventureDetailInfo penumbra_adventure_info = 1836;
+    DiversityBattleDetailInfo diversity_battle_detail_info = 1932;
     MoonfinTrialActivityDetailInfo moonfin_trial_info = 349;
     SeaLampActivityInfo sea_lamp_info = 1963;
-    _NatlanRaceDetailInfo natlan_race_info = 996;
+    NatlanRaceDetailInfo natlan_race_info = 996;
     BlitzRushActivityDetailInfo blitz_rush_info = 357;
-    _LanternRiteV4DetailInfo lantern_rite_v_4_info = 966;
+    LanternRiteV4DetailInfo lantern_rite_v_4_info = 966;
     ArenaChallengeActivityDetailInfo arena_challenge_info = 1954;
-    _SandwormCannonDetailInfo sandworm_cannon_detail_info = 1595;
-    _PhotoUnderseaDetailInfo photo_undersea_info = 1247;
-    _EffigyChallengeV5DetailInfo effigy_challenge_v_5_detail_info = 1801;
-    _BirdBallDetailInfo bird_ball_detail_info = 1209;
-    _MonsterChessV2DetailInfo monster_chess_v_2_detail_info = 1431;
+    SandwormCannonDetailInfo sandworm_cannon_detail_info = 1595;
+    PhotoUnderseaDetailInfo photo_undersea_info = 1247;
+    EffigyChallengeV5DetailInfo effigy_challenge_v_5_detail_info = 1801;
+    BirdBallDetailInfo bird_ball_detail_info = 1209;
+    MonsterChessV2DetailInfo monster_chess_v_2_detail_info = 1431;
     AsterActivityDetailInfo aster_info = 1990;
-    _BubbleDramaDetailInfo bubble_drama_detail_info = 711;
+    BubbleDramaDetailInfo bubble_drama_detail_info = 711;
     RoguelikeDungeonActivityDetailInfo roguelike_dungoen_info = 507;
-    _GCGPvePuzzleDetailInfo gcg_pve_puzzle_info = 942;
+    GCGPvePuzzleDetailInfo gcg_pve_puzzle_info = 942;
     SpiceActivityDetailInfo spice_info = 1272;
     GravenInnocenceDetailInfo graven_innocence_info = 1302;
     SalesmanActivityDetailInfo salesman_info = 10;
-    _FontaineGatherDetailInfo fontaine_gather_info = 17;
-    _MonsterVsMonsterDetailInfo monster_vs_monster_detail_info = 1666;
+    FontaineGatherDetailInfo fontaine_gather_info = 17;
+    MonsterVsMonsterDetailInfo monster_vs_monster_detail_info = 1666;
     PhotoActivityDetailInfo photo_info = 810;
-    _StaminaFightDetailInfo stamina_fight_info = 227;
+    StaminaFightDetailInfo stamina_fight_info = 227;
     WindFieldDetailInfo wind_field_info = 79;
     CoinCollectDetailInfo coin_collect_info = 1519;
     BrickBreakerDetailInfo brick_breaker_info = 104;
-    _PartyDetailInfo party_detail_info = 1483;
-    _FairyTalesDetailInfo fairy_tales_detail_info = 1314;
-    _HideAndSeekV4ActivityDetailInfo hide_and_seek_v_4_detail_info = 1009;
+    PartyDetailInfo party_detail_info = 1483;
+    FairyTalesDetailInfo fairy_tales_detail_info = 1314;
+    HideAndSeekV4ActivityDetailInfo hide_and_seek_v_4_detail_info = 1009;
     CharAmusementDetailInfo char_amusement_info = 1183;
     DeliveryActivityDetailInfo delivery_info = 303;
     MuqadasPotionActivityDetailInfo muqadas_potion_info = 1298;
-    _TradeShowDetailInfo trade_show_detail_info = 1021;
+    TradeShowDetailInfo trade_show_detail_info = 1021;
     SummerTimeV2DetailInfo summer_time_v_2_info = 1355;
     SummerTimeDetailInfo summer_time_info = 1467;
     BounceConjuringActivityDetailInfo bounce_conjuring_info = 1071;
     VintageActivityDetailInfo vintage_info = 2003;
     BuoyantCombatDetailInfo buoyant_combat_info = 162;
-    _LimitedTimeRewardAreaBannerDetailInfo limited_time_reward_area_banner_info = 53;
-    _AdShootingDetailInfo ad_shooting_detail_info = 545;
-    _AutoTimeStopDetailInfo auto_time_stop_detail_info = 748;
-    _AnimalViewDetailInfo animal_view_info = 1491;
+    LimitedTimeRewardAreaBannerDetailInfo limited_time_reward_area_banner_info = 53;
+    AdShootingDetailInfo ad_shooting_detail_info = 545;
+    AutoTimeStopDetailInfo auto_time_stop_detail_info = 748;
+    AnimalViewDetailInfo animal_view_info = 1491;
     EffigyChallengeV2DetailInfo effigy_challenge_info = 1465;
-    _NatlanArenaDetailInfo natlan_arena_detail_info = 1285;
+    NatlanArenaDetailInfo natlan_arena_detail_info = 1285;
     FungusFighterDetailInfo fungus_fighter_info = 1219;
-    _ColorBallDetailInfo color_ball_detail_info = 576;
+    ColorBallDetailInfo color_ball_detail_info = 576;
     TreasureSeelieActivityDetailInfo treasure_seelie_info = 1870;
     IrodoriActivityDetailInfo irodori_info = 2026;
-    _LeyLineChallengeDetailInfo ley_line_challenge_detail_info = 797;
+    LeyLineChallengeDetailInfo ley_line_challenge_detail_info = 797;
     SumoActivityDetailInfo sumo_info = 185;
-    _CeremonyDetailInfo ceremony_info = 1172;
-    _FleurFairV2DetailInfo fleur_fair_v_2_info = 1598;
+    CeremonyDetailInfo ceremony_info = 1172;
+    FleurFairV2DetailInfo fleur_fair_v_2_info = 1598;
     TreasureMapActivityDetailInfo treasure_map_info = 667;
     MichiaeMatsuriActivityDetailInfo michiae_matsuri_info = 839;
-    _GCGAutoBattleCardDetailInfo gcg_auto_battle_card_detail_info = 1784;
+    GCGAutoBattleCardDetailInfo gcg_auto_battle_card_detail_info = 1784;
   }
 }
 
@@ -1265,15 +1299,15 @@ message LuminanceStoneChallengeSettleInfo {
   bool is_new_record = 14;
 }
 
-message ChannellerSlabSaveAssistInfoReq {
-  repeated ChannellerSlabAssistInfo assist_info_list = 9;
+message ChannelerSlabSaveAssistInfoReq {
+  repeated ChannelerSlabAssistInfo assist_info_list = 9;
 }
 
 message EnterTrialAvatarActivityDungeonReq {
   uint32 enter_point_id = 3;
   uint32 trial_avatar_index_id = 2;
   uint32 activity_id = 5;
-  uint32 _enter_training_step = 14;
+  uint32 enter_training_step = 14;
 }
 
 message AkaFesPotionDungeonSettleNotify {
@@ -1384,6 +1418,11 @@ message ElectroherculesBattleDetailInfo {
   bool is_pass_all_stage = 2;
 }
 
+message FleurFairV2PacmanInfo {
+  repeated PacmanStageData stage_data_list = 10;
+  uint32 map_rotate_type = 6;
+}
+
 message SpiceActivityProcessFoodRsp {
   repeated ItemParam JCEIBGMFJBF = 5;
   repeated ItemParam FDPEDECMEEI = 6;
@@ -1427,7 +1466,7 @@ message FleurFairMusicGameInfo {
   map<uint32, FleurFairMusicRecord> music_record_map = 3;
 }
 
-message ChannellerSlabLoopDungeonTakeFirstPassRewardRsp {
+message ChannelerSlabLoopDungeonTakeFirstPassRewardRsp {
   uint32 dungeon_index = 5;
   int32 retcode = 2;
 }
@@ -1533,6 +1572,12 @@ message GearActivityFinishPlayPictureRsp {
   bool is_success = 2;
 }
 
+message UgcV2DetailInfo {
+  repeated UgcV2OfficialLevelData official_level_data_list = 5;
+  bool DHBDKADHEJF = 15;
+  bool GOIHOPCINGC = 6;
+}
+
 message GachaStageData {
   map<uint32, uint32> target_num_map = 2;
   bool is_open = 3;
@@ -1564,7 +1609,7 @@ message LunaRiteHintPoint {
   uint32 area_id = 1;
 }
 
-message ChannellerSlabLoopDungeonChallengeInfoNotify {
+message ChannelerSlabLoopDungeonChallengeInfoNotify {
   repeated uint32 scheme_buff_id_list = 14;
   repeated uint32 condition_id_list = 11;
   uint32 difficulty_id = 12;
@@ -1604,6 +1649,10 @@ message RogueDiaryStageInfo {
   RogueDiaryDungeonRecord best_record = 11;
   bool is_have_try = 14;
   uint32 stage_id = 15;
+}
+
+message JourneyPickInfo {
+  repeated uint32 invited_id_list = 6;
 }
 
 message LunaRiteSacrificeRsp {
@@ -1648,6 +1697,11 @@ message IrodoriActivityDetailInfo {
   repeated IrodoriMasterLevelInfo master_level_list = 13;
   IrodoriChessData chess_data = 11;
   IrodoriPoetryData poetry_data = 2;
+}
+
+message PacmanSetMapRotateTypeReq {
+  uint32 schedule_id = 10;
+  uint32 map_rotate_type = 11;
 }
 
 message FungusDetail {
@@ -1710,6 +1764,11 @@ message JigsawPictureData {
   uint32 NNJFGINLFFN = 14;
 }
 
+message AkaFesRhythmEnterDungeonReq {
+  uint32 dungeon_id = 12;
+  bool is_adjust = 10;
+}
+
 message LanternRiteFireworksReformSkillInfo {
   uint32 FKOKBLALADJ = 5;
   bool is_unlock = 15;
@@ -1735,6 +1794,13 @@ message StartRogueEliteCellChallengeReq {
   uint32 cell_id = 14;
 }
 
+message SorushTrialDetailInfo {
+  repeated uint32 BMOPJBLHBMC = 4;
+  repeated uint32 ELMHLNKGPJI = 13;
+  map<uint32, uint32> KMFLCEGIGCL = 1;
+  repeated uint32 FBNNFDEIBNG = 5;
+}
+
 message ActivityPushTipsData {
   ActivityPushTipsState state = 14;
   uint32 activity_push_tips_id = 5;
@@ -1747,13 +1813,13 @@ message SummerTimeStageInfo {
 }
 
 message TrialAvatarActivityRewardDetailInfo {
-  repeated uint32 _available_training_step_list = 5;
-  repeated uint32 _passed_training_step_list = 12;
+  repeated uint32 available_training_step_list = 5;
+  repeated uint32 passed_training_step_list = 12;
   uint32 trial_avatar_index_id = 9;
-  bool _is_avatar_owned = 15;
+  bool is_avatar_owned = 15;
   bool passed_dungeon = 6;
   bool received_reward = 4;
-  bool _is_skip_training = 8;
+  bool is_skip_training = 8;
   bool is_can_take_reward = 13;
   uint32 reward_id = 11;
 }
@@ -1833,6 +1899,12 @@ message VintageMarketStoreUnlockSlotRsp {
   uint32 slot_count = 11;
   uint32 store_id = 4;
   int32 retcode = 12;
+}
+
+message FungusFighterV2LevelData {
+  uint32 best_cost_time = 8;
+  bool is_level_open = 5;
+  uint32 level_id = 13;
 }
 
 message SpiceActivityFinishMakeSpiceReq {
@@ -2017,6 +2089,10 @@ message VintageCampChallengeLevelData {
   bool is_open = 13;
 }
 
+message FleurFairV2PhotoInfo {
+  repeated FleurFairV2PhotoPosData photo_pos_data_list = 9;
+}
+
 message ActivityReadPushTipsReq {
   repeated uint32 activity_push_tips_id_list = 1;
   uint32 activity_id = 8;
@@ -2026,7 +2102,7 @@ message TreasureMapBonusChallengeNotify {
   TreasureMapBonusChallengeInfo info = 4;
 }
 
-message ChannellerSlabLoopDungeonTakeFirstPassRewardReq {
+message ChannelerSlabLoopDungeonTakeFirstPassRewardReq {
   uint32 dungeon_index = 10;
 }
 
@@ -2263,7 +2339,7 @@ message GravenInnocenceRaceSettleNotify {
   uint32 gallery_id = 15;
 }
 
-message ChannellerSlabOneOffDungeonInfoNotify {
+message ChannelerSlabOneOffDungeonInfoNotify {
   repeated uint32 scheme_buff_id_list = 15;
 }
 
@@ -2348,6 +2424,14 @@ message ActivityGetRecvGiftListRsp {
   repeated EADIFBJIJKN JDGMJMKLLGC = 11;
   int32 retcode = 2;
   uint32 schedule_id = 6;
+}
+
+message FleurFairV2MusicGameSettleRsp {
+  uint64 ugc_guid = 8;
+  uint32 music_basic_id = 7;
+  int32 retcode = 14;
+  bool is_unlock_next_level = 5;
+  bool is_new_record = 9;
 }
 
 message MistTrialLevelData {
@@ -2548,6 +2632,14 @@ message EchoShellDetailInfo {
   repeated uint32 MNGMLFEGLAF = 14;
 }
 
+message UgcV2OfficialLevelData {
+  uint32 best_score = 1;
+  uint32 level_id = 13;
+  bool is_level_open = 6;
+  bool is_finished = 4;
+  uint64 level_guid = 12;
+}
+
 message EchoShellUpdateNotify {
   uint32 shell_id = 1;
 }
@@ -2732,7 +2824,7 @@ message PotionEnterDungeonNotify {
   uint32 mode_id = 11;
 }
 
-message ChannellerSlabEnterLoopDungeonRsp {
+message ChannelerSlabEnterLoopDungeonRsp {
   repeated uint32 condition_id_list = 3;
   uint32 point_id = 5;
   uint32 difficulty_id = 8;
@@ -2786,6 +2878,10 @@ message SumoActivityDetailInfo {
 message FungusTrainingPoolPreviewDetail {
   repeated FungusTrainingMonsterPreviewDetail monster_preview_detail_list = 11;
   uint32 pool_id = 3;
+}
+
+message EffigyChallengeV4DetailInfo {
+  repeated EffigyChallengeV4LevelDataInfo level_data_info_list = 12;
 }
 
 message VintageMarketFinishStorePlayReq {
@@ -2881,7 +2977,7 @@ message ArenaChallengeChildChallengeInfo {
   uint32 challenge_index = 15;
 }
 
-message ChannellerSlabLoopDungeonResultInfo {
+message ChannelerSlabLoopDungeonResultInfo {
   uint32 challenge_score = 11;
   bool is_in_time_limit = 4;
   bool is_success = 6;
@@ -2989,7 +3085,7 @@ message ActivityTakeAllScoreRewardRsp {
   uint32 activity_id = 2;
 }
 
-message ChannellerSlabLoopDungeonInfo {
+message ChannelerSlabLoopDungeonInfo {
   repeated uint32 last_condition_id_list = 5;
   bool is_open = 12;
   bool is_first_pass_reward_taken = 9;
@@ -3322,6 +3418,12 @@ message FleurFairFallInfo {
   uint32 best_score = 2;
 }
 
+message JourneySealInfo {
+  repeated uint32 FJFOJKEHHKD = 14;
+  repeated uint32 LJANKPFFHAE = 11;
+  repeated uint32 OGAEGMEBANA = 1;
+}
+
 message VintageCampGroupBundleRegisterNotify {
   uint32 group_bundle_id = 10;
 }
@@ -3436,6 +3538,12 @@ message DigMarkPoint {
   uint32 bundle_id = 14;
 }
 
+message FleurFairV2DetailInfo {
+  FleurFairV2PacmanInfo pacman_info = 7;
+  FleurFairV2MusicGameInfo music_game_info = 5;
+  FleurFairV2PhotoInfo photo_info = 3;
+}
+
 message BlessingFriendPicData {
   string remark_name = 9;
   map<uint32, uint32> pic_num_map = 8;
@@ -3464,7 +3572,7 @@ message EnterChessDungeonRsp {
   uint32 map_id = 4;
 }
 
-message ChannellerSlabOneOffDungeonInfoRsp {
+message ChannelerSlabOneOffDungeonInfoRsp {
   repeated uint32 scheme_buff_id_list = 13;
   int32 retcode = 3;
 }
@@ -3483,6 +3591,10 @@ message GravenInnocencePhotoFinishRsp {
 message ChannelerSlabChallenge {
   repeated ChannelerSlabCamp camp_list = 1;
   uint32 active_camp_index = 2;
+}
+
+message FungusFighterV2DetailInfo {
+  repeated FungusFighterV2LevelData level_data_list = 13;
 }
 
 message CharAmusementDetailInfo {
@@ -3512,7 +3624,7 @@ message LanternRiteEndFireworksReformRsp {
   int32 retcode = 9;
 }
 
-message ChannellerSlabEnterLoopDungeonReq {
+message ChannelerSlabEnterLoopDungeonReq {
   repeated uint32 condition_id_list = 14;
   uint32 dungeon_index = 5;
   uint32 point_id = 15;
@@ -3539,6 +3651,10 @@ message InstableSprayDetailInfo {
   repeated InstableSprayStageInfo stage_info_list = 6;
 }
 
+message SandwormCannonDetailInfo {
+  repeated SandwormCannonLevelData sandworm_cannon_info = 4;
+}
+
 message GravenInnocencePhotoObjectInfo {
   uint32 object_id = 11;
   uint32 param = 5;
@@ -3556,6 +3672,11 @@ message MistTrialBestAvatar {
   AvatarType avatar_type = 2;
   uint32 costume_id = 1;
   uint32 avatar_id = 14;
+}
+
+message EffigyChallengeV4DungeonInfoNotify {
+  EffigyChallengeV4LevelInfo level_info = 13;
+  uint32 round = 6;
 }
 
 message VintageMarketStoreChooseStrategyRsp {
@@ -3588,6 +3709,15 @@ message RogueDiaryDungeonRecord {
   bool is_finish = 6;
   uint32 finish_time = 2;
   uint32 max_round = 13;
+}
+
+message AkaFesDetailInfo {
+  BCLEPHAFKGE DDMFFKKKANM = 6;
+  EDCBFACBCFM KOFNBCFELHC = 13;
+  LLAJFMLNLLK GCDGCGPIKON = 11;
+  JMIBICPDJBG LBMKJKAFCIN = 14;
+  AkaFesAstrolabeInfo OBMDFHBGEGH = 12;
+  AIMALCCHIGF KOCNGEDCDPI = 5;
 }
 
 message SeaLampV3RaceLevelInfo {
@@ -3703,12 +3833,27 @@ message RoguelikeShikigamiRecord {
   uint32 level = 9;
 }
 
+message FFDICFPMCNC {
+  repeated HIOAGADHOAF level_info_list = 9;
+}
+
+message BHJDFCOECPJ {
+  repeated NHKBGNEKCOD level_info_list = 4;
+}
+
 enum RogueCellState {
   RogueCellState_ROGUE_CELL_NONE = 0;
   RogueCellState_ROGUE_CELL_BATTLE = 1;
   RogueCellState_ROGUE_CELL_SUCCESS = 2;
   RogueCellState_ROGUE_CELL_FINISH = 3;
   RogueCellState_ROGUE_CELL_TAKEN_CHEST = 4;
+}
+
+enum SandwormLevelStateType {
+  SandwormLevelStateType_SANDWORM_LEVEL_NOT_OPEN = 0;
+  SandwormLevelStateType_SANDWORM_LEVEL_PRE_QUEST = 1;
+  SandwormLevelStateType_SANDWORM_LEVEL_START = 2;
+  SandwormLevelStateType_SANDWORM_LEVEL_SEQUEL_QUEST = 3;
 }
 
 enum RogueDiaryAvatarDisableStatus {
@@ -3718,120 +3863,109 @@ enum RogueDiaryAvatarDisableStatus {
   RogueDiaryAvatarDisableStatus_ROGUE_DIARY_AVATAR_DISABLE_DUPLICATED = 3;
 }
 
-message _ClientPlayData {
-  repeated _ClientPlayInfo play_info_list = 6;
+message ClientPlayData {
+  repeated ClientPlayInfo play_info_list = 6;
 }
 
 message BDIILDOBHIO {
   bool CCMLIGPNGGB = 15;
   oneof value {
-    _EffigyChallengeV5SocialInfo effigy_challenge_v_5_social_info = 1402;
+    EffigyChallengeV5SocialInfo effigy_challenge_v_5_social_info = 1402;
   }
 }
 
-message _ClientPlayCurLevelInfo {
+message ClientPlayCurLevelInfo {
   uint32 level_id = 7;
-  _ClientPlayType _client_play_type = 5;
+  ClientPlayType client_play_type = 5;
 }
 
-message _NatlanDrillDetailInfo {
+message NatlanDrillDetailInfo {
 }
 
-message _Mvm2DetailInfo {
+message Mvm2DetailInfo {
   repeated IFHCPPJKOLK MEBPCLEEGHD = 9;
   INMJKPICNJI GIABIIFKMEF = 5;
 }
 
-message _ElectroherculesBattleV3DetailInfo {
+message ElectroherculesBattleV3DetailInfo {
   repeated CAPGLDIIMAA level_info_list = 1;
   repeated uint32 open_stage_list = 6;
 }
 
-message _FishBlasterDetailInfo {
+message FishBlasterDetailInfo {
   repeated GKEIBGLOIJL level_info_list = 13;
 }
 
-message _LostSamachurlDetailInfo {
+message LostSamachurlDetailInfo {
   repeated DNOPPMDOLDO GCGNLJIMAKJ = 11;
   repeated BBJNJEOIGMD PACGBDIGHNE = 5;
 }
 
-message _PoetryFestivalDetailInfo {
+message PoetryFestivalDetailInfo {
   CCGOCDFENCP PFGBGENJJGE = 1;
   MMJALNKAABI CCNMGHEDCCB = 7;
   MEPGPPDPNFH JHBGMFNGGFO = 15;
 }
 
-message _TowerChallengeDetailInfo {
+message TowerChallengeDetailInfo {
   repeated PFOMJEPDKMG level_info_list = 1;
 }
 
-message _FilmfestDetailInfo {
+message FilmfestDetailInfo {
   repeated JBFDHAPKAPL JHGCLOKACHP = 8;
   repeated DKFGDLDJKPJ PGFAMGOHHGE = 15;
   repeated NCOLIKOJHID OMFKGFOKFEA = 7;
   bool IFAPCHPALAG = 13;
 }
 
-message _QuickTimeCombatDetailInfo {
+message QuickTimeCombatDetailInfo {
   repeated MIHHKPONCHA stage_info_list = 2;
 }
 
-message _FungusFighterV3DetailInfo {
+message FungusFighterV3DetailInfo {
   repeated DFEABDHOKGE level_info_list = 9;
 }
 
-message _BomberDodocoDetailInfo {
+message BomberDodocoDetailInfo {
   repeated LLJFABLCLFJ level_info_list = 6;
 }
 
-message _NahidaBirthDetailInfo {
+message NahidaBirthDetailInfo {
   MAMHGOECFCA JKOLDEABPBL = 3;
   IENFMCMCFOA ONHKGIOLPMK = 13;
   COJDGHDCHNB CPHHLGKAPCH = 8;
 }
 
-message _SumeruAdventureTrainingDetailInfo {
+message SumeruAdventureTrainingDetailInfo {
   uint32 JMALFKFNMFC = 13;
 }
 
-message _BoltbugAbyssDetailInfo {
+message BoltbugAbyssDetailInfo {
   repeated KAKMLGNKOBI level_info_list = 4;
 }
 
-message _AcrobaticsBattleDetailInfo {
+message AcrobaticsBattleDetailInfo {
   repeated LBJMEKFOFAB stage_info_list = 10;
 }
 
-message _AutochessDetailInfo {
+message AutochessDetailInfo {
   uint32 EALKFMODECC = 12;
 }
 
-message _EffigyChallengeV4DetailInfo {
-  repeated EffigyChallengeV4LevelDataInfo PNHCCNCHGJG = 12;
-}
-
-message _LanternRiteV6DetailInfo {
-  _LanternRiteV6DanmakuInfo _danmaku_info = 3;
-  _LanternRiteV6CardInfo _card_info = 12;
+message LanternRiteV6DetailInfo {
+  LanternRiteV6DanmakuInfo danmaku_info = 3;
+  LanternRiteV6CardInfo card_info = 12;
   uint32 FLAKKIEPBBE = 4;
   bool is_taken_costume_reward = 9;
   uint32 like_num = 10;
 }
 
-message _RainbowPrinceDetailInfo {
+message RainbowPrinceDetailInfo {
   repeated GDPDMDHHMIF JHGCLOKACHP = 12;
   repeated KIOPGLKFEEN DGKHMPNLFCH = 9;
 }
 
-message _SorushTrialDetailInfo {
-  repeated uint32 BMOPJBLHBMC = 4;
-  repeated uint32 ELMHLNKGPJI = 13;
-  map<uint32, uint32> HHBCOPHEAED = 1;
-  repeated uint32 FBNNFDEIBNG = 5;
-}
-
-message _BlessingV2DetailInfo {
+message BlessingV2DetailInfo {
   repeated FEAGHDMJLGL CLJEKIBNJNB = 14;
   bool DHMPBMEJODN = 5;
   bool is_activated = 11;
@@ -3842,70 +3976,56 @@ message _BlessingV2DetailInfo {
   uint32 PGGAGBPADNN = 10;
 }
 
-message _GreatFestivalV2DetailInfo {
+message GreatFestivalV2DetailInfo {
   NNIPLLGELJC OBILGCCJGAF = 5;
   PLDCEBCLIDA HGPEDIEBGMC = 1;
   MFEIPFCIEOL JJCHCOJBMID = 8;
-  LNMPIKPECFN OMNECKFGGMI = 11;
+  LNMPIKPECFN music_game_info = 11;
 }
 
-message _SlimeCannonDetailInfo {
+message SlimeCannonDetailInfo {
   repeated PGDJAMGEEIA level_info_list = 1;
 }
 
-message _RechargeDiskDetailInfo {
+message RechargeDiskDetailInfo {
   repeated JHFFPEOIEOC level_info_list = 14;
 }
 
-message _AkaFesDetailInfo {
-  BCLEPHAFKGE DDMFFKKKANM = 6;
-  EDCBFACBCFM KOFNBCFELHC = 13;
-  LLAJFMLNLLK GCDGCGPIKON = 11;
-  JMIBICPDJBG LBMKJKAFCIN = 14;
-  AkaFesAstrolabeInfo OBMDFHBGEGH = 12;
-  AIMALCCHIGF KOCNGEDCDPI = 5;
-}
-
-message _WatergunDetailInfo {
+message WatergunDetailInfo {
   repeated FNLAGMGINEL level_info_list = 6;
 }
 
-message _ActivityMultiCharacterDetailInfo {
+message ActivityMultiCharacterDetailInfo {
   repeated NFBOLMKLMIH stage_info_list = 14;
 }
 
-message _GoalChallengeDetailInfo {
+message GoalChallengeDetailInfo {
   repeated MMNEBBCNJFK stage_info_list = 10;
   uint32 EMHDFOOLGLO = 12;
 }
 
-message _LoliFriendDetailInfo {
+message LoliFriendDetailInfo {
   uint32 NFNGBLPJMAI = 11;
 }
 
-message _GainBuffDetailInfo {
+message GainBuffDetailInfo {
   repeated HPMEPBFILPH level_info_list = 3;
   uint32 difficulty = 15;
 }
 
-message _GCGPveDetailInfo {
-  repeated GCGPVELevelDataInfo level_data_list = 4;
-  bool GNEJLMJINJC = 12;
+message TowerDefenseDetailInfo {
+  repeated uint32 unlocked_skill_id_list = 2;
 }
 
-message _TowerDefenseDetailInfo {
-  repeated uint32 _unlocked_skill_id_list = 2;
-}
-
-message _TreasureHuntV4DetailInfo {
+message TreasureHuntV4DetailInfo {
   repeated BBCBCJKPAMA level_info_list = 6;
 }
 
-message _HolidayResortDetailInfo {
+message HolidayResortDetailInfo {
   uint32 GLAJMBFHCCP = 9;
 }
 
-message _AlchemySimDetailInfo {
+message AlchemySimDetailInfo {
   MFNCBJDAHEM FLBNFJFECFF = 15;
   OIEPKFMCNCI NHNFLBIAGKF = 13;
   HANNHIPCKBK IAPKHNGCDAH = 6;
@@ -3917,94 +4037,81 @@ message _AlchemySimDetailInfo {
   GIPMNILOKDF HKBOGLIKOLE = 14;
 }
 
-message _WeekActiveDetailInfo {
+message WeekActiveDetailInfo {
   repeated uint32 GFIJAOFGHCJ = 14;
-  repeated uint32 _reward_week_list = 9;
-  repeated uint32 _claimed_avatar_id_list = 1;
+  repeated uint32 reward_week_list = 9;
+  repeated uint32 claimed_avatar_id_list = 1;
   uint32 avatar_id = 8;
   uint32 PNNAAOMJKDD = 6;
-  bool _is_week_active_viewed = 4;
+  bool is_week_active_viewed = 4;
   uint32 progress = 2;
 }
 
-message _MikawaFlowerDetailInfo {
+message MikawaFlowerDetailInfo {
 }
 
-message _GCGPveInfiniteDetailInfo {
+message GCGPveInfiniteDetailInfo {
   map<uint32, uint32> GDIFAAICBJA = 11;
-  bool GNEJLMJINJC = 15;
+  bool is_gcg_pve_mode_open = 15;
 }
 
-message _JourneyDetailInfo {
-  FFDICFPMCNC GJLBNLOJJEE = 2;
-  KHOBHJCBPDK OOLOHDNCNAG = 7;
-  BHJDFCOECPJ PCMHGBFKEKI = 5;
-  GLNOMJINGEL KCOPDJHIHBN = 6;
-}
-
-message _UgcV2DetailInfo {
-  repeated _UgcV2OfficialLevelData _official_level_data_list = 5;
-  bool DHBDKADHEJF = 15;
-  bool GOIHOPCINGC = 6;
-}
-
-message _NatlanTourDetailInfo {
+message NatlanTourDetailInfo {
   LMDKPKOCEPP ONIPNAPBPBG = 15;
   OLKHGMJCCDD LGGJEOLONBC = 13;
   HHGFIMEGFHI explore_info = 2;
 }
 
-message _CooperateChallengeDetailInfo {
+message CooperateChallengeDetailInfo {
   bool PECAHAPLPPF = 14;
   bool ALNDIBJHHHC = 12;
   uint32 difficulty_id = 4;
 }
 
-message _FishingJoyDetailInfo {
+message FishingJoyDetailInfo {
   bool LHMBGGFELDB = 5;
   bool ALNDIBJHHHC = 9;
   uint32 NJPKBAEMBNA = 1;
 }
 
-message _ThemeParkSimDetailInfo {
+message ThemeParkSimDetailInfo {
   repeated uint32 DGPHKJHHDKP = 8;
   PHOAOPNJOFP HDFALDCFMCO = 6;
   LAFFFGPGHDH KPJFBPKBJMM = 7;
   repeated uint32 NOOJJAEBJCA = 13;
 }
 
-message _MonsterChessDetailInfo {
-  repeated _MonsterChessRecordInfo _monster_chess_record_info = 1;
+message MonsterChessDetailInfo {
+  repeated MonsterChessRecordInfo monster_chess_record_info = 1;
 }
 
-message _CookGameDetailInfo {
+message CookGameDetailInfo {
   repeated MKJKBKAKKOF level_info_list = 15;
 }
 
-message _SnowRaceDetailInfo {
+message SnowRaceDetailInfo {
   OPGNEGJKIHO IOOMGKMHDFE = 11;
   uint32 KPMLIJGPPGE = 7;
 }
 
-message _CatcafeDetailInfo {
+message CatcafeDetailInfo {
   repeated PGAJAMBHILH HEOMDDGEMKJ = 4;
   repeated FCMMGCOHPBD AHBIHLNPNNN = 2;
 }
 
-message _ShortVideoDetailInfo {
-  repeated _ShortVideoLevelData level_data_list = 6;
-  repeated _ShortVideoVoteRecord _vote_record_list = 15;
+message ShortVideoDetailInfo {
+  repeated ShortVideoLevelData level_data_list = 6;
+  repeated ShortVideoVoteRecord vote_record_list = 15;
 }
 
-message _BulletHellDetailInfo {
+message BulletHellDetailInfo {
   repeated BGECDFOPDOJ level_info_list = 12;
 }
 
-message _CollectUnderwaterDetailInfo {
+message CollectUnderwaterDetailInfo {
   repeated KHLOAPNAABA level_info_list = 12;
 }
 
-message _LanternRiteV5DetailInfo {
+message LanternRiteV5DetailInfo {
   GKCOCOKGCEP DHDPNGMAGJG = 5;
   JCBKMFGLEKN GDCHOKPJJHA = 2;
   LFAOFEMCPCI CKABAGHNPFJ = 8;
@@ -4012,22 +4119,18 @@ message _LanternRiteV5DetailInfo {
   CKDLFEACEAI CIBIJIFFHHJ = 7;
 }
 
-message _ToyBattleDetailInfo {
+message ToyBattleDetailInfo {
   KKBIPJBHLEF EEOMHIBHCJB = 6;
   MGNHFDDNBBL camp_info = 1;
   MKBAOCHJFHC LDHHLBNCOBJ = 12;
 }
 
-message _ArenaChallengeV5DetailInfo {
+message ArenaChallengeV5DetailInfo {
   repeated LGJFOKABDGN level_info_list = 2;
   repeated FONANDBJKGC level_list = 14;
 }
 
-message _FungusFighterV2DetailInfo {
-  repeated NKDANKAOAIE level_data_list = 13;
-}
-
-message _PenumbraAdventureDetailInfo {
+message PenumbraAdventureDetailInfo {
   GFABIDDDJCF PMNCJJCJICE = 6;
   EAJDMLGLPHJ BGJCBODLMPM = 7;
   LENMHFAOGIL OKMMOFEHLJJ = 1;
@@ -4035,73 +4138,69 @@ message _PenumbraAdventureDetailInfo {
   MLNFIPLILGL AFGMMGMOKDM = 13;
 }
 
-message _DiversityBattleDetailInfo {
+message DiversityBattleDetailInfo {
   uint32 last_difficulty_id = 8;
 }
 
-message _NatlanRaceDetailInfo {
+message NatlanRaceDetailInfo {
   repeated HGNCJOMPMEJ level_info_list = 11;
   bool is_special_reward_taken = 7;
 }
 
-message _LanternRiteV4DetailInfo {
+message LanternRiteV4DetailInfo {
   HPGFKJOIMOH HOLMHDKKNDM = 12;
   CEFNEJDCDPI MPAEGGMJDNM = 7;
   OGOCPJCCDME PJJIMLLMEPE = 13;
 }
 
-message _SandwormCannonDetailInfo {
-  repeated JFFKHDNEMBM BEDDPKMIAPG = 4;
-}
-
-message _PhotoUnderseaDetailInfo {
+message PhotoUnderseaDetailInfo {
   repeated DAKANDEKIDN object_info_list = 1;
   repeated JLPPNGEEOLO level_info_list = 4;
 }
 
-message _EffigyChallengeV5DetailInfo {
+message EffigyChallengeV5DetailInfo {
   repeated OIHFBCKPFPK level_info_list = 11;
   bool PPNGFGBPIGF = 8;
 }
 
-message _BirdBallDetailInfo {
+message BirdBallDetailInfo {
   repeated IIOFICFEEDL OHAOKMIAMGM = 4;
   repeated IIOFICFEEDL BMAGFJDJEGD = 5;
   uint32 COCKJFHNHJM = 6;
 }
 
-message _MonsterChessV2DetailInfo {
-  _MonsterChessV2CombatDetail _combat_detail = 8;
-  repeated _MonsterChessV2RecordInfo _monster_chess_record_info = 3;
+message MonsterChessV2DetailInfo {
+  MonsterChessV2CombatDetail combat_detail = 8;
+  repeated MonsterChessV2RecordInfo monster_chess_record_info = 3;
 }
 
-message _BubbleDramaDetailInfo {
+message BubbleDramaDetailInfo {
   uint32 GLAJMBFHCCP = 3;
 }
 
-message _GCGPvePuzzleDetailInfo {
+message GCGPvePuzzleDetailInfo {
   repeated uint32 KLHFOGPLGND = 9;
-  bool GNEJLMJINJC = 6;
+  bool is_gcg_pve_mode_open = 6;
 }
 
-message _FontaineGatherDetailInfo {
+message FontaineGatherDetailInfo {
   repeated NPLIENCOKEH stage_info_list = 4;
 }
 
-message _MonsterVsMonsterDetailInfo {
+message MonsterVsMonsterDetailInfo {
   repeated NMGILMCHEBP level_info_list = 6;
 }
 
-message _StaminaFightDetailInfo {
+message StaminaFightDetailInfo {
   repeated IENBMEOAPHG level_info_list = 13;
 }
 
-message _PartyDetailInfo {
+message PartyDetailInfo {
   bool HBODNPOOFGO = 9;
   bool NHHAHIOCDNJ = 2;
 }
 
-message _FairyTalesDetailInfo {
+message FairyTalesDetailInfo {
   repeated uint32 HGNOPAJDKAH = 12;
   JJODILKDBCP OHIJFNILNPH = 4;
   repeated DAIFFPJAPPC FBNLODFFNJM = 14;
@@ -4110,7 +4209,7 @@ message _FairyTalesDetailInfo {
   bool DHMPBMEJODN = 2;
 }
 
-message _HideAndSeekV4ActivityDetailInfo {
+message HideAndSeekV4ActivityDetailInfo {
   repeated uint32 CACAGGIIADA = 15;
   repeated HNNPFJHOKIE EHKOEEGIOND = 11;
   repeated HNNPFJHOKIE NICCDOOIIFM = 2;
@@ -4118,35 +4217,35 @@ message _HideAndSeekV4ActivityDetailInfo {
   bool ALNDIBJHHHC = 1;
 }
 
-message _TradeShowDetailInfo {
+message TradeShowDetailInfo {
   uint32 NFNGBLPJMAI = 10;
 }
 
-message _LimitedTimeRewardAreaBannerDetailInfo {
+message LimitedTimeRewardAreaBannerDetailInfo {
   repeated Uint32Pair IKPKOLNNECJ = 1;
 }
 
-message _AdShootingDetailInfo {
+message AdShootingDetailInfo {
   repeated PALLIFJMOCL level_info_list = 6;
 }
 
-message _AutoTimeStopDetailInfo {
+message AutoTimeStopDetailInfo {
   repeated GPIHPGCHDNP level_info_list = 15;
 }
 
-message _AnimalViewDetailInfo {
+message AnimalViewDetailInfo {
   repeated IGAPFHOFJFN NOOMICPOJHO = 11;
 }
 
-message _NatlanArenaDetailInfo {
+message NatlanArenaDetailInfo {
   repeated MFACIEDKBNF level_info_list = 6;
   uint32 KKKFOKCEBAD = 3;
 }
 
-message _ColorBallDetailInfo {
+message ColorBallDetailInfo {
 }
 
-message _LeyLineChallengeDetailInfo {
+message LeyLineChallengeDetailInfo {
   CCCANHDFNFB CECCHKLOAJM = 3;
   repeated ALFNEDDINNB NHMPJODIMHC = 1;
   repeated JPMAEPMOBDL difficulty_info_list = 14;
@@ -4160,19 +4259,13 @@ message _LeyLineChallengeDetailInfo {
   uint32 ADCDOIDELLK = 11;
 }
 
-message _CeremonyDetailInfo {
+message CeremonyDetailInfo {
   GCKECFEDDJC battle_info = 5;
   POJLECHLMMM DEBDJLCPMNC = 14;
   MKEMALIAOLC CPPNDHALIOC = 10;
 }
 
-message _FleurFairV2DetailInfo {
-  GALKPEFCDGI LEFEKEDBKME = 7;
-  FleurFairV2MusicGameInfo OMNECKFGGMI = 5;
-  CALOFHFDFAE photo_info = 3;
-}
-
-message _GCGAutoBattleCardDetailInfo {
+message GCGAutoBattleCardDetailInfo {
   IAABJEEPBBC FGMAINFDLBM = 12;
   OBAPBONFOFH AGBOBAPBKFJ = 4;
   OABDEHEDOGM FFOCGEKAEPP = 13;
@@ -4193,45 +4286,79 @@ enum ActivityPushTipsState {
 
 message EADIFBJIJKN {
   string psn_id = 7;
-  string _xbox_id = 4;
+  string xbox_id = 4;
   string HADOFGGLMDB = 14;
-  string _creator_online_id = 1;
+  string creator_online_id = 1;
   bool is_psn_platform = 6;
   bool HLLJMPFMAIF = 10;
   bool is_read = 11;
   uint32 LOJFMJCLKOI = 5;
 }
 
-message _ClientPlayInfo {
-  repeated _ClientPlayLevelInfo level_info_list = 7;
+message BCLEPHAFKGE {
+  repeated IKNJHPJPOEI level_info_list = 14;
+}
+
+message EDCBFACBCFM {
+  repeated EIBOEKDGAPJ level_info_list = 8;
+}
+
+message LLAJFMLNLLK {
+  repeated PMGNJCECDPJ level_info_list = 14;
+}
+
+message JMIBICPDJBG {
+  repeated EBOHFOCHHGM level_info_list = 9;
+}
+
+message AIMALCCHIGF {
+  repeated GOICJCKCHAL stage_info_list = 10;
+}
+
+message HIOAGADHOAF {
+  repeated uint64 EAFJMFEHFDJ = 2;
+  uint32 level_id = 1;
+  uint32 max_score = 14;
+  uint32 HBANDCMAILD = 5;
+}
+
+message NHKBGNEKCOD {
+  uint32 NNJFGINLFFN = 12;
+  bool is_finish = 6;
+  bool is_open = 7;
+  uint32 level_id = 2;
+}
+
+message ClientPlayInfo {
+  repeated ClientPlayLevelInfo level_info_list = 7;
   uint32 play_type = 15;
 }
 
-message _EffigyChallengeV5SocialInfo {
+message EffigyChallengeV5SocialInfo {
   repeated OIHFBCKPFPK level_info_list = 12;
 }
 
-enum _ClientPlayType {
-  _ClientPlayType_CLIENT_PLAY_NONE_TYPE = 0;
-  _ClientPlayType_CLIENT_PLAY_FILMFEST_SHOOTING_TYPE = 1;
-  _ClientPlayType_CLIENT_PLAY_COOK_GAME_TYPE = 2;
-  _ClientPlayType_CLIENT_PLAY_LAN_V_4_PUSH_BOX_TYPE = 3;
-  _ClientPlayType_CLIENT_PLAY_CATCAFE_LAYOUT_TYPE = 4;
-  _ClientPlayType_CLIENT_PLAY_CATCAFE_CAT_TYPE = 5;
-  _ClientPlayType_CLIENT_PLAY_GREAT_FESTIVAL_V_2_SHEET_RESTORE_TYPE = 6;
-  _ClientPlayType_CLIENT_PLAY_BIRD_BALL_TYPE = 7;
-  _ClientPlayType_CLIENT_PLAY_FAIRY_TALES_FLYPPY_HAT_TOY_TYPE = 8;
-  _ClientPlayType_CLIENT_PLAY_NAHIDA_BIRTH_FLOAT_TOY_TYPE = 9;
-  _ClientPlayType_CLIENT_PLAY_CEREMONY_DOODLE_TYPE = 10;
-  _ClientPlayType_CLIENT_PLAY_LAN_V_5_CARD_TYPE = 12;
-  _ClientPlayType_CLIENT_PLAY_LAN_V_5_CARD_NPC_LEVEL_TYPE = 13;
-  _ClientPlayType_CLIENT_PLAY_DREAM_SWITCHING = 14;
-  _ClientPlayType_CLIENT_PLAY_NATLAN_DRILL_COLLECT = 15;
-  _ClientPlayType_CLIENT_PLAY_HOLIDAY_RESORT_ADVENTURE = 16;
-  _ClientPlayType_CLIENT_PLAY_AUTOCHESS_FRUIT_PICK = 17;
-  _ClientPlayType_CLIENT_PLAY_LAN_V_6_DANMAKU = 18;
-  _ClientPlayType_CLIENT_PLAY_PAINTING_REPAIR_V_2 = 19;
-  _ClientPlayType_CLIENT_PLAY_LOLI_JUMP = 20;
+enum ClientPlayType {
+  ClientPlayType_CLIENT_PLAY_NONE_TYPE = 0;
+  ClientPlayType_CLIENT_PLAY_FILMFEST_SHOOTING_TYPE = 1;
+  ClientPlayType_CLIENT_PLAY_COOK_GAME_TYPE = 2;
+  ClientPlayType_CLIENT_PLAY_LAN_V_4_PUSH_BOX_TYPE = 3;
+  ClientPlayType_CLIENT_PLAY_CATCAFE_LAYOUT_TYPE = 4;
+  ClientPlayType_CLIENT_PLAY_CATCAFE_CAT_TYPE = 5;
+  ClientPlayType_CLIENT_PLAY_GREAT_FESTIVAL_V_2_SHEET_RESTORE_TYPE = 6;
+  ClientPlayType_CLIENT_PLAY_BIRD_BALL_TYPE = 7;
+  ClientPlayType_CLIENT_PLAY_FAIRY_TALES_FLYPPY_HAT_TOY_TYPE = 8;
+  ClientPlayType_CLIENT_PLAY_NAHIDA_BIRTH_FLOAT_TOY_TYPE = 9;
+  ClientPlayType_CLIENT_PLAY_CEREMONY_DOODLE_TYPE = 10;
+  ClientPlayType_CLIENT_PLAY_LAN_V_5_CARD_TYPE = 12;
+  ClientPlayType_CLIENT_PLAY_LAN_V_5_CARD_NPC_LEVEL_TYPE = 13;
+  ClientPlayType_CLIENT_PLAY_DREAM_SWITCHING = 14;
+  ClientPlayType_CLIENT_PLAY_NATLAN_DRILL_COLLECT = 15;
+  ClientPlayType_CLIENT_PLAY_HOLIDAY_RESORT_ADVENTURE = 16;
+  ClientPlayType_CLIENT_PLAY_AUTOCHESS_FRUIT_PICK = 17;
+  ClientPlayType_CLIENT_PLAY_LAN_V_6_DANMAKU = 18;
+  ClientPlayType_CLIENT_PLAY_PAINTING_REPAIR_V_2 = 19;
+  ClientPlayType_CLIENT_PLAY_LOLI_JUMP = 20;
 }
 
 message IFHCPPJKOLK {
@@ -4268,7 +4395,7 @@ message GKEIBGLOIJL {
 }
 
 message DNOPPMDOLDO {
-  uint32 HNHHEBGHKLE = 5;
+  uint32 best_cost_time = 5;
   bool is_finish = 13;
   bool is_open = 4;
   uint32 level_id = 2;
@@ -4278,7 +4405,7 @@ message BBJNJEOIGMD {
   bool is_open = 15;
   bool is_finish = 13;
   uint32 level_id = 14;
-  uint32 HNHHEBGHKLE = 9;
+  uint32 best_cost_time = 9;
 }
 
 message CCGOCDFENCP {
@@ -4342,7 +4469,7 @@ message DFEABDHOKGE {
   uint32 level_id = 1;
   bool is_finished = 7;
   bool is_level_open = 5;
-  uint32 HNHHEBGHKLE = 14;
+  uint32 best_cost_time = 14;
 }
 
 message LLJFABLCLFJ {
@@ -4373,20 +4500,20 @@ message LBJMEKFOFAB {
   repeated JNNNDMMIINI avatar_info_list = 12;
   bool is_open = 1;
   uint32 DHKDACIPCLN = 7;
-  uint32 HNHHEBGHKLE = 15;
+  uint32 best_cost_time = 15;
   uint32 stage_id = 8;
 }
 
-message _LanternRiteV6DanmakuInfo {
-  _LanternRiteV6DanmakuLevelInfo _cur_level_info = 1;
-  _LanternRiteV6DanmakuRecord _danmaku_record = 2;
-  _LanternRiteV6DanmakuTechInfo _tech_info = 7;
+message LanternRiteV6DanmakuInfo {
+  LanternRiteV6DanmakuLevelInfo cur_level_info = 1;
+  LanternRiteV6DanmakuRecord danmaku_record = 2;
+  LanternRiteV6DanmakuTechInfo tech_info = 7;
 }
 
-message _LanternRiteV6CardInfo {
-  repeated _LanV6LanternGiftDetail _card_gift_list = 12;
-  repeated _LanV6CardDetail _card_template_list = 2;
-  uint32 _claimed_gift_num = 3;
+message LanternRiteV6CardInfo {
+  repeated LanV6LanternGiftDetail card_gift_list = 12;
+  repeated LanV6CardDetail card_template_list = 2;
+  uint32 claimed_gift_num = 3;
 }
 
 message GDPDMDHHMIF {
@@ -4442,26 +4569,6 @@ message JHFFPEOIEOC {
   uint32 level_id = 9;
 }
 
-message BCLEPHAFKGE {
-  repeated IKNJHPJPOEI level_info_list = 14;
-}
-
-message EDCBFACBCFM {
-  repeated EIBOEKDGAPJ level_info_list = 8;
-}
-
-message LLAJFMLNLLK {
-  repeated PMGNJCECDPJ level_info_list = 14;
-}
-
-message JMIBICPDJBG {
-  repeated EBOHFOCHHGM level_info_list = 9;
-}
-
-message AIMALCCHIGF {
-  repeated GOICJCKCHAL stage_info_list = 10;
-}
-
 message FNLAGMGINEL {
   uint32 max_score = 7;
   uint32 level_id = 14;
@@ -4486,7 +4593,7 @@ message MMNEBBCNJFK {
 }
 
 message HPMEPBFILPH {
-  repeated _ActivityAvatarInfo ICJFNPFENHC = 14;
+  repeated ActivityAvatarInfo ICJFNPFENHC = 14;
   uint32 MHNIPHAJHEM = 2;
   uint32 level_id = 12;
   uint32 best_score = 13;
@@ -4507,9 +4614,9 @@ message BBCBCJKPAMA {
 }
 
 message MFNCBJDAHEM {
-  _TemplatePotionInfo EFOCPKKPFGI = 1;
+  TemplatePotionInfo EFOCPKKPFGI = 1;
   MKBNFBAHNCA FOIHOPIAHBH = 2;
-  repeated _TemplatePotionInfo NGBFPLHDJDP = 11;
+  repeated TemplatePotionInfo NGBFPLHDJDP = 11;
   uint32 MMMCJLOKPCO = 15;
   uint32 DHOKMFLLHNG = 8;
   uint32 AMNMEFIBGHF = 5;
@@ -4587,35 +4694,9 @@ message OIMAIPKAAHN {
 message GIPMNILOKDF {
   repeated uint32 BAMFNBKJANC = 14;
   oneof detail {
-    _OrderInfo order_info = 6;
-    _ExamInfo exam_info = 13;
+    OrderInfo order_info = 6;
+    ExamInfo exam_info = 13;
   }
-}
-
-message FFDICFPMCNC {
-  repeated HIOAGADHOAF level_info_list = 9;
-}
-
-message KHOBHJCBPDK {
-  repeated uint32 OIGFEIABKDL = 6;
-}
-
-message BHJDFCOECPJ {
-  repeated NHKBGNEKCOD level_info_list = 4;
-}
-
-message GLNOMJINGEL {
-  repeated uint32 FJFOJKEHHKD = 14;
-  repeated uint32 LJANKPFFHAE = 11;
-  repeated uint32 OGAEGMEBANA = 1;
-}
-
-message _UgcV2OfficialLevelData {
-  uint32 best_score = 1;
-  uint32 level_id = 13;
-  bool is_level_open = 6;
-  bool is_finished = 4;
-  uint64 _level_guid = 12;
 }
 
 message LMDKPKOCEPP {
@@ -4663,10 +4744,10 @@ message LAFFFGPGHDH {
   uint32 ACJHLNHGCAM = 1890;
 }
 
-message _MonsterChessRecordInfo {
+message MonsterChessRecordInfo {
   repeated uint32 IMCJIGHPDPJ = 15;
-  repeated uint32 _win_round_list = 3;
-  repeated _MonsterChessCardDetail monster_list = 13;
+  repeated uint32 win_round_list = 3;
+  repeated MonsterChessCardDetail monster_list = 13;
   uint32 timestamp = 6;
 }
 
@@ -4695,12 +4776,12 @@ message FCMMGCOHPBD {
   uint32 stage = 6;
 }
 
-message _ShortVideoLevelData {
-  repeated uint64 _short_video_guid_list = 10;
+message ShortVideoLevelData {
+  repeated uint64 short_video_guid_list = 10;
   uint32 level_id = 3;
 }
 
-message _ShortVideoVoteRecord {
+message ShortVideoVoteRecord {
   uint32 value = 2;
   uint64 key = 15;
 }
@@ -4715,7 +4796,7 @@ message BGECDFOPDOJ {
 message KHLOAPNAABA {
   bool is_level_open = 5;
   bool is_finished = 13;
-  uint32 HNHHEBGHKLE = 11;
+  uint32 best_cost_time = 11;
   uint32 level_id = 8;
 }
 
@@ -4732,7 +4813,7 @@ message JCBKMFGLEKN {
 message LFAOFEMCPCI {
   repeated uint32 KIHEIBJGOJB = 12;
   repeated JNEIBBNPDEE level_info_list = 15;
-  uint32 _win_count = 1;
+  uint32 win_count = 1;
   uint32 HJPEEGEGMOJ = 9;
   uint32 IIFAILPGAHO = 8;
 }
@@ -4779,12 +4860,6 @@ message FONANDBJKGC {
   uint32 IMIPANIMDKA = 1;
 }
 
-message NKDANKAOAIE {
-  uint32 HNHHEBGHKLE = 8;
-  bool is_level_open = 5;
-  uint32 level_id = 13;
-}
-
 message GFABIDDDJCF {
   repeated DAHKBMEJLPE level_info_list = 14;
 }
@@ -4827,11 +4902,6 @@ message OGOCPJCCDME {
   repeated AMLNHCGLECM level_info_list = 13;
 }
 
-message JFFKHDNEMBM {
-  uint32 level_id = 9;
-  KNHOOIKBILB AMPCBIIDKBO = 1;
-}
-
 message DAKANDEKIDN {
   uint32 object_id = 10;
   uint32 finish_time = 6;
@@ -4866,22 +4936,22 @@ message IIOFICFEEDL {
   uint32 NKLOOAOJBCK = 6;
 }
 
-message _MonsterChessV2CombatDetail {
+message MonsterChessV2CombatDetail {
   uint32 FHIJKPGAFPJ = 6;
   uint32 CODKIIDMLOF = 13;
   uint32 EPENLFIIFFM = 7;
   uint32 GLAENALFBPJ = 4;
-  uint32 _cur_round_num = 10;
+  uint32 cur_round_num = 10;
   uint32 MNEIFOCKEEL = 15;
-  bool _is_infinite = 8;
+  bool is_infinite = 8;
 }
 
-message _MonsterChessV2RecordInfo {
-  repeated uint32 _win_round_list = 15;
-  repeated _MonsterChessV2RecordTeamInfo team_info_list = 14;
-  repeated uint32 _artifact_id_list = 3;
-  bool _is_infinite = 7;
-  uint32 _infinite_win_num = 2;
+message MonsterChessV2RecordInfo {
+  repeated uint32 win_round_list = 15;
+  repeated MonsterChessV2RecordTeamInfo team_info_list = 14;
+  repeated uint32 artifact_id_list = 3;
+  bool is_infinite = 7;
+  uint32 infinite_win_num = 2;
   uint32 timestamp = 11;
 }
 
@@ -4968,7 +5038,7 @@ message IGAPFHOFJFN {
 
 message MFACIEDKBNF {
   message LEBOOHKHHJP {
-    repeated _ActivityAvatarInfo avatar_list = 13;
+    repeated ActivityAvatarInfo avatar_list = 13;
     uint32 difficulty = 8;
     bool DDCAGLBOFMD = 2;
     uint32 cost_time = 11;
@@ -4981,9 +5051,9 @@ message MFACIEDKBNF {
     uint32 costume_id = 11;
   }
 
-  repeated _ActivityAvatarInfo ODDIFPFHDOE = 10;
+  repeated ActivityAvatarInfo ODDIFPFHDOE = 10;
   repeated FHFLEJFCGGG KLOJADOGAID = 7;
-  repeated _ActivityAvatarInfo ACCBHAKIOGG = 3;
+  repeated ActivityAvatarInfo ACCBHAKIOGG = 3;
   LEBOOHKHHJP PLOANCJHCIN = 2;
   uint32 level_id = 9;
   bool is_open = 12;
@@ -5039,15 +5109,6 @@ message MKEMALIAOLC {
   repeated DMMPJHHJFIL level_info_list = 15;
 }
 
-message GALKPEFCDGI {
-  repeated PacmanStageData stage_data_list = 10;
-  uint32 PCFNHIBMKKH = 6;
-}
-
-message CALOFHFDFAE {
-  repeated MAGNKPBKINP photo_pos_data_list = 9;
-}
-
 message IAABJEEPBBC {
   repeated OABDEHEDOGM OPFPJJDAKML = 1;
 }
@@ -5062,146 +5123,6 @@ message OABDEHEDOGM {
   repeated GCGPlayCardCostInfo OGJKDGPGAFE = 7;
   uint32 IBLJNHJAPBI = 2;
   uint32 EPJJEFBKFEB = 1;
-}
-
-message _ClientPlayLevelInfo {
-  _ClientPlayDetailInfo detail_info = 11;
-  uint32 level_id = 6;
-  uint32 best_record = 4;
-  uint32 _play_times = 1;
-  uint32 _finish_times = 12;
-  bool is_open = 7;
-}
-
-message CBHKKIEMDAH {
-  repeated HPLBIFMGAEC HMAJBAGCIII = 7;
-  repeated uint32 winner_uid_list = 4;
-  uint32 start_time = 6;
-  uint32 finish_time = 14;
-  uint64 guid = 10;
-}
-
-message JCMNIEIECKL {
-  Vector pos = 15;
-  Vector rot = 8;
-  uint32 card_id = 4;
-  uint32 point_id = 10;
-}
-
-message AJJBFFELEEG {
-  repeated uint32 CAGFJEBLKGA = 6;
-  repeated uint32 CAEFNGJKHEB = 1;
-  bool is_open = 4;
-  uint32 stage_id = 5;
-}
-
-message FPDBGHBOAFL {
-  repeated uint64 avatar_guid_list = 6;
-  repeated uint32 _elite_monster_id_list = 1;
-  repeated uint32 monster_id_list = 11;
-  uint32 use_time = 13;
-  bool is_open = 15;
-  bool is_finish = 12;
-  uint32 level_id = 9;
-  uint32 max_score = 8;
-}
-
-message AAICLPGNBBI {
-  bool is_finish = 3;
-  bool is_open = 4;
-  uint32 stage_id = 14;
-  uint32 score = 11;
-}
-
-message JDBOGJOOJDB {
-  repeated _ActivityAvatarInfo DBBBIFLAMMJ = 10;
-  uint32 level_id = 2;
-  bool is_open = 7;
-  bool is_finish = 12;
-  uint32 best_score = 1;
-}
-
-message NPHOJBHPPPO {
-  uint32 level_id = 15;
-  bool is_finish = 12;
-  bool is_open = 11;
-}
-
-message CBNJJPBOBCA {
-  uint32 best_score = 15;
-  uint32 level_id = 1;
-  bool is_open = 7;
-  bool is_finish = 10;
-  bool is_succ = 9;
-}
-
-message JNNNDMMIINI {
-  bool is_trial_avatar = 5;
-  uint32 avatar_id = 13;
-}
-
-message _LanternRiteV6DanmakuLevelInfo {
-  uint32 DMPEFHILCOK = 15;
-  uint32 _round_num = 1;
-  bool is_succ = 10;
-  uint32 FPKMMPFAIEM = 11;
-  uint32 CJKMIKNPCMN = 7;
-  uint32 NGHNPCBGPKH = 3;
-  uint32 level_id = 9;
-  uint32 HMGDMAGMLBC = 5;
-}
-
-message _LanternRiteV6DanmakuRecord {
-  repeated Uint32Pair _level_record_time_list = 11;
-  uint32 DMPEFHILCOK = 9;
-  uint32 CJKMIKNPCMN = 13;
-  uint32 FPKMMPFAIEM = 1;
-}
-
-message _LanternRiteV6DanmakuTechInfo {
-  repeated uint32 _unlocked_tech_group_id_list = 14;
-  repeated Uint32Pair _tech_node_id_level_list = 6;
-  uint32 _boss_coin_num = 9;
-  uint32 coin_num = 10;
-}
-
-message _LanV6LanternGiftDetail {
-  _LanV6CardDetail card = 1;
-  _LanV6LanternGiftSource source = 7;
-}
-
-message _LanV6CardDetail {
-  repeated _LanV6CardSticker _card_sticker = 3;
-  _LanV6CardTextInfo _card_text_info = 4;
-  fixed64 card_guid = 1;
-  uint32 FHEJPCCHCJF = 5;
-  uint32 LKKCMFAPOML = 2;
-}
-
-message MBAGKFILNCK {
-  repeated uint32 OMPGNNDKHII = 4;
-  bool is_open = 13;
-  uint32 level_id = 8;
-}
-
-message NAOACABJDJB {
-  repeated NDKPCPDCAMC CDKEMMOLGFB = 1;
-  uint32 level_id = 14;
-  bool is_finish = 15;
-  bool is_open = 11;
-}
-
-message JMCIKHMINDL {
-  bool is_unlock = 6;
-  uint32 music_basic_id = 5;
-  uint32 max_score = 3;
-}
-
-message DBLCGAAJCAA {
-  repeated HJNBPALILBK team_list = 13;
-  uint32 DNOCIMNHMIB = 12;
-  uint32 KEGFODGIAAH = 5;
-  uint32 difficulty = 15;
 }
 
 message IKNJHPJPOEI {
@@ -5237,16 +5158,156 @@ message GOICJCKCHAL {
   uint32 stage_id = 5;
 }
 
+message ClientPlayLevelInfo {
+  ClientPlayDetailInfo detail_info = 11;
+  uint32 level_id = 6;
+  uint32 best_record = 4;
+  uint32 play_times = 1;
+  uint32 finish_times = 12;
+  bool is_open = 7;
+}
+
+message CBHKKIEMDAH {
+  repeated HPLBIFMGAEC HMAJBAGCIII = 7;
+  repeated uint32 winner_uid_list = 4;
+  uint32 start_time = 6;
+  uint32 finish_time = 14;
+  uint64 guid = 10;
+}
+
+message JCMNIEIECKL {
+  Vector pos = 15;
+  Vector rot = 8;
+  uint32 card_id = 4;
+  uint32 point_id = 10;
+}
+
+message AJJBFFELEEG {
+  repeated uint32 CAGFJEBLKGA = 6;
+  repeated uint32 CAEFNGJKHEB = 1;
+  bool is_open = 4;
+  uint32 stage_id = 5;
+}
+
+message FPDBGHBOAFL {
+  repeated uint64 avatar_guid_list = 6;
+  repeated uint32 elite_monster_id_list = 1;
+  repeated uint32 monster_id_list = 11;
+  uint32 use_time = 13;
+  bool is_open = 15;
+  bool is_finish = 12;
+  uint32 level_id = 9;
+  uint32 max_score = 8;
+}
+
+message AAICLPGNBBI {
+  bool is_finish = 3;
+  bool is_open = 4;
+  uint32 stage_id = 14;
+  uint32 score = 11;
+}
+
+message JDBOGJOOJDB {
+  repeated ActivityAvatarInfo DBBBIFLAMMJ = 10;
+  uint32 level_id = 2;
+  bool is_open = 7;
+  bool is_finish = 12;
+  uint32 best_score = 1;
+}
+
+message NPHOJBHPPPO {
+  uint32 level_id = 15;
+  bool is_finish = 12;
+  bool is_open = 11;
+}
+
+message CBNJJPBOBCA {
+  uint32 best_score = 15;
+  uint32 level_id = 1;
+  bool is_open = 7;
+  bool is_finish = 10;
+  bool is_succ = 9;
+}
+
+message JNNNDMMIINI {
+  bool is_trial_avatar = 5;
+  uint32 avatar_id = 13;
+}
+
+message LanternRiteV6DanmakuLevelInfo {
+  uint32 DMPEFHILCOK = 15;
+  uint32 round_num = 1;
+  bool is_succ = 10;
+  uint32 FPKMMPFAIEM = 11;
+  uint32 CJKMIKNPCMN = 7;
+  uint32 NGHNPCBGPKH = 3;
+  uint32 level_id = 9;
+  uint32 HMGDMAGMLBC = 5;
+}
+
+message LanternRiteV6DanmakuRecord {
+  repeated Uint32Pair level_record_time_list = 11;
+  uint32 DMPEFHILCOK = 9;
+  uint32 CJKMIKNPCMN = 13;
+  uint32 FPKMMPFAIEM = 1;
+}
+
+message LanternRiteV6DanmakuTechInfo {
+  repeated uint32 unlocked_tech_group_id_list = 14;
+  repeated Uint32Pair tech_node_id_level_list = 6;
+  uint32 boss_coin_num = 9;
+  uint32 coin_num = 10;
+}
+
+message LanV6LanternGiftDetail {
+  LanV6CardDetail card = 1;
+  LanV6LanternGiftSource source = 7;
+}
+
+message LanV6CardDetail {
+  repeated LanV6CardSticker card_sticker = 3;
+  LanV6CardTextInfo card_text_info = 4;
+  fixed64 card_guid = 1;
+  uint32 FHEJPCCHCJF = 5;
+  uint32 LKKCMFAPOML = 2;
+}
+
+message MBAGKFILNCK {
+  repeated uint32 OMPGNNDKHII = 4;
+  bool is_open = 13;
+  uint32 level_id = 8;
+}
+
+message NAOACABJDJB {
+  repeated NDKPCPDCAMC CDKEMMOLGFB = 1;
+  uint32 level_id = 14;
+  bool is_finish = 15;
+  bool is_open = 11;
+}
+
+message JMCIKHMINDL {
+  bool is_unlock = 6;
+  uint32 music_basic_id = 5;
+  uint32 max_score = 3;
+}
+
+message DBLCGAAJCAA {
+  repeated HJNBPALILBK team_list = 13;
+  uint32 DNOCIMNHMIB = 12;
+  uint32 KEGFODGIAAH = 5;
+  uint32 difficulty = 15;
+}
+
 message OOOABJGNLEK {
   repeated BGKAEANCLFK avatar_list = 10;
 }
 
-message _ActivityAvatarInfo {
+message ActivityAvatarInfo {
   bool is_trial_avatar = 9;
   uint32 avatar_id = 11;
 }
 
-message _TemplatePotionInfo {
+message TemplatePotionInfo {
   repeated uint32 PDFIPDKMGHB = 5;
   repeated uint32 tag_list = 4;
   repeated OCKFHJNABFG IEEJDNNPEGC = 9;
@@ -5311,7 +5372,7 @@ enum FAKNHFOGFOB {
   FAKNHFOGFOB_IDLE = 3;
 }
 
-message _OrderInfo {
+message OrderInfo {
   repeated uint32 npc_id_list = 10;
   LILOKJFOOBI HEIMAJONPJI = 15;
   uint32 HODDKOAOFFF = 12;
@@ -5319,7 +5380,7 @@ message _OrderInfo {
   bool PLACHEJJJEF = 8;
 }
 
-message _ExamInfo {
+message ExamInfo {
   repeated uint32 npc_id_list = 3;
   repeated uint32 PCIBCPNMFKP = 11;
   bool PLACHEJJJEF = 6;
@@ -5328,20 +5389,6 @@ message _ExamInfo {
   LILOKJFOOBI HEIMAJONPJI = 9;
   uint32 HODDKOAOFFF = 5;
   uint32 OAPFPEAHNEH = 12;
-}
-
-message HIOAGADHOAF {
-  repeated uint64 EAFJMFEHFDJ = 2;
-  uint32 level_id = 1;
-  uint32 max_score = 14;
-  uint32 HBANDCMAILD = 5;
-}
-
-message NHKBGNEKCOD {
-  uint32 NNJFGINLFFN = 12;
-  bool is_finish = 6;
-  bool is_open = 7;
-  uint32 level_id = 2;
 }
 
 message BNFNJGPDOKH {
@@ -5445,12 +5492,12 @@ message NIMHJIDLBKP {
   repeated FDPKIKGEHKM CBNFHFJLMJH = 14;
 }
 
-message _MonsterChessCardDetail {
+message MonsterChessCardDetail {
   uint32 guid = 1;
   uint32 card_id = 5;
-  uint32 _card_star_num = 6;
-  uint32 _card_extra_level = 2;
-  uint32 _card_level = 12;
+  uint32 card_star_num = 6;
+  uint32 card_extra_level = 2;
+  uint32 card_level = 12;
 }
 
 message ODDMGJHCBIL {
@@ -5459,7 +5506,7 @@ message ODDMGJHCBIL {
 }
 
 message CEFCJPOFMCP {
-  repeated _ActivityAvatarInfo avatar_list = 7;
+  repeated ActivityAvatarInfo avatar_list = 7;
   repeated uint32 JNBFNLGEADD = 1;
   uint32 max_score = 14;
   bool is_finish = 15;
@@ -5569,21 +5616,14 @@ message AMLNHCGLECM {
   uint32 max_score = 3;
 }
 
-enum KNHOOIKBILB {
-  KNHOOIKBILB_SANDWORM_LEVEL_NOT_OPEN = 0;
-  KNHOOIKBILB_SANDWORM_LEVEL_PRE_QUEST = 1;
-  KNHOOIKBILB_SANDWORM_LEVEL_START = 2;
-  KNHOOIKBILB_SANDWORM_LEVEL_SEQUEL_QUEST = 3;
-}
-
 message HNGMMEHIBJE {
   repeated uint32 KPEPMGEHAOB = 2;
   uint32 difficulty_id = 1;
 }
 
-message _MonsterChessV2RecordTeamInfo {
-  repeated _MonsterChessV2RecordCardDetail _monster_card_list = 1;
-  uint32 _flag_id = 4;
+message MonsterChessV2RecordTeamInfo {
+  repeated MonsterChessV2RecordCardDetail monster_card_list = 1;
+  uint32 flag_id = 4;
 }
 
 message AJNOOEKDLMF {
@@ -5644,7 +5684,7 @@ message EDFELFMNFHA {
 }
 
 message EIMPOEMEDCO {
-  repeated _ActivityAvatarInfo select_avatar_list = 6;
+  repeated ActivityAvatarInfo select_avatar_list = 6;
   uint32 max_score = 11;
   uint32 level_id = 12;
   bool is_open = 4;
@@ -5665,33 +5705,25 @@ message DMMPJHHJFIL {
   uint32 level_id = 9;
 }
 
-message MAGNKPBKINP {
-  Vector center = 6;
-  uint32 open_time = 15;
-  uint32 pos_id = 12;
-  bool is_view = 8;
-  bool is_open = 14;
-}
-
-message _ClientPlayDetailInfo {
+message ClientPlayDetailInfo {
   oneof detail {
-    _HolidayResortBattleLevelInfo holiday_resort_battle_level_info = 3422;
-    _BubbleDramaPhotoLevelInfo bubble_drama_photo_level_info = 17506;
-    _HolidayResortGraffitiLevelInfo holiday_resort_graffiti_level_info = 9054;
-    _HolidayResortAdventureLevelInfo holiday_resort_adventure_level_info = 11604;
-    _BladeHeartLevelInfo blade_heart_level_info = 6531;
-    _InazumaBadmintonLevelInfo inazuma_badminton_level_info = 13537;
-    _NatlanDrillBattleLevelInfo natlan_drill_battle_level_info = 18634;
-    _MapMarkLevelInfo map_mark_level_info = 11689;
-    _SumeruAdventureGoalFightingLevelInfo sumeru_adventure_goal_fighting_level_info = 17872;
-    _HolidayResortSniperLevelInfo holiday_resort_sniper_level_info = 9833;
-    _DreamSwitchingLevelInfo dream_switching_level_info = 5014;
-    _TowerDefenseLevelInfo tower_defense_level_info = 5934;
-    _LoliJumpLevelInfo loli_jump_level_info = 12204;
-    _DoppelgangerPuzzleLevelInfo doppelganger_puzzle_level_info = 7256;
-    _DiversityBattleLevelInfo diversity_battle_level_info = 10993;
-    _AutochessLevelInfo autochess_level_info = 12707;
-    _PartyLevelInfo party_level_info = 8452;
+    HolidayResortBattleLevelInfo holiday_resort_battle_level_info = 3422;
+    BubbleDramaPhotoLevelInfo bubble_drama_photo_level_info = 17506;
+    HolidayResortGraffitiLevelInfo holiday_resort_graffiti_level_info = 9054;
+    HolidayResortAdventureLevelInfo holiday_resort_adventure_level_info = 11604;
+    BladeHeartLevelInfo blade_heart_level_info = 6531;
+    InazumaBadmintonLevelInfo inazuma_badminton_level_info = 13537;
+    NatlanDrillBattleLevelInfo natlan_drill_battle_level_info = 18634;
+    MapMarkLevelInfo map_mark_level_info = 11689;
+    SumeruAdventureGoalFightingLevelInfo sumeru_adventure_goal_fighting_level_info = 17872;
+    HolidayResortSniperLevelInfo holiday_resort_sniper_level_info = 9833;
+    DreamSwitchingLevelInfo dream_switching_level_info = 5014;
+    TowerDefenseLevelInfo tower_defense_level_info = 5934;
+    LoliJumpLevelInfo loli_jump_level_info = 12204;
+    DoppelgangerPuzzleLevelInfo doppelganger_puzzle_level_info = 7256;
+    DiversityBattleLevelInfo diversity_battle_level_info = 10993;
+    AutochessLevelInfo autochess_level_info = 12707;
+    PartyLevelInfo party_level_info = 8452;
   }
 }
 
@@ -5712,7 +5744,7 @@ message HPLBIFMGAEC {
   uint32 score = 13;
 }
 
-message _LanV6LanternGiftSource {
+message LanV6LanternGiftSource {
   fixed32 JJMKGKKFLLP = 5;
   fixed32 timestamp = 3;
   oneof detail {
@@ -5721,13 +5753,13 @@ message _LanV6LanternGiftSource {
   }
 }
 
-message _LanV6CardSticker {
-  uint32 _sticker_id = 2;
+message LanV6CardSticker {
+  uint32 sticker_id = 2;
   uint32 slot_id = 1;
 }
 
-message _LanV6CardTextInfo {
-  repeated _LanV6CardText _card_text = 1;
+message LanV6CardTextInfo {
+  repeated LanV6CardText card_text = 1;
 }
 
 message NDKPCPDCAMC {
@@ -5737,7 +5769,7 @@ message NDKPCPDCAMC {
 message HJNBPALILBK {
   repeated NNHFIBCOAGL avatar_list = 4;
   uint32 OFICIOMGKJN = 6;
-  uint32 IJMCBMJHPJL = 2;
+  uint32 energy_point = 2;
   uint32 JCKJHHDGPNO = 11;
 }
 
@@ -5754,7 +5786,7 @@ message OCKFHJNABFG {
 }
 
 message GINNHBABCHA {
-  _TemplatePotionInfo DDMFFKKKANM = 6;
+  TemplatePotionInfo DDMFFKKKANM = 6;
   uint32 cost = 14;
   uint32 HKOJCHPPHHM = 10;
   uint32 PMHLDJENHDH = 15;
@@ -5809,13 +5841,13 @@ message BIKNFNGIEJA {
   uint32 FELAEJEDKJK = 13;
   uint32 NPGGKCNMJIK = 12;
   oneof detail {
-    _RevenueBonusBuffInfo revenue_bonus_buff_info = 150;
-    _ExpandToReduceUpgradeCostBuffInfo expand_to_reduce_upgrade_cost_buff_info = 121;
-    _HireLevelUpgradeBuffInfo hire_level_upgrade_buff_info = 697;
-    _NoQuestApCostAfterQuestFinishBuffInfo no_quest_ap_cost_after_quest_finish_buff_info = 1105;
-    _UpgradeToBonusFacilityRevenueBuffInfo upgrade_to_bonus_facility_revenue_buff_info = 2035;
-    _AddTotalRevenueAfterActionsExecBuffInfo add_total_revenue_after_actions_exec_buff_info = 771;
-    _ActionPointsNoCostBuffInfo action_points_no_cost_buff_info = 1899;
+    RevenueBonusBuffInfo revenue_bonus_buff_info = 150;
+    ExpandToReduceUpgradeCostBuffInfo expand_to_reduce_upgrade_cost_buff_info = 121;
+    HireLevelUpgradeBuffInfo hire_level_upgrade_buff_info = 697;
+    NoQuestApCostAfterQuestFinishBuffInfo no_quest_ap_cost_after_quest_finish_buff_info = 1105;
+    UpgradeToBonusFacilityRevenueBuffInfo upgrade_to_bonus_facility_revenue_buff_info = 2035;
+    AddTotalRevenueAfterActionsExecBuffInfo add_total_revenue_after_actions_exec_buff_info = 771;
+    ActionPointsNoCostBuffInfo action_points_no_cost_buff_info = 1899;
   }
 }
 
@@ -5823,8 +5855,8 @@ message HINPMOGNPHA {
   bool GMGPJKOMAKN = 10;
   uint32 buff_id = 12;
   oneof detail {
-    _RevenueBonusInfo revenue_bonus_info = 1079;
-    _ActionPointsNoCostInfo action_points_no_cost_info = 481;
+    RevenueBonusInfo revenue_bonus_info = 1079;
+    ActionPointsNoCostInfo action_points_no_cost_info = 481;
   }
 }
 
@@ -5864,9 +5896,9 @@ message FDPKIKGEHKM {
   uint32 CALPDNJAEAP = 11;
 }
 
-message _MonsterChessV2RecordCardDetail {
+message MonsterChessV2RecordCardDetail {
   uint32 extra_level = 10;
-  uint32 _card_star_num = 14;
+  uint32 card_star_num = 14;
   uint32 card_id = 9;
 }
 
@@ -5893,30 +5925,30 @@ message FMLPKONJOBI {
   uint32 ENAGBDIKEFM = 5;
 }
 
-message _HolidayResortBattleLevelInfo {
-  repeated _ActivityAvatarInfo avatar_list = 5;
+message HolidayResortBattleLevelInfo {
+  repeated ActivityAvatarInfo avatar_list = 5;
 }
 
-message _BubbleDramaPhotoLevelInfo {
+message BubbleDramaPhotoLevelInfo {
   repeated AILJEGGNPBL BPJJPODAHNC = 2;
 }
 
-message _HolidayResortGraffitiLevelInfo {
+message HolidayResortGraffitiLevelInfo {
 }
 
-message _HolidayResortAdventureLevelInfo {
+message HolidayResortAdventureLevelInfo {
 }
 
-message _BladeHeartLevelInfo {
+message BladeHeartLevelInfo {
   bool MCONBNJNFBM = 1;
   bool is_perfect = 7;
 }
 
-message _InazumaBadmintonLevelInfo {
+message InazumaBadmintonLevelInfo {
   uint32 JJNKGBICAMO = 6;
 }
 
-message _NatlanDrillBattleLevelInfo {
+message NatlanDrillBattleLevelInfo {
   FJCDNGAMFJE CKPDBKHPBIH = 3;
   uint32 OJJPLPJPHFH = 12;
   uint32 BMHLDIDNMBK = 10;
@@ -5926,56 +5958,56 @@ message _NatlanDrillBattleLevelInfo {
   uint32 GMILENPPOID = 1;
 }
 
-message _MapMarkLevelInfo {
+message MapMarkLevelInfo {
   repeated KNHCIJPCHGP AEDOIPOPKKE = 8;
 }
 
-message _SumeruAdventureGoalFightingLevelInfo {
+message SumeruAdventureGoalFightingLevelInfo {
   CEAMLMLEAFF PLOANCJHCIN = 9;
   uint32 HNDIFJABMFN = 5;
 }
 
-message _HolidayResortSniperLevelInfo {
+message HolidayResortSniperLevelInfo {
 }
 
-message _DreamSwitchingLevelInfo {
+message DreamSwitchingLevelInfo {
   uint32 JJNKGBICAMO = 3;
 }
 
-message _TowerDefenseLevelInfo {
-  uint64 _first_pass_time_ms = 10;
-  bool _is_perfect_defense = 13;
+message TowerDefenseLevelInfo {
+  uint64 first_pass_time_ms = 10;
+  bool is_perfect_defense = 13;
 }
 
-message _LoliJumpLevelInfo {
+message LoliJumpLevelInfo {
   uint32 JJNKGBICAMO = 6;
 }
 
-message _DoppelgangerPuzzleLevelInfo {
+message DoppelgangerPuzzleLevelInfo {
 }
 
-message _DiversityBattleLevelInfo {
+message DiversityBattleLevelInfo {
   repeated NIEFDEMPLJD team_list = 6;
-  _DiversityBattleSocialBrief _record_social_brief = 10;
+  DiversityBattleSocialBrief record_social_brief = 10;
 }
 
-message _AutochessLevelInfo {
+message AutochessLevelInfo {
   Uint32Pair ALEDHLHGDCL = 2;
   LNGBAFPGKMJ AMHICIMFMDC = 14;
-  repeated _AutochessRecordSocialBrief record_list = 9;
-  _AutochessRecordSocialBrief best_record = 7;
+  repeated AutochessRecordSocialBrief record_list = 9;
+  AutochessRecordSocialBrief best_record = 7;
   uint32 MEMGJOACCDC = 12;
 }
 
-message _PartyLevelInfo {
+message PartyLevelInfo {
   uint32 CCGDMJABFPM = 13;
 }
 
 message FBJPDPPPPFL {
   string psn_id = 6;
-  string _creator_online_id = 3;
+  string creator_online_id = 3;
   string HADOFGGLMDB = 14;
-  string _xbox_id = 10;
+  string xbox_id = 10;
   string nickname = 2;
   ProfilePicture profile_picture = 15;
   uint32 uid = 5;
@@ -5986,8 +6018,8 @@ message PEELHJCJJLE {
   uint32 npc_id = 1;
 }
 
-message _LanV6CardText {
-  uint32 _keyword_id = 2;
+message LanV6CardText {
+  uint32 keyword_id = 2;
   uint32 slot_id = 1;
 }
 
@@ -5996,48 +6028,48 @@ message NNHFIBCOAGL {
   bool is_trial_avatar = 7;
 }
 
-message _RevenueBonusBuffInfo {
+message RevenueBonusBuffInfo {
   uint32 CDOPOCAKPHI = 10;
   uint32 LEEAHGPOOPI = 8;
   uint32 AAOMKCFNNHH = 7;
 }
 
-message _ExpandToReduceUpgradeCostBuffInfo {
+message ExpandToReduceUpgradeCostBuffInfo {
   bool IJLKIBAKKAD = 2;
   uint32 JNICJDCKPFL = 6;
 }
 
-message _HireLevelUpgradeBuffInfo {
+message HireLevelUpgradeBuffInfo {
   repeated uint32 AGBCGHMGDNA = 1;
 }
 
-message _NoQuestApCostAfterQuestFinishBuffInfo {
+message NoQuestApCostAfterQuestFinishBuffInfo {
   bool IJLKIBAKKAD = 13;
   uint32 progress = 5;
 }
 
-message _UpgradeToBonusFacilityRevenueBuffInfo {
+message UpgradeToBonusFacilityRevenueBuffInfo {
   repeated Uint32Pair MPOJBJMJBFC = 1;
   bool IJLKIBAKKAD = 3;
   uint32 JNICJDCKPFL = 10;
 }
 
-message _AddTotalRevenueAfterActionsExecBuffInfo {
+message AddTotalRevenueAfterActionsExecBuffInfo {
   repeated FLLFHJJPBIN action_list = 7;
   bool IJLKIBAKKAD = 5;
 }
 
-message _ActionPointsNoCostBuffInfo {
+message ActionPointsNoCostBuffInfo {
   FLLFHJJPBIN AIAFJBCMFHM = 14;
 }
 
-message _RevenueBonusInfo {
+message RevenueBonusInfo {
   uint32 AAOMKCFNNHH = 12;
   uint32 CDOPOCAKPHI = 15;
   uint32 LEEAHGPOOPI = 8;
 }
 
-message _ActionPointsNoCostInfo {
+message ActionPointsNoCostInfo {
   uint32 action_type = 11;
 }
 
@@ -6065,7 +6097,7 @@ message AILJEGGNPBL {
 }
 
 message FJCDNGAMFJE {
-  repeated _ActivityAvatarInfo avatar_info_list = 13;
+  repeated ActivityAvatarInfo avatar_info_list = 13;
 }
 
 message KNHCIJPCHGP {
@@ -6075,17 +6107,17 @@ message KNHCIJPCHGP {
 }
 
 message CEAMLMLEAFF {
-  repeated _ActivityAvatarInfo avatar_info_list = 4;
+  repeated ActivityAvatarInfo avatar_info_list = 4;
   bool DDCAGLBOFMD = 2;
   uint32 GDOGBEEBOAN = 12;
   uint32 difficulty = 11;
 }
 
 message NIEFDEMPLJD {
-  repeated _ActivityAvatarInfo avatar_list = 11;
+  repeated ActivityAvatarInfo avatar_list = 11;
 }
 
-message _DiversityBattleSocialBrief {
+message DiversityBattleSocialBrief {
   repeated DFEECEMHIPB team_list = 9;
   uint32 score = 3;
   uint32 difficulty_id = 15;
@@ -6099,9 +6131,9 @@ message LNGBAFPGKMJ {
   uint32 hp = 10;
 }
 
-message _AutochessRecordSocialBrief {
+message AutochessRecordSocialBrief {
   Uint32Pair progress = 12;
-  repeated uint32 _artifact_id_list = 4;
+  repeated uint32 artifact_id_list = 4;
   OEFDPELEJOL NHGHHGAMMKE = 2;
   repeated uint32 GMKEMLMPMLB = 15;
   uint32 coin = 8;
@@ -6134,8 +6166,8 @@ message DFEECEMHIPB {
 }
 
 message MFJKDKDFJCL {
-  uint32 _auto_chess_chess_id = 1;
-  uint32 _chess_level_up_id = 3;
+  uint32 auto_chess_chess_id = 1;
+  uint32 chess_level_up_id = 3;
 }
 
 message OEFDPELEJOL {
@@ -6149,8 +6181,8 @@ message KJBANLFPOIO {
 
 message BKFGFMIPMJN {
   repeated uint32 equip_id_list = 15;
-  uint32 _auto_chess_chess_id = 5;
-  uint32 _chess_level_up_id = 12;
+  uint32 auto_chess_chess_id = 5;
+  uint32 chess_level_up_id = 12;
 }
 
 message IrodoriChessEntranceDetailInfo {

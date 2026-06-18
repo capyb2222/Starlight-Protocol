@@ -46,7 +46,7 @@ message FurnitureMakeSlot {
 message HomeGroupPlayerInfo {
   string online_id = 2;
   string HADOFGGLMDB = 6;
-  string _xbox_id = 10;
+  string xbox_id = 10;
   string nickname = 15;
   ProfilePicture profile_picture = 9;
   string psn_id = 12;
@@ -474,7 +474,7 @@ message HomeGroupRecord {
     HomeStakeRecord stake_play_info = 1677;
     HomeSeekFurnitureAllRecord seek_furniture_gallery_info = 1717;
     HomeBalloonRecord balloon_gallery_info = 1899;
-    _HomeExplosionRecord explosion_info = 1809;
+    HomeExplosionRecord explosion_info = 1809;
     HomeRacingRecord racing_gallery_info = 1125;
   }
 }
@@ -501,7 +501,7 @@ message FurnitureMakeRsp {
   repeated FurnitureMakeBeHelpedData helped_data_list = 1;
   FurnitureMakeSlot furniture_make_slot = 5;
   repeated LDCPLJCOFKF GAGGBGNPNBG = 12;
-  uint32 _furniture_make_slot_num = 8;
+  uint32 furniture_make_slot_num = 8;
   int32 retcode = 11;
 }
 
@@ -853,7 +853,7 @@ message DMJKKKFLIGA {
   uint32 block_id = 3;
 }
 
-message _HomeExplosionRecord {
+message HomeExplosionRecord {
   repeated NGPFPAOFBNM record_list = 14;
 }
 

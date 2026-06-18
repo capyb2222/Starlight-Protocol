@@ -59,7 +59,7 @@ message RechargeReq {
   ALKBPNIPEBD CCLNKONMOAJ = 10;
   CFGMGPIONAF NEEIDIBOIDO = 11;
   AOHOBAJJENI KEEDNHHIPJH = 13;
-  _ShopBeyondMcoinProduct LFNOMPPJIBC = 4;
+  ShopBeyondMcoinProduct LFNOMPPJIBC = 4;
   ShopMcoinProduct mcoin_product = 3;
   ShopConcertProduct concert_product = 8;
   ShopCardProduct card_product = 2;
@@ -88,7 +88,7 @@ message AOHOBAJJENI {
   uint32 schedule_id = 3;
 }
 
-message _ShopBeyondMcoinProduct {
+message ShopBeyondMcoinProduct {
   string product_id = 1;
   string price_tier = 2;
   uint32 HAKEIPKKFGN = 4;

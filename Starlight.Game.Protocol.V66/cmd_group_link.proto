@@ -10,11 +10,11 @@ message GroupLinkBundle {
   Vector center = 1;
   uint32 radius = 5;
   uint32 bundle_id = 2;
-  uint32 _map_layer_id = 9;
+  uint32 map_layer_id = 9;
   bool is_show_mark = 12;
   bool is_activated = 10;
   uint32 scene_id = 4;
-  _GroupLinkShowAreaState _show_area_state = 13;
+  GroupLinkShowAreaState show_area_state = 13;
 }
 
 message GroupLinkAllNotify {
@@ -31,10 +31,5 @@ message GroupLinkMarkUpdateNotify {
 
 message GroupLinkDeleteNotify {
   uint32 bundle_id = 2;
-}
-
-enum _GroupLinkShowAreaState {
-  _GroupLinkShowAreaState_NONE = 0;
-  _GroupLinkShowAreaState_TRANSCULENT = 1;
 }
 

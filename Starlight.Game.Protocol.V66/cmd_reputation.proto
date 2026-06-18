@@ -26,7 +26,7 @@ message CityReputationInfo {
 }
 
 message GetCityReputationMapInfoRsp {
-  repeated _CityReputationRewardInfo reward_info_list = 13;
+  repeated CityReputationRewardInfo reward_info_list = 13;
   bool OEJJLJJOBCK = 7;
   bool HNFJHJHPFKE = 10;
   bool IGGIPPGAIFH = 4;
@@ -142,18 +142,18 @@ message TakeCityReputationLevelRewardReq {
   uint32 level = 5;
 }
 
-message _CityReputationRewardInfo {
+message CityReputationRewardInfo {
   repeated uint32 reward_city_list = 6;
   repeated uint32 JNGHHLJDGDH = 11;
-  _CityReputationRewardType type = 9;
+  CityReputationRewardType type = 9;
 }
 
-enum _CityReputationRewardType {
-  _CityReputationRewardType_REPUTATION_REWARD_NONE = 0;
-  _CityReputationRewardType_REPUTATION_REWARD_LEVEL = 1;
-  _CityReputationRewardType_REPUTATION_REWARD_QUEST = 2;
-  _CityReputationRewardType_REPUTATION_REWARD_EXPLORE = 3;
-  _CityReputationRewardType_REPUTATION_REWARD_HUNTING = 4;
-  _CityReputationRewardType_REPUTATION_REWARD_TOTAL = 5;
+enum CityReputationRewardType {
+  CityReputationRewardType_REPUTATION_REWARD_NONE = 0;
+  CityReputationRewardType_REPUTATION_REWARD_LEVEL = 1;
+  CityReputationRewardType_REPUTATION_REWARD_QUEST = 2;
+  CityReputationRewardType_REPUTATION_REWARD_EXPLORE = 3;
+  CityReputationRewardType_REPUTATION_REWARD_HUNTING = 4;
+  CityReputationRewardType_REPUTATION_REWARD_TOTAL = 5;
 }
 

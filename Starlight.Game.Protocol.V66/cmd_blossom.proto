@@ -39,7 +39,7 @@ message GetBlossomBriefInfoListRsp {
 
 message BlossomBriefInfo {
   Vector pos = 7;
-  uint32 _map_layer_id = 2;
+  uint32 map_layer_id = 2;
   uint32 monster_level = 5;
   uint32 reward_id = 3;
   uint32 resin = 9;

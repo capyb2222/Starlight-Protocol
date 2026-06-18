@@ -57,14 +57,14 @@ message GCGOperation {
     GCGOperationOnStageSelect op_select_on_stage = 13;
     GCGOperationPass op_pass = 10;
     GCGOperationSurrender op_surrender = 12;
-    _GCGOperationDiscoverRefresh op_discover_refresh = 6;
+    GCGOperationDiscoverRefresh op_discover_refresh = 6;
     GCGOperationRedraw op_redraw = 11;
-    _GCGOperationVehicle op_vehicle = 14;
+    GCGOperationVehicle op_vehicle = 14;
     GCGOperationPlayCard op_play_card = 2;
     GCGOperationReboot op_reboot = 7;
-    _GCGOperationDiscover op_discover = 3;
+    GCGOperationDiscover op_discover = 3;
     GCGOperationAttack op_attack = 5;
-    _GCGOperationChangeCharacterIndex op_change_character_index = 15;
+    GCGOperationChangeCharacterIndex op_change_character_index = 15;
     GCGOperationReroll op_reroll = 9;
   }
 }
@@ -78,6 +78,12 @@ message GCGSkillPreviewTokenInfo {
 message GCGMsgUseSkillEnd {
   uint32 skill_id = 8;
   uint32 card_guid = 11;
+}
+
+message GCGArenaHistoryDeckDetailInfo {
+  repeated uint32 character_card_list = 9;
+  repeated uint32 card_list = 6;
+  uint32 win_count = 15;
 }
 
 message GCGBasicDataNotify {
@@ -146,10 +152,10 @@ message GCGSettleNotify {
   uint32 win_controller_id = 6;
   GCGEndReason reason = 13;
   oneof detail {
-    _GCGPveInfiniteActivitySettle pve_infinite_activity_settle = 76;
-    _GCGArenaSettle arena_settle = 577;
-    _GCGAutoBattleCardActivitySettle auto_battle_card_activity_settle = 941;
-    _GCGPveActivitySettle pve_activity_settle = 974;
+    GCGPveInfiniteActivitySettle pve_infinite_activity_settle = 76;
+    GCGArenaSettle arena_settle = 577;
+    GCGAutoBattleCardActivitySettle auto_battle_card_activity_settle = 941;
+    GCGPVEActivitySettle pve_activity_settle = 974;
   }
 }
 
@@ -177,33 +183,33 @@ message GCGMsgUseSkill {
 
 message GCGMessage {
   oneof message {
-    _GCGMsgZoneShuffle zone_shuffle = 988;
+    GCGMsgZoneShuffle zone_shuffle = 988;
     GCGMsgDiceReroll dice_reroll = 11;
     GCGMsgCardUpdate card_update = 1884;
-    _GCGMsgBustCards bust_cards = 62;
+    GCGMsgBustCards bust_cards = 62;
     GCGMsgRemoveCards remove_cards = 4;
-    _GCGMsgTransferCardToOpponent transfer_card_to_opponent = 1105;
-    _GCGMsgDiscoverEnd discover_end = 533;
-    _GCGMsgFieldUpdate field_update = 362;
-    _GCGMsgDiscoverRefresh discover_refresh = 710;
-    _GCGMsgReplaceChar replace_char = 1184;
+    GCGMsgTransferCardToOpponent transfer_card_to_opponent = 1105;
+    GCGMsgDiscoverEnd discover_end = 533;
+    GCGMsgFieldUpdate field_update = 362;
+    GCGMsgDiscoverRefresh discover_refresh = 710;
+    GCGMsgReplaceChar replace_char = 1184;
     GCGMsgModifyAdd modify_add = 762;
     GCGMsgUpdateController update_controller = 534;
-    _GCGMsgBreakUp break_up = 1657;
+    GCGMsgBreakUp break_up = 1657;
     GCGMsgMoveCard move_card = 15;
     GCGMsgSelectOnStageByEffect select_on_stage_by_effect = 966;
     GCGMsgCostRevise cost_revise = 1063;
     GCGMsgNewCard new_card = 1661;
     GCGMsgReactionEnd reaction_end = 630;
-    _GCGMsgUseLegend use_legend = 1006;
+    GCGMsgUseLegend use_legend = 1006;
     GCGMsgPhaseContinue phase_continue = 1361;
-    _GCGMsgCardHenshin card_henshin = 34;
-    _GCGMsgChangeCharacterIndex change_character_index = 1171;
+    GCGMsgCardHenshin card_henshin = 34;
+    GCGMsgChangeCharacterIndex change_character_index = 1171;
     GCGMsgClientPerform client_perform = 1533;
     GCGMsgPVEIntentionChange pve_intention_change = 546;
     GCGMsgNoDamageSkillResult no_damage_skill_result = 625;
-    _GCGMsgElementMasteryChange element_mastery_change = 1877;
-    _GCGMsgAddAttachmentCard add_attachment_card = 1837;
+    GCGMsgElementMasteryChange element_mastery_change = 1877;
+    GCGMsgAddAttachmentCard add_attachment_card = 1837;
     GCGMsgCharDie char_die = 9;
     GCGMsgPhaseChange phase_change = 5;
     GCGMsgDuelDataChange duel_data_change = 1861;
@@ -214,7 +220,7 @@ message GCGMessage {
     GCGMsgModifyRemove modify_remove = 1341;
     GCGMsgSkillResult skill_result = 3;
     GCGMsgAddDice add_dice = 7;
-    _GCGMsgDiscoverRefreshCount discover_refresh_count = 483;
+    GCGMsgDiscoverRefreshCount discover_refresh_count = 483;
     GCGMsgSelectOnStage select_on_stage = 1;
     GCGMsgWaitingListChange waiting_list_change = 1819;
     GCGMsgAddCards add_cards = 14;
@@ -367,6 +373,11 @@ message GCGWeekChallengeInfo {
   uint32 unlock_time = 11;
 }
 
+message GCGArenaSettle {
+  uint32 CKHMGOJJHPC = 12;
+  uint32 CPDHKKKDJGF = 15;
+}
+
 message GCGDuelChallenge {
   uint32 challenge_id = 13;
   uint32 total_progress = 10;
@@ -393,6 +404,12 @@ message GCGGameBriefData {
   GCGGameBusinessType business_type = 14;
 }
 
+message GCGPVEActivitySettle {
+  repeated uint32 score_list = 3;
+  bool is_new_record = 7;
+  uint32 level_id = 9;
+}
+
 message GCGMsgGameOver {
   GCGEndReason end_reason = 4;
   uint32 win_controller_id = 3;
@@ -410,6 +427,11 @@ message GCGMsgSkillResult {
   uint32 PACCGBOPFGP = 9;
   uint32 OHDBEJJMNHI = 4;
   uint32 skill_id = 7;
+}
+
+message GCGReplaySetFavoriteReq {
+  bool is_favorite = 14;
+  uint32 id = 2;
 }
 
 message GCGMsgDiceReroll {
@@ -435,6 +457,10 @@ message GCGControllerShowInfo {
   string nick_name = 6;
   string HADOFGGLMDB = 10;
   uint32 controller_id = 5;
+}
+
+message GCGOperationChangeCharacterIndex {
+  repeated uint32 new_character_index_list = 11;
 }
 
 message GCGPlayerField {
@@ -516,6 +542,9 @@ message GCGTavernNpcInfo {
   uint32 id = 6;
   uint32 level_id = 13;
   uint32 scene_point_id = 1;
+}
+
+message GCGOperationDiscoverRefresh {
 }
 
 message GCGTCTavernChallengeUpdateNotify {
@@ -619,6 +648,17 @@ message GCGDSDeckSaveReq {
   uint32 deck_id = 8;
 }
 
+message GCGOperationVehicle {
+  repeated uint32 cost_dice_index_list = 8;
+  repeated uint32 target_card_guid_list = 5;
+  uint32 skill_id = 6;
+}
+
+message GCGArenaHistoryDeckBriefInfo {
+  repeated uint32 character_card_list = 13;
+  uint32 win_count = 14;
+}
+
 message GCGMsgCostRevise {
   GCGCostReviseInfo cost_revise = 1;
   uint32 controller_id = 7;
@@ -643,7 +683,7 @@ message GCGMsgModifyAdd {
 }
 
 message GCGMsgSkillLimitsChange {
-  repeated GCGCardSkillLimitsInfo _card_limits_change_list = 11;
+  repeated GCGCardSkillLimitsInfo card_limits_change_list = 11;
   uint32 controller_id = 10;
   GCGReason reason = 1;
 }
@@ -721,6 +761,12 @@ message GCGDSDataNotify {
 message GCGInviteGuestBattleReq {
   uint32 uid = 5;
   uint32 festival_mode_type = 10;
+}
+
+message GCGReplaySetFavoriteRsp {
+  bool is_favorite = 7;
+  uint32 id = 2;
+  int32 retcode = 10;
 }
 
 message GCGOperationReroll {
@@ -807,6 +853,11 @@ message GCGMsgNoDamageSkillResult {
 message GCGMsgReactionBegin {
   uint32 card_guid = 4;
   uint32 skill_id = 15;
+}
+
+message GCGOperationDiscover {
+  uint32 card_guid = 5;
+  uint32 GEDGGDCHGFE = 3;
 }
 
 message GCGLevelData {
@@ -899,24 +950,6 @@ message GCGGameCreateFailReasonNotify {
   GCGGameCreateReason reason = 12;
 }
 
-message _GCGOperationDiscoverRefresh {
-}
-
-message _GCGOperationVehicle {
-  repeated uint32 cost_dice_index_list = 8;
-  repeated uint32 target_card_guid_list = 5;
-  uint32 skill_id = 6;
-}
-
-message _GCGOperationDiscover {
-  uint32 card_guid = 5;
-  uint32 GEDGGDCHGFE = 3;
-}
-
-message _GCGOperationChangeCharacterIndex {
-  repeated uint32 FEPGKIJKJOP = 11;
-}
-
 enum GCGReason {
   GCGReason_DEFAULT = 0;
   GCGReason_EFFECT = 1;
@@ -991,52 +1024,41 @@ enum GCGEndReason {
   GCGEndReason_EXPIRE_TIMEOUT = 10;
 }
 
-message _GCGPveInfiniteActivitySettle {
+message GCGPveInfiniteActivitySettle {
   uint32 level_id = 6;
   bool is_new_record = 12;
   uint32 score = 7;
 }
 
-message _GCGArenaSettle {
-  uint32 CKHMGOJJHPC = 12;
-  uint32 CPDHKKKDJGF = 15;
-}
-
-message _GCGAutoBattleCardActivitySettle {
+message GCGAutoBattleCardActivitySettle {
   uint32 EPJJEFBKFEB = 13;
   uint32 IBLJNHJAPBI = 7;
 }
 
-message _GCGPveActivitySettle {
-  repeated uint32 score_list = 3;
-  bool is_new_record = 7;
-  uint32 level_id = 9;
-}
-
-message _GCGMsgZoneShuffle {
+message GCGMsgZoneShuffle {
   GCGZoneType zone_type = 12;
   uint32 controller_id = 11;
 }
 
-message _GCGMsgBustCards {
+message GCGMsgBustCards {
   repeated uint32 guid_list = 3;
   uint32 controller_id = 7;
   GCGReason reason = 14;
 }
 
-message _GCGMsgTransferCardToOpponent {
+message GCGMsgTransferCardToOpponent {
   repeated CFIIJMKNOLE KPPEIIOHNLC = 3;
   GCGZoneType zone_type = 13;
   GCGReason reason = 15;
 }
 
-message _GCGMsgDiscoverEnd {
+message GCGMsgDiscoverEnd {
   uint32 JHIAMKOMDEF = 1;
   uint32 card_guid = 5;
   uint32 controller_id = 4;
 }
 
-message _GCGMsgFieldUpdate {
+message GCGMsgFieldUpdate {
   GCGZone EHELIKDJOPN = 10;
   GCGZone FAMHPGJMPON = 1;
   GCGZone NHFNALKMGFJ = 8;
@@ -1048,48 +1070,48 @@ message _GCGMsgFieldUpdate {
   uint32 MGNPOPFGPMB = 11;
 }
 
-message _GCGMsgDiscoverRefresh {
+message GCGMsgDiscoverRefresh {
   repeated uint32 guid_list = 7;
   uint32 controller_id = 9;
   uint32 JMDEALAFCAK = 13;
 }
 
-message _GCGMsgReplaceChar {
+message GCGMsgReplaceChar {
   uint32 HCDALONOGPP = 15;
   uint32 EEECDEOBLFK = 3;
 }
 
-message _GCGMsgBreakUp {
+message GCGMsgBreakUp {
   GCGCard card = 14;
 }
 
-message _GCGMsgUseLegend {
+message GCGMsgUseLegend {
   bool ECODOMMNACB = 2;
   uint32 card_guid = 8;
   uint32 controller_id = 9;
 }
 
-message _GCGMsgCardHenshin {
+message GCGMsgCardHenshin {
   GCGCard card = 2;
 }
 
-message _GCGMsgChangeCharacterIndex {
-  repeated uint32 FEPGKIJKJOP = 11;
+message GCGMsgChangeCharacterIndex {
+  repeated uint32 new_character_index_list = 11;
   uint32 controller_id = 15;
 }
 
-message _GCGMsgElementMasteryChange {
+message GCGMsgElementMasteryChange {
   uint32 controller_id = 2;
   uint32 value = 14;
 }
 
-message _GCGMsgAddAttachmentCard {
+message GCGMsgAddAttachmentCard {
   GCGZoneType zone_type = 2;
   uint32 card_id = 3;
   uint32 controller_id = 1;
 }
 
-message _GCGMsgDiscoverRefreshCount {
+message GCGMsgDiscoverRefreshCount {
   uint32 controller_id = 6;
   uint32 JMDEALAFCAK = 1;
 }
@@ -1134,7 +1156,7 @@ message GHEBKPAELKE {
 
 message IJIPCDJEONF {
   oneof BKCEGHLJMDD {
-    _Discover discover = 10;
+    Discover discover = 10;
   }
 }
 
@@ -1294,7 +1316,7 @@ message CFIIJMKNOLE {
   uint32 controller_id = 4;
 }
 
-message _Discover {
+message Discover {
   repeated uint32 guid_list = 6;
   bool DBBNBPMIFPJ = 3;
   bool is_can_refresh = 12;

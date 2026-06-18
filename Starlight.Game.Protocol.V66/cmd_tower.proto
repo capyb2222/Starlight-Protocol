@@ -11,11 +11,11 @@ message TowerAllDataReq {
 }
 
 message TowerAllDataRsp {
-  enum _TowerSkipFloorState {
-    _TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_NONE = 0;
-    _TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_CAN_NOT_SKIP = 1;
-    _TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_HAS_REWARD = 2;
-    _TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_TAKEN_REWARD = 3;
+  enum TowerSkipFloorState {
+    TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_NONE = 0;
+    TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_CAN_NOT_SKIP = 1;
+    TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_HAS_REWARD = 2;
+    TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_TAKEN_REWARD = 3;
   }
 
   repeated TowerFloorRecord tower_floor_record_list = 7;
@@ -33,7 +33,7 @@ message TowerAllDataRsp {
   uint32 tower_schedule_id = 5;
   uint32 schedule_start_time = 1633;
   uint32 ODHFIIJNPAD = 12;
-  _TowerSkipFloorState _tower_skip_floor_state = 755;
+  TowerSkipFloorState tower_skip_floor_state = 755;
   uint32 next_schedule_change_time = 3;
   uint32 EAIHABNLBJF = 2;
 }

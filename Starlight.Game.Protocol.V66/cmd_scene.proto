@@ -268,13 +268,13 @@ message PostEnterSceneReq {
 
 message WorldPlayerInfoNotify {
   repeated uint32 player_uid_list = 5;
-  repeated _BeyondPlayerInfo _beyond_player_info_list = 14;
+  repeated BeyondPlayerInfo beyond_player_info_list = 14;
   repeated OnlinePlayerInfo player_info_list = 15;
   repeated PlayerWidgetInfo player_widget_info_list = 2;
 }
 
 message ChatHistoryNotify {
-  _ChatChannelPlayerInfo _channel_player_info = 13;
+  ChatChannelPlayerInfo channel_player_info = 13;
   ChatChannelInfo channel_info = 2;
   uint32 channel_id = 10;
   uint32 dungeon_id = 11;
@@ -447,8 +447,8 @@ message GetMapMarkTipsRsp {
 
 message PlayerWorldSceneInfo {
   repeated uint32 scene_tag_id_list = 8;
-  _MapLayerInfo _map_layer_info = 13;
-  _LimitedRegionInfo _limited_region_info = 15;
+  MapLayerInfo map_layer_info = 13;
+  LimitedRegionInfo limited_region_info = 15;
   uint32 scene_id = 11;
   bool is_locked = 3;
 }
@@ -655,14 +655,14 @@ message CutSceneBeginNotify {
 
 message PlayerEnterSceneNotify {
   IEHCJBPPCMD HJGLNPEOIDE = 785;
-  _MapLayerInfo _map_layer_info = 724;
+  MapLayerInfo map_layer_info = 724;
   string scene_transaction = 205;
-  _MirrorWorldSceneDetail _mirror_world_scene_detail = 150;
+  MirrorWorldSceneDetail mirror_world_scene_detail = 150;
   Vector pos = 13;
   Vector BNNBCCNPOJG = 9;
   NJFHIBIMPPP JEGBHLHCKLD = 1289;
   repeated uint32 scene_tag_id_list = 6;
-  _LimitedRegionInfo _limited_region_info = 589;
+  LimitedRegionInfo limited_region_info = 589;
   Vector EOKPAOCNGBM = 751;
   uint32 enter_reason = 1911 [mask = "(value ^ 43962) + 40350"];
   uint32 enter_scene_token = 2 [mask = "(value ^ 57361) - 22665"];
@@ -672,10 +672,10 @@ message PlayerEnterSceneNotify {
   bool is_first_login_enter_scene = 8;
   uint32 target_uid = 15 [mask = "(value - 30259) ^ 4145"];
   uint32 dungeon_id = 12 [mask = "(value ^ 27544) - 17829"];
-  uint32 _dungeon_difficulty_type = 1292 [mask = "(value ^ 60001) + 6461"];
+  uint32 dungeon_difficulty_type = 1292;
   EnterType type = 4;
   uint32 scene_id = 11 [mask = "(value - 49379) ^ 11523"];
-  uint32 _template_loading_id = 344 [mask = "(value - 3554) ^ 2221"];
+  uint32 template_loading_id = 344;
   uint32 prev_scene_id = 5 [mask = "(value ^ 39512) - 40922"];
   uint64 scene_begin_time = 10 [mask = "(value ^ 27843) + 16749"];
   uint32 world_level = 3 [mask = "(value ^ 31579) + 19873"];
@@ -860,13 +860,13 @@ message ChatInfo {
     uint32 type = 13;
   }
 
-  message _BeyondCollectionNewCaptain {
+  message BeyondCollectionNewCaptain {
     string HCHPDANLMOG = 4;
     uint32 MFBOOJMFCNP = 3;
     uint32 ACIFGBKINDP = 14;
   }
 
-  message _HallInvitation {
+  message HallInvitation {
     repeated uint32 JOFKGFKFNFO = 1;
     uint64 CMNPEHMNIMJ = 5;
     uint32 CPOKKOBODAD = 10;
@@ -876,27 +876,27 @@ message ChatInfo {
     uint64 GFGEKNJPNHN = 14;
   }
 
-  message _BeyondTeamInvitation {
+  message BeyondTeamInvitation {
     uint32 KEFDEAGLADO = 4;
     uint64 GFGEKNJPNHN = 13;
     uint32 FHLJIAGJHIB = 14;
     uint32 GKFAIFHMIDN = 11;
   }
 
-  message _BeyondTeamApplication {
+  message BeyondTeamApplication {
     uint32 IJLBKOGAIDI = 4;
     uint32 LOEIPNIOEFE = 3;
     uint32 target_uid = 10;
     uint64 HBOFNHOEJPL = 7;
   }
 
-  message _BeyondTeamRecruitment {
+  message BeyondTeamRecruitment {
     uint32 GDPCEFJMHEA = 5;
     uint32 HAEDGOFHBJO = 8;
     uint32 GGGCKHGOINM = 14;
   }
 
-  message _BeyondRoomInvitation {
+  message BeyondRoomInvitation {
     uint64 GFGEKNJPNHN = 15;
     uint64 GGBFMBEEFJD = 6;
     uint32 KEFDEAGLADO = 13;
@@ -904,15 +904,15 @@ message ChatInfo {
     uint32 GKFAIFHMIDN = 4;
   }
 
-  message _BeyondGachaGift {
+  message BeyondGachaGift {
     string transaction = 12;
   }
 
-  message _BeyondCostumeShareCode {
+  message BeyondCostumeShareCode {
     bytes PGLHKNCCMOE = 13;
   }
 
-  message _HallRecruitingInvitation {
+  message HallRecruitingInvitation {
     repeated uint32 JCJBIBCMCLC = 15;
     uint64 IDMJDPKFIML = 3;
     uint32 LCLNLENNBFE = 13;
@@ -921,7 +921,7 @@ message ChatInfo {
     uint32 PKOEDOFJAFE = 2;
   }
 
-  string _xbox_id = 12;
+  string xbox_id = 12;
   uint32 uid = 3;
   uint32 to_uid = 7;
   uint32 JODAMIAHCPP = 9;
@@ -936,15 +936,15 @@ message ChatInfo {
   }
   oneof content {
     string text = 382;
-    _BeyondTeamInvitation beyond_team_invitation = 1794;
-    _BeyondCollectionNewCaptain beyond_collection_new_captain = 1401;
-    _BeyondRoomInvitation beyond_room_invitation = 1789;
-    _HallInvitation hall_invitation = 1160;
-    _BeyondCostumeShareCode beyond_costume_share_code = 1404;
-    _HallRecruitingInvitation hall_recruiting_invitation = 1075;
-    _BeyondGachaGift beyond_gacha_gift = 1754;
-    _BeyondTeamRecruitment beyond_team_recruitment = 1990;
-    _BeyondTeamApplication beyond_team_application = 714;
+    BeyondTeamInvitation beyond_team_invitation = 1794;
+    BeyondCollectionNewCaptain beyond_collection_new_captain = 1401;
+    BeyondRoomInvitation beyond_room_invitation = 1789;
+    HallInvitation hall_invitation = 1160;
+    BeyondCostumeShareCode beyond_costume_share_code = 1404;
+    HallRecruitingInvitation hall_recruiting_invitation = 1075;
+    BeyondGachaGift beyond_gacha_gift = 1754;
+    BeyondTeamRecruitment beyond_team_recruitment = 1990;
+    BeyondTeamApplication beyond_team_application = 714;
     uint32 icon = 1510;
     SystemHint system_hint = 1928;
   }
@@ -1054,8 +1054,8 @@ message SealBattleBeginNotify {
 
 message SceneDataNotify {
   repeated uint32 scene_tag_id_list = 7;
-  _MapLayerInfo _map_layer_info = 10;
-  _LimitedRegionInfo _limited_region_info = 8;
+  MapLayerInfo map_layer_info = 10;
+  LimitedRegionInfo limited_region_info = 8;
   repeated string level_config_name_list = 9;
   uint32 scene_id = 3;
 }
@@ -1088,10 +1088,10 @@ message KJLCAPIOBMP {
   bool CCGLDFNOELK = 9;
   uint32 MDJKJOJGGCP = 1;
   oneof JIOINBGNFBD {
-    _GadgetBase gadget_base = 11;
-    _MonsterBase monster_base = 14;
-    _AvatarBase avatar_base = 13;
-    _PlayerBase player_base = 12;
+    GadgetBase gadget_base = 11;
+    MonsterBase monster_base = 14;
+    AvatarBase avatar_base = 13;
+    PlayerBase player_base = 12;
   }
 }
 
@@ -1106,7 +1106,7 @@ message AIEOKKJJGNJ {
   float duration = 2;
 }
 
-message _BeyondPlayerInfo {
+message BeyondPlayerInfo {
   enum GPIENKAEEAK {
     GPIENKAEEAK_OFFLINE = 0;
     GPIENKAEEAK_ONLINE = 1;
@@ -1121,11 +1121,11 @@ message _BeyondPlayerInfo {
   AAIAJELNPGF world_type = 3;
   uint32 uid = 1;
   oneof detail {
-    _BydPlayerDetailOnlineInfo byd_player_detail_online_info = 11;
+    BydPlayerDetailOnlineInfo byd_player_detail_online_info = 11;
   }
 }
 
-message _ChatChannelPlayerInfo {
+message ChatChannelPlayerInfo {
   repeated uint32 uid_list = 6;
   uint32 channel_id = 13;
 }
@@ -1159,24 +1159,24 @@ enum CreateReason {
   CreateReason_CREATE_ENERGY = 2;
 }
 
-message _MapLayerInfo {
+message MapLayerInfo {
   repeated uint32 IMIKDGJJBHA = 4;
-  repeated uint32 _unlocked_layer_group_list = 9;
+  repeated uint32 unlocked_layer_group_list = 9;
   repeated uint32 ADALGDOJPBK = 13;
 }
 
-message _LimitedRegionInfo {
-  repeated uint32 _limited_region_list = 8;
+message LimitedRegionInfo {
+  repeated uint32 limited_region_list = 8;
 }
 
 message IEHCJBPPCMD {
   bool ILPDADKOLKO = 12;
 }
 
-message _MirrorWorldSceneDetail {
+message MirrorWorldSceneDetail {
   repeated uint32 scene_tag_id_list = 6;
-  _MapLayerInfo _map_layer_info = 4;
-  uint32 _mirrored_scene_id = 3;
+  MapLayerInfo map_layer_info = 4;
+  uint32 mirrored_scene_id = 3;
 }
 
 message NJFHIBIMPPP {
@@ -1229,9 +1229,9 @@ message ICFJCKPMDGJ {
   MotionState state = 4;
 }
 
-message _BeyondGachaGift {
-  repeated _BeyondGachaItem _beyond_gacha_item_list = 9;
-  uint32 _beyond_gacha_type = 1;
+message BeyondGachaGift {
+  repeated BeyondGachaItem beyond_gacha_item_list = 9;
+  uint32 beyond_gacha_type = 1;
 }
 
 enum SealBattleType {
@@ -1268,8 +1268,8 @@ message LGEOBLBDPIN {
     POMOHDELCIE custom_skill_comp = 29;
     IPBPHMNLCOO scan_entity_comp = 42;
     PINOEJLKFAI nameplate_comp = 32;
-    _SubSwitchComp sub_switch_comp = 43;
-    _LevelStateMachineComp level_state_machine_comp = 36;
+    SubSwitchComp sub_switch_comp = 43;
+    LevelStateMachineComp level_state_machine_comp = 36;
     KPCPIPBJGIN minimap_mark_comp = 37;
     AGFKMGAILAA camera_comp = 23;
     JJLHDPCKMOD sound_effect_comp = 34;
@@ -1691,29 +1691,29 @@ enum IOLKHFCLGFP {
   IOLKHFCLGFP_BEYOND_CLIENT_FILTER_TYPE_INT = 10000011;
 }
 
-message _GadgetBase {
+message GadgetBase {
   Vector BGFGCHDFFOL = 3;
   repeated LMFIEDMCKIL BIBGDOBJONO = 2;
   uint32 FBNJGKGKMCO = 1;
 }
 
-message _MonsterBase {
+message MonsterBase {
   repeated EJDGLPBDMIB LHJDNKGBKKE = 4;
   float DBJOACFOJAJ = 3;
   uint32 MNPOJOCLIBN = 1;
   uint32 JENHDOMLJGN = 2;
 }
 
-message _AvatarBase {
+message AvatarBase {
   bool HANEGAFHMNA = 2;
   uint32 GEMICOIPAPI = 1;
   IOLKHFCLGFP BANCLKCECJE = 3;
 }
 
-message _PlayerBase {
+message PlayerBase {
   OOPMPLOBCJP LBBEBBMJDCG = 6;
   FFBPLMABGCB EOEPGEMPKEO = 7;
-  _CurrentPhase KAEGBCMGBHK = 11;
+  CurrentPhase KAEGBCMGBHK = 11;
   Vector NBMIKFMBBPN = 9;
   repeated AFKFEICJEKG FNPHDGKCJIO = 10;
   JDMNJFFLNMI OLFKGBJIONE = 4;
@@ -1725,7 +1725,7 @@ message _PlayerBase {
   float CMDLOGLENJK = 8;
 }
 
-message _BydPlayerDetailOnlineInfo {
+message BydPlayerDetailOnlineInfo {
   enum OOBJAGDDBEE {
     OOBJAGDDBEE_NONE = 0;
     OOBJAGDDBEE_HALL = 1;
@@ -1749,9 +1749,9 @@ message BEAPOLACBNE {
   bool EBEKCBBGOHA = 3;
 }
 
-message _BeyondGachaItem {
+message BeyondGachaItem {
   ItemParam item_param = 11;
-  repeated _BeyondGachaTransferItem transfer_item_list = 12;
+  repeated BeyondGachaTransferItem transfer_item_list = 12;
   bool DHCMPBPOODC = 14;
 }
 
@@ -1832,7 +1832,7 @@ message LAHOKMFJMDP {
 
 message CBMJGFMPKKJ {
   repeated uint32 FBDIBPOINDB = 3;
-  _CurrentPhase NKDFCOEGDFE = 2;
+  CurrentPhase NKDFCOEGDFE = 2;
   int32 talk_id = 1;
 }
 
@@ -1915,15 +1915,15 @@ message IPBPHMNLCOO {
 }
 
 message PINOEJLKFAI {
-  repeated _CurrentPhase BGLNLLNHKEB = 2;
+  repeated CurrentPhase BGLNLLNHKEB = 2;
   repeated int32 GGMNMPFOOPB = 1;
 }
 
-message _SubSwitchComp {
+message SubSwitchComp {
   repeated CIHNLENFKFF KMHBOOLCEIC = 1;
 }
 
-message _LevelStateMachineComp {
+message LevelStateMachineComp {
   string MCCACGMHOLB = 2;
   int32 DGEANOPCIKK = 1;
 }
@@ -1974,13 +1974,13 @@ message FFBPLMABGCB {
   bool AIOJOPPBLBM = 2;
 }
 
-message _CurrentPhase {
+message CurrentPhase {
   HBGPMBOLDPP AHPJFBPOPLB = 1;
   uint32 POLLCBEDPCL = 2;
 }
 
 message AFKFEICJEKG {
-  uint64 _type_guid = 1;
+  uint64 type_guid = 1;
   int32 EEBCDNINDDO = 2;
   bool KILKPCBMJDJ = 5;
   bool FHGBCGFIBOD = 3;
@@ -1995,7 +1995,7 @@ message JDMNJFFLNMI {
 }
 
 message MBOIKDNELHE {
-  _CurrentPhase BLFJIIIHLMC = 1;
+  CurrentPhase BLFJIIIHLMC = 1;
   uint32 level = 2;
   uint32 exp = 3;
 }
@@ -2022,7 +2022,7 @@ message ADOKLABHNNJ {
   bool ECKAIJKEBGO = 4;
 }
 
-message _BeyondGachaTransferItem {
+message BeyondGachaTransferItem {
   ItemParam item_param = 14;
   bool DHCMPBPOODC = 12;
 }
@@ -2075,7 +2075,7 @@ message EHOJGBPMGIL {
 message FKGDCNGEDPB {
   repeated FGENJMIALPF MEOIDHKKALP = 3;
   MCPKFEHLIEN MJKGHMGKLOM = 10;
-  _CurrentPhase JKMCCDPGCMI = 2;
+  CurrentPhase JKMCCDPGCMI = 2;
   uint32 CGCEIHOJLGH = 5;
   uint32 NPJDINDDJNO = 8;
   uint64 CFOFJAEOFIA = 12;
@@ -2091,10 +2091,10 @@ message FKGDCNGEDPB {
 message GDHHMJKEKFJ {
   Vector rot = 7;
   KMGECOOFMLO BLIOPJBNGBL = 11;
-  _CurrentPhase CIIECLKDMND = 9;
+  CurrentPhase CIIECLKDMND = 9;
   repeated int32 PMACNABAOLH = 10;
   string IJPNBCEFHDO = 3;
-  _CurrentPhase NAGEAHPBKPN = 12;
+  CurrentPhase NAGEAHPBKPN = 12;
   Vector KJCOAONBCFP = 6;
   int32 LEBFCOKEFNE = 2;
   bool FGPEDDAHHKL = 4;
@@ -2118,7 +2118,7 @@ message LIOCMNPNMGG {
 
 message NKCKKILFGJM {
   repeated PIHMPLBPBIH PBGLIJKPMBE = 4;
-  _CurrentPhase NCPABJKHJFD = 1;
+  CurrentPhase NCPABJKHJFD = 1;
   repeated DOBMLBBDAMP HKLKDFLNKIP = 2;
   repeated LLCDLHFPBLN ALJGMEDCODD = 3;
   uint32 KABGIJAEFCM = 5;
@@ -2134,10 +2134,10 @@ message OBDALDAJPML {
   uint64 BPBAOPFONEH = 6;
   uint64 OHBKLCOBCMN = 5;
   oneof detail {
-    _RotateMoverInfo rotate_mover_info = 12;
-    _RouteMoverInfo route_mover_info = 13;
-    _FixedMoverInfo fixed_mover_info = 14;
-    _VectorMoverInfo vector_mover_info = 11;
+    RotateMoverInfo rotate_mover_info = 12;
+    RouteMoverInfo route_mover_info = 13;
+    FixedMoverInfo fixed_mover_info = 14;
+    VectorMoverInfo vector_mover_info = 11;
   }
 }
 
@@ -2159,7 +2159,7 @@ message IAFPLBPKCPJ {
 }
 
 message OCMPBHGLOII {
-  _CurrentPhase FCKBKNGEJPP = 2;
+  CurrentPhase FCKBKNGEJPP = 2;
   repeated uint32 full_cd_time_list = 5;
   int32 CAFMFEKLJPP = 6;
   int32 GCFDANMEIPB = 1;
@@ -2213,54 +2213,54 @@ message MCPKFEHLIEN {
   CMKADHFAEJC NKJKMEKPPJD = 1;
   oneof detail {
     BDPBPFLPMEP beyond_param_value_dict_const = 37;
-    _BeyondParamValueStringList beyond_param_value_string_list = 21;
-    _BeyondParamValueCompType beyond_param_value_comp_type = 28;
+    BeyondParamValueStringList beyond_param_value_string_list = 21;
+    BeyondParamValueCompType beyond_param_value_comp_type = 28;
     BLCAJEIGNMK beyond_param_value_config_reference = 30;
     ENPPLONOPPA beyond_param_value_config_reference_list = 32;
-    _BeyondParamValueEntity beyond_param_value_entity = 11;
-    _BeyondParamValueEnum beyond_param_value_enum = 24;
-    _BeyondParamValueVariable beyond_param_value_variable = 26;
+    BeyondParamValueEntity beyond_param_value_entity = 11;
+    BeyondParamValueEnum beyond_param_value_enum = 24;
+    BeyondParamValueVariable beyond_param_value_variable = 26;
     MHJPFGAKHDM beyond_param_value_category_type = 29;
     JFMHJDKBOEL beyond_param_value_enum_list = 39;
-    _BeyondParamValueFloat beyond_param_value_float = 15;
-    _BeyondParamValueGuidList beyond_param_value_guid_list = 17;
-    _BeyondParamValueVector3 beyond_param_value_vector_3 = 22;
+    BeyondParamValueFloat beyond_param_value_float = 15;
+    BeyondParamValueGuidList beyond_param_value_guid_list = 17;
+    BeyondParamValueVector3 beyond_param_value_vector_3 = 22;
     PDPLJKABMKC beyond_param_value_entity_reference_list = 33;
     MBKBKMDFGLM beyond_param_value_struct_const = 35;
-    _BeyondParamValueString beyond_param_value_string = 16;
+    BeyondParamValueString beyond_param_value_string = 16;
     GMCFIBAOAHI beyond_param_value_struct_list_const = 36;
-    _BeyondParamValueIntList beyond_param_value_int_list = 18;
-    _BeyondParamValueBoolList beyond_param_value_bool_list = 19;
+    BeyondParamValueIntList beyond_param_value_int_list = 18;
+    BeyondParamValueBoolList beyond_param_value_bool_list = 19;
     MGJDEEIHCAJ beyond_param_value_entity_reference = 31;
     LPLEBJLAIJC beyond_param_value_army_list = 34;
-    _BeyondParamValueBool beyond_param_value_bool = 14;
-    _BeyondParamValueFloatList beyond_param_value_float_list = 20;
-    _BeyondParamValueGuid beyond_param_value_guid = 12;
-    _BeyondParamValueInt beyond_param_value_int = 13;
-    _BeyondParamValueEntityList beyond_param_value_entity_list = 23;
-    _BeyondParamValueArmy beyond_param_value_army = 27;
-    _BeyondParamValueVector3List beyond_param_value_vector_3_list = 25;
+    BeyondParamValueBool beyond_param_value_bool = 14;
+    BeyondParamValueFloatList beyond_param_value_float_list = 20;
+    BeyondParamValueGuid beyond_param_value_guid = 12;
+    BeyondParamValueInt beyond_param_value_int = 13;
+    BeyondParamValueEntityList beyond_param_value_entity_list = 23;
+    BeyondParamValueArmy beyond_param_value_army = 27;
+    BeyondParamValueVector3List beyond_param_value_vector_3_list = 25;
     EICBDBGHEEL beyond_param_value_custom_value_snapshot = 38;
   }
 }
 
 message DOBMLBBDAMP {
-  _CurrentPhase NLFPJHIJDHD = 1;
+  CurrentPhase NLFPJHIJDHD = 1;
   uint32 count = 2;
 }
 
 message KHKIBEEGIFH {
-  _CurrentPhase NLFPJHIJDHD = 1;
+  CurrentPhase NLFPJHIJDHD = 1;
   BCIFOBHMHAC AIDBIDLICEK = 2;
   uint32 guid = 3;
   oneof detail {
-    _NormalStuff normal_stuff = 100;
-    _EquipStuff equip_stuff = 101;
+    NormalStuff normal_stuff = 100;
+    EquipStuff equip_stuff = 101;
   }
 }
 
 message PIHMPLBPBIH {
-  _CurrentPhase NLFPJHIJDHD = 1;
+  CurrentPhase NLFPJHIJDHD = 1;
   uint64 PLJFIIPLEPL = 2;
 }
 
@@ -2285,25 +2285,25 @@ enum AEFKFKHCOOP {
   AEFKFKHCOOP_BEYOND_MOVER_FIXED_POS_ROT = 4;
 }
 
-message _RotateMoverInfo {
+message RotateMoverInfo {
   Vector IDMPOGJEHKA = 1;
   MathQuaternion FEBILOKAOFJ = 3;
   float PNIMIMHMBFK = 2;
 }
 
-message _RouteMoverInfo {
+message RouteMoverInfo {
   FBEBBCINOFJ CMJLAEONCNN = 2;
   MathQuaternion PGCBEECOKHF = 1;
 }
 
-message _FixedMoverInfo {
+message FixedMoverInfo {
   Vector CNMLMHNOHGL = 1;
   MathQuaternion JIAOOCBONAH = 4;
   Vector IDMPOGJEHKA = 2;
   float PNIMIMHMBFK = 3;
 }
 
-message _VectorMoverInfo {
+message VectorMoverInfo {
   Vector CNMLMHNOHGL = 1;
 }
 
@@ -2372,11 +2372,11 @@ message BDPBPFLPMEP {
   repeated MCPKFEHLIEN JJCMCEDLAOC = 1;
 }
 
-message _BeyondParamValueStringList {
+message BeyondParamValueStringList {
   repeated string value_list = 1;
 }
 
-message _BeyondParamValueCompType {
+message BeyondParamValueCompType {
   MOBDIGEJPPN value = 1;
 }
 
@@ -2388,15 +2388,15 @@ message ENPPLONOPPA {
   repeated PALAEOOIMGN value_list = 1;
 }
 
-message _BeyondParamValueEntity {
+message BeyondParamValueEntity {
   uint32 value = 1;
 }
 
-message _BeyondParamValueEnum {
+message BeyondParamValueEnum {
   IOLKHFCLGFP value = 1;
 }
 
-message _BeyondParamValueVariable {
+message BeyondParamValueVariable {
   uint32 value = 1;
 }
 
@@ -2408,15 +2408,15 @@ message JFMHJDKBOEL {
   repeated IOLKHFCLGFP value_list = 1;
 }
 
-message _BeyondParamValueFloat {
+message BeyondParamValueFloat {
   float value = 1;
 }
 
-message _BeyondParamValueGuidList {
+message BeyondParamValueGuidList {
   repeated uint32 value_list = 1;
 }
 
-message _BeyondParamValueVector3 {
+message BeyondParamValueVector3 {
   GBEBLLDKKFE value = 1;
 }
 
@@ -2428,7 +2428,7 @@ message MBKBKMDFGLM {
   repeated MCPKFEHLIEN member_list = 1;
 }
 
-message _BeyondParamValueString {
+message BeyondParamValueString {
   string value = 1;
   uint32 EAOANFJNBBN = 2;
 }
@@ -2437,11 +2437,11 @@ message GMCFIBAOAHI {
   repeated MCPKFEHLIEN ADPIKHJBLBN = 1;
 }
 
-message _BeyondParamValueIntList {
+message BeyondParamValueIntList {
   repeated int32 value_list = 1;
 }
 
-message _BeyondParamValueBoolList {
+message BeyondParamValueBoolList {
   repeated bool value_list = 1;
 }
 
@@ -2453,31 +2453,31 @@ message LPLEBJLAIJC {
   repeated uint32 value_list = 1;
 }
 
-message _BeyondParamValueBool {
+message BeyondParamValueBool {
   bool value = 1;
 }
 
-message _BeyondParamValueFloatList {
+message BeyondParamValueFloatList {
   repeated float value_list = 1;
 }
 
-message _BeyondParamValueGuid {
+message BeyondParamValueGuid {
   uint32 value = 1;
 }
 
-message _BeyondParamValueInt {
+message BeyondParamValueInt {
   int32 value = 1;
 }
 
-message _BeyondParamValueEntityList {
+message BeyondParamValueEntityList {
   repeated uint32 value_list = 1;
 }
 
-message _BeyondParamValueArmy {
+message BeyondParamValueArmy {
   uint32 value = 1;
 }
 
-message _BeyondParamValueVector3List {
+message BeyondParamValueVector3List {
   repeated GBEBLLDKKFE value_list = 1;
 }
 
@@ -2490,11 +2490,11 @@ enum BCIFOBHMHAC {
   BCIFOBHMHAC_EQUIP = 2;
 }
 
-message _NormalStuff {
+message NormalStuff {
   uint32 count = 1;
 }
 
-message _EquipStuff {
+message EquipStuff {
   repeated OJBOBNHKJJO AEJGDLDAEAJ = 3;
   bool PKFMHCNDFAD = 1;
   bool GPDNBLHMAGF = 2;
@@ -2526,7 +2526,7 @@ message FCKOAKPKPBF {
 }
 
 message OJBOBNHKJJO {
-  _CurrentPhase NLFPJHIJDHD = 2;
+  CurrentPhase NLFPJHIJDHD = 2;
   float DAMHLHIMBGH = 3;
   uint32 guid = 1;
 }

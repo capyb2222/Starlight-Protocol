@@ -85,12 +85,25 @@ message RacingGallerySettleInfo {
 
 message GalleryStopNotify {
   uint32 gallery_id = 1;
-  GalleryStopReason _stop_reason = 2;
+  GalleryStopReason stop_reason = 2;
 }
 
 message SceneGalleryHideAndSeekInfo {
   repeated uint32 CNACJCJBFKO = 15;
   repeated uint32 JKKDGOILBGD = 9;
+}
+
+message CustomGalleryScoreBoardInfo {
+  repeated uint32 progress_id_list = 3;
+  string name = 1;
+  CustomGalleryScoreBoardType type = 12;
+  uint32 current_score = 11;
+  uint32 target_score = 6;
+  oneof detail {
+    CustomGalleryNormalScoreBoard normal = 336;
+    CustomGalleryTimerScoreBoard timer = 1181;
+    CustomGalleryCountdownScoreBoard countdown = 1111;
+  }
 }
 
 message GalleryIslandPartyDownHillInfoNotify {
@@ -115,6 +128,28 @@ message GalleryBounceConjuringHitNotify {
 message GalleryFallScoreNotify {
   map<uint32, FallPlayerBrief> uid_brief_map = 11;
   uint32 gallery_id = 9;
+}
+
+message SceneGalleryFungusFighterV2Info {
+  message FungusInfo {
+    uint32 fungus_id = 11;
+    bool is_alive = 5;
+    uint64 LBOBJPOILHF = 9;
+  }
+
+  string transaction = 5;
+  repeated FungusInfo fungus_info_list = 9;
+  uint64 KAOACLDKNEE = 10;
+  float energy_point = 8;
+  uint32 DKDKGFOKIGB = 12;
+  uint32 FFNGEJFPNOJ = 3;
+}
+
+message SceneGallerySandwormInfo {
+  bool is_sandworm_appear = 15;
+  SceneGallerySandwormCannonSpecialEffectType special_effect_type = 6;
+  uint32 max_energy = 7;
+  uint32 energy = 4;
 }
 
 message SceneGalleryIrodoriMasterInfo {
@@ -145,6 +180,13 @@ message SceneGallerySummerTimeV2BoatInfo {
 message GalleryPreStartNotify {
   uint32 gallery_id = 5;
   uint32 pre_start_end_time = 12;
+}
+
+message CustomGalleryInfo {
+  repeated uint32 modified_progress_id_list = 9;
+  repeated CustomGalleryProgressInfo progress_list = 4;
+  repeated CustomGalleryScoreBoardInfo score_board_list = 15;
+  bool is_need_update = 1;
 }
 
 message GalleryBalloonScoreNotify {
@@ -199,12 +241,24 @@ message SceneGalleryFungusFighterTrainingInfo {
   uint32 max_monster_count = 15;
 }
 
+message SceneGalleryPacmanInfo {
+  uint32 start_time = 11;
+  uint32 coin_num = 12;
+  uint32 cur_score = 7;
+  uint32 killed_monster_num = 5;
+}
+
 message SceneGalleryInfoNotify {
   SceneGalleryInfo gallery_info = 1;
 }
 
 message SceneGalleryDuelHeartInfo {
   uint32 difficulty = 5;
+}
+
+message CustomGalleryScoreBoardUpdateNotify {
+  CustomGalleryScoreBoardInfo score_board = 12;
+  uint32 gallery_id = 4;
 }
 
 message SceneGalleryBulletInfo {
@@ -326,6 +380,12 @@ message SceneGalleryHandballInfo {
   bool is_have_ball = 9;
 }
 
+message CustomGalleryCountdownScoreBoard {
+  int32 passed_time = 7;
+  uint32 start_time = 14;
+  bool is_paused = 10;
+}
+
 message SceneGalleryCrystalLinkInfo {
   uint32 score = 9;
 }
@@ -364,6 +424,16 @@ message SceneGalleryTeamChainInfo {
   uint32 DKCJKMHILNO = 15;
   uint32 OGKODLLIPEI = 6;
   uint32 NPGGNKLBHHO = 9;
+}
+
+message SceneGalleryAkaFesArchaeologyInfo {
+  uint32 total_count = 12;
+  uint32 found_count = 14;
+}
+
+message GalleryInitNotify {
+  uint32 gallery_id = 15;
+  uint64 JIAEBHIFLBH = 6;
 }
 
 message FallSettleInfo {
@@ -411,7 +481,18 @@ message IslandPartyGallerySettleInfo {
   repeated ExhibitionDisplayInfo card_list = 6;
 }
 
+message CustomGalleryTimerScoreBoard {
+  int32 passed_time = 14;
+  uint32 start_time = 15;
+  bool is_paused = 4;
+}
+
 message GetAllSceneGalleryInfoReq {
+}
+
+message CustomGalleryProgressUpdateNotify {
+  CustomGalleryProgressInfo progress = 1;
+  uint32 gallery_id = 3;
 }
 
 message SceneGalleryWindFieldInfo {
@@ -425,7 +506,7 @@ message SceneGalleryWindFieldInfo {
   uint32 PMIHPBHDAGH = 14;
 }
 
-message SceneGalleryInstaleSprayInfo {
+message SceneGalleryInstableSprayInfo {
   repeated SceneGalleryInstableSprayBuffInfo buff_info_list = 7;
   uint32 score = 2;
 }
@@ -442,6 +523,14 @@ message SceneGalleryFallInfo {
 
 message SceneGalleryFungusFighterCaptureInfo {
   bool is_hide_progress = 14;
+}
+
+message CustomGalleryTargetNotify {
+  repeated uint32 uid_list = 15;
+  repeated uint32 BLPBLJDHCNN = 8;
+  repeated uint32 value_list = 4;
+  uint32 gallery_id = 9;
+  uint32 target_id = 13;
 }
 
 message BuoyantCombatGallerySettleInfo {
@@ -508,6 +597,13 @@ message BalloonGallerySettleInfo {
   GalleryStopReason reason = 2;
 }
 
+message CustomGalleryProgressInfo {
+  repeated uint32 uid_list = 4;
+  repeated string score_board_list = 3;
+  uint32 HBBJHIEPAHM = 5;
+  uint32 LAINLHHJMOM = 6;
+}
+
 message SceneGalleryFlowerInfo {
   uint32 end_time = 10;
   uint32 target_score = 12;
@@ -535,10 +631,6 @@ message GetAllSceneGalleryInfoRsp {
   int32 retcode = 11;
 }
 
-message CustomGalleryInfo {
-  repeated INIPECMDBLO data_list = 4;
-}
-
 message LanV3BoatMultiPlayerData {
   uint32 uid = 15;
   uint32 accumulate_coin_num = 5;
@@ -550,9 +642,9 @@ message SalvageEscortGallerySettleInfo {
 }
 
 message SceneGalleryInfo {
-  _CustomGalleryInfo _custom_gallery_info = 2;
+  CustomGalleryInfo custom_gallery_info = 2;
   repeated SceneGalleryProgressInfo progress_info_list = 12;
-  CustomGalleryInfo custom_gallery_info = 444;
+  PJAKMJEMAAC JKCHCIJEECH = 444;
   uint32 gallery_id = 11;
   uint32 player_count = 9;
   uint32 end_time = 3;
@@ -562,66 +654,71 @@ message SceneGalleryInfo {
   uint32 owner_uid = 8;
   uint64 JCGJHFHFELI = 873;
   oneof info {
-    _SceneGalleryAkaFesArchaeologyInfo aka_fes_archaeology_info = 602;
-    _SceneGalleryFlightGearInfo flight_gear_info = 794;
+    SceneGalleryAkaFesArchaeologyInfo aka_fes_archaeology_info = 602;
+    SceneGalleryFlightGearInfo flight_gear_info = 794;
     SceneGalleryIslandPartyRaftInfo island_party_raft_info = 378;
-    _SceneGalleryTowerDefenseInfo tower_defense_info = 1052;
+    SceneGalleryTowerDefenseInfo tower_defense_info = 1052;
     SceneGalleryBuoyantCombatInfo buoyant_combat_info = 645;
     SceneGalleryLuminanceStoneChallengeInfo luminance_stone_challenge_info = 763;
-    _SceneGalleryQuickTimeCombatInfo quick_time_combat_info = 1576;
+    SceneGalleryQuickTimeCombatInfo quick_time_combat_info = 1576;
     SceneGalleryBulletInfo bullet_info = 10;
-    _SceneGalleryInspirationSpurtInfo inspiration_spurt_info = 430;
-    _SceneGalleryTimeStopPhotoInfo time_stop_photo_info = 930;
+    SceneGalleryInspirationSpurtInfo inspiration_spurt_info = 430;
+    SceneGalleryTimeStopPhotoInfo time_stop_photo_info = 930;
     SceneGalleryBounceConjuringInfo bounce_conjuring_info = 1210;
     SceneGalleryVintageHuntingInfo vintage_hunting_info = 105;
     SceneGalleryWindFieldInfo wind_field_info = 1077;
-    _SceneGalleryFilmfestBattleInfo filmfest_battle_info = 1318;
+    SceneGalleryFilmfestBattleInfo filmfest_battle_info = 1318;
     SceneGalleryFungusFighterTrainingInfo fungus_fighter_training_info = 984;
-    _SceneGallerySorushTrialPhotoMatchInfo sorush_trial_photo_match_info = 1259;
+    SceneGallerySorushTrialPhotoMatchInfo sorush_trial_photo_match_info = 1259;
     SceneGalleryHomeBalloonInfo home_balloon_info = 22;
     SceneGalleryBalloonInfo balloon_info = 5;
     SceneGallerySumoInfo sumo_info = 2013;
     SceneGalleryDuelHeartInfo duel_heart_info = 160;
-    _SceneGalleryTargetShootingInfo target_shooting_info = 827;
+    SceneGalleryTargetShootingInfo target_shooting_info = 827;
     SceneGalleryHandballInfo handball_info = 209;
     SceneGalleryTeamChainInfo team_chain_info = 1138;
-    _SceneGalleryFilmfestSniperInfo filmfest_sniper_info = 461;
+    SceneGalleryFilmfestSniperInfo filmfest_sniper_info = 461;
     SceneGallerySummerTimeV2BoatInfo summer_time_v_2_boat_info = 989;
-    _SceneGallerySlimeCannonInfo slime_cannon_info = 1903;
+    SceneGallerySlimeCannonInfo slime_cannon_info = 1903;
     SceneGalleryHideAndSeekInfo hide_and_seek_info = 4;
     SceneGallerySalvageEscortInfo salvage_escort_info = 735;
     SceneGalleryTreasureSeelieInfo treasure_seelie_info = 311;
     SceneGallerySalvagePreventInfo salvage_prevent_info = 728;
     SceneGalleryHomeSeekFurnitureInfo home_seek_furniture_info = 552;
     SceneGalleryEffigyChallengeV2Info effigy_challenge_info = 350;
-    _SceneGalleryFungusFighterV3Info fungus_fighter_v_3_info = 1195;
+    SceneGalleryFungusFighterV3Info fungus_fighter_v_3_info = 1195;
     SceneGalleryIrodoriMasterInfo irodori_master_info = 939;
     SceneGalleryCharAmusementInfo char_amusement_info = 1804;
-    _SceneGalleryPacmanInfo pacman_info = 1441;
-    _SceneGalleryAnimalViewInfo animal_view_info = 1038;
+    SceneGalleryPacmanInfo pacman_info = 1441;
+    SceneGalleryAnimalViewInfo animal_view_info = 1038;
     SceneGalleryIslandPartyDownHillInfo island_party_down_hill_info = 1652;
     SceneGalleryFungusFighterCaptureInfo fungus_fighter_capture_info = 995;
     SceneGalleryLanV3BoatMultiInfo boat_multi_info = 1841;
-    _SceneGalleryAkaFesRhythmInfo aka_fes_rhythm_info = 1118;
+    SceneGalleryAkaFesRhythmInfo aka_fes_rhythm_info = 1118;
     SceneGalleryCoinCollectInfo coin_collect_info = 1341;
-    _SceneGalleryAutoTimeStopInfo auto_time_stop_info = 660;
-    _SceneGalleryFungusFighterV2Info fungus_fighter_v_2_info = 85;
-    _SceneGalleryTreasureHuntV4Info treasure_hunt_v_4_info = 1003;
-    _SceneGalleryBoxMatchInfo box_match_info = 925;
-    SceneGalleryInstaleSprayInfo instable_spray_info = 556;
+    SceneGalleryAutoTimeStopInfo auto_time_stop_info = 660;
+    SceneGalleryFungusFighterV2Info fungus_fighter_v_2_info = 85;
+    SceneGalleryTreasureHuntV4Info treasure_hunt_v_4_info = 1003;
+    SceneGalleryBoxMatchInfo box_match_info = 925;
+    SceneGalleryInstableSprayInfo instable_spray_info = 556;
     SceneGalleryFallInfo fall_info = 15;
-    _SceneGalleryRemusArenaInfo remus_arena_info = 1380;
+    SceneGalleryRemusArenaInfo remus_arena_info = 1380;
     SceneGalleryCrystalLinkInfo crystal_link_info = 324;
     SceneGalleryMuqadasPotionInfo muqadas_potion_info = 970;
     SceneGalleryBrokenFloorInfo broken_floor_info = 14;
-    _SceneGalleryHideAndSeekV4Info hide_and_seek_v_4_info = 1495;
-    _SceneGallerySandwormInfo sandworm_info = 366;
-    _SceneGalleryJourneyDiceInfo journey_dice_info = 1391;
+    SceneGalleryHideAndSeekV4Info hide_and_seek_v_4_info = 1495;
+    SceneGallerySandwormInfo sandworm_info = 366;
+    SceneGalleryJourneyDiceInfo journey_dice_info = 1391;
     SceneGalleryFlowerInfo flower_info = 1;
     SceneGalleryIslandPartySailInfo island_party_sail_info = 1802;
-    _SceneGalleryPhotoInfo photo_info = 779;
-    _SceneGallerySorushTrialHitmanInfo sorush_trial_hitman_info = 158;
+    SceneGalleryPhotoInfo photo_info = 779;
+    SceneGallerySorushTrialHitmanInfo sorush_trial_hitman_info = 158;
   }
+}
+
+message SceneGalleryAkaFesRhythmInfo {
+  string transaction = 9;
+  bool is_adjust = 5;
 }
 
 message GalleryBulletHitNotify {
@@ -629,9 +726,19 @@ message GalleryBulletHitNotify {
   uint32 gallery_id = 11;
 }
 
+message SceneGalleryJourneyDiceInfo {
+  repeated uint32 dice_list = 9;
+  uint32 kill_elite_monster_num = 1;
+  uint32 score = 15;
+  uint32 kill_normal_monster_num = 11;
+}
+
 message GalleryBrokenFloorFallNotify {
   uint32 fall_count = 10;
   uint32 gallery_id = 5;
+}
+
+message CustomGalleryNormalScoreBoard {
 }
 
 message GalleryWillStartCountdownNotify {
@@ -651,6 +758,11 @@ message SceneGalleryCoinCollectInfo {
   uint32 MPLCOBFAHLD = 11;
 }
 
+message SceneGallerySorushTrialPhotoMatchInfo {
+  bool JPHHBEJDPFE = 3;
+  bool KPOLKLOIEKI = 11;
+}
+
 message IrodoriMasterGallerySettleInfo {
   uint32 finish_time = 2;
   GalleryStopReason reason = 4;
@@ -665,6 +777,10 @@ message SceneGalleryBuoyantCombatInfo {
   uint32 kill_monster_count = 15;
 }
 
+message SceneGallerySorushTrialHitmanInfo {
+  uint64 trans_no = 3;
+}
+
 enum SalvagePreventStopReason {
   SalvagePreventStopReason_SALVAGE_PREVENT_STOP_NONE = 0;
   SalvagePreventStopReason_SALVAGE_PREVENT_STOP_SUCCESS = 1;
@@ -673,6 +789,18 @@ enum SalvagePreventStopReason {
   SalvagePreventStopReason_SALVAGE_PREVENT_STOP_LEAVE = 4;
   SalvagePreventStopReason_SALVAGE_PREVENT_STOP_FULL = 5;
   SalvagePreventStopReason_SALVAGE_PREVENT_STOP_AWAY = 6;
+}
+
+enum CustomGalleryScoreBoardType {
+  CustomGalleryScoreBoardType_CUSTOM_GALLERY_SCORE_BOARD_NORMAL = 0;
+  CustomGalleryScoreBoardType_CUSTOM_GALLERY_SCORE_BOARD_COUNTDOWN = 1;
+  CustomGalleryScoreBoardType_CUSTOM_GALLERY_SCORE_BOARD_TIMER = 2;
+}
+
+enum SceneGallerySandwormCannonSpecialEffectType {
+  SceneGallerySandwormCannonSpecialEffectType_SANDWORM_CANNON_NONE_EFFECT = 0;
+  SceneGallerySandwormCannonSpecialEffectType_SANDWORM_CANNON_WEAK_EFFECT = 1;
+  SceneGallerySandwormCannonSpecialEffectType_SANDWORM_CANNON_STRONG_EFFECT = 2;
 }
 
 enum IslandPartySailStage {
@@ -687,11 +815,6 @@ enum GalleryStartSource {
   GalleryStartSource_GALLERY_START_BY_DRAFT = 2;
 }
 
-message INIPECMDBLO {
-  string title = 14;
-  repeated _GalleryContextEntry MJGNDFPPIFB = 11;
-}
-
 enum SalvageEscortStopReason {
   SalvageEscortStopReason_SALVAGE_ESCORT_STOP_NONE = 0;
   SalvageEscortStopReason_SALVAGE_ESCORT_STOP_SUCCESS = 1;
@@ -702,11 +825,8 @@ enum SalvageEscortStopReason {
   SalvageEscortStopReason_SALVAGE_ESCORT_STOP_FULL = 6;
 }
 
-message _CustomGalleryInfo {
-  repeated uint32 _modified_progress_id_list = 9;
-  repeated _CustomGalleryProgressInfo _progress_list = 4;
-  repeated _CustomGalleryScoreBoardInfo _score_board_list = 15;
-  bool _is_need_update = 1;
+message PJAKMJEMAAC {
+  repeated INIPECMDBLO data_list = 4;
 }
 
 enum GalleryStageType {
@@ -716,23 +836,18 @@ enum GalleryStageType {
   GalleryStageType_GALLERY_INIT = 3;
 }
 
-message _SceneGalleryAkaFesArchaeologyInfo {
-  uint32 total_count = 12;
-  uint32 EIHMBOAGEGI = 14;
-}
-
-message _SceneGalleryFlightGearInfo {
+message SceneGalleryFlightGearInfo {
   uint32 FECAMLOHOOM = 2;
   uint32 BDAAIIHADBH = 15;
 }
 
-message _SceneGalleryTowerDefenseInfo {
-  repeated uint32 _selected_artifact_id_list = 9;
-  repeated uint32 _artifact_id_list = 12;
-  uint32 _left_redraws = 8;
+message SceneGalleryTowerDefenseInfo {
+  repeated uint32 selected_artifact_id_list = 9;
+  repeated uint32 artifact_id_list = 12;
+  uint32 left_redraws = 8;
 }
 
-message _SceneGalleryQuickTimeCombatInfo {
+message SceneGalleryQuickTimeCombatInfo {
   string DKOLAKOHJNI = 14;
   repeated uint32 buff_id_list = 2;
   uint32 cur_round = 3;
@@ -741,36 +856,31 @@ message _SceneGalleryQuickTimeCombatInfo {
   uint32 KOBPPFMPCDN = 1;
 }
 
-message _SceneGalleryInspirationSpurtInfo {
-  uint32 FHMMDPOBKCK = 10;
+message SceneGalleryInspirationSpurtInfo {
+  uint32 kill_normal_monster_num = 10;
   uint64 CEEGIBFDOOK = 3;
   uint32 kill_elite_monster_num = 11;
   uint32 buff_num = 14;
   uint64 GJMJOMHIPOB = 5;
 }
 
-message _SceneGalleryTimeStopPhotoInfo {
+message SceneGalleryTimeStopPhotoInfo {
   string transaction = 10;
 }
 
-message _SceneGalleryFilmfestBattleInfo {
+message SceneGalleryFilmfestBattleInfo {
   uint32 level_id = 6;
   uint32 difficulty = 9;
   uint32 cur_score = 2;
 }
 
-message _SceneGallerySorushTrialPhotoMatchInfo {
-  bool JPHHBEJDPFE = 3;
-  bool KPOLKLOIEKI = 11;
-}
-
-message _SceneGalleryTargetShootingInfo {
+message SceneGalleryTargetShootingInfo {
   repeated OBEBNFPCKCC JMODANOOAPN = 4;
   uint32 OGKODLLIPEI = 9;
   uint32 ANJNKPMNDHJ = 15;
 }
 
-message _SceneGalleryFilmfestSniperInfo {
+message SceneGalleryFilmfestSniperInfo {
   uint32 DPCHHEKOHLO = 6;
   uint32 MFIEIOHMKKG = 7;
   bool EAGGGAMNDIL = 4;
@@ -779,7 +889,7 @@ message _SceneGalleryFilmfestSniperInfo {
   float HLNFFAMCBNM = 5;
 }
 
-message _SceneGallerySlimeCannonInfo {
+message SceneGallerySlimeCannonInfo {
   uint64 BDNHILNJJPJ = 9;
   uint32 JGJLFGBNJNI = 12;
   uint32 kill_num = 3;
@@ -787,43 +897,31 @@ message _SceneGallerySlimeCannonInfo {
   uint32 score = 11;
 }
 
-message _SceneGalleryFungusFighterV3Info {
+message SceneGalleryFungusFighterV3Info {
   message ONMCCDGLIFI {
     uint64 LBOBJPOILHF = 9;
     bool is_alive = 5;
     uint32 fungus_id = 11;
   }
 
-  repeated ONMCCDGLIFI JPJENPMLHJP = 3;
+  repeated ONMCCDGLIFI fungus_info_list = 3;
   string transaction = 6;
-  uint64 ODGGCFMAANH = 5;
+  uint64 KAOACLDKNEE = 5;
   uint32 ANLJLIPNJKN = 1;
   uint32 DGLKFPPFAMH = 7;
   uint32 FAEHNALIOMP = 2;
-  float IJMCBMJHPJL = 15;
+  float energy_point = 15;
   uint32 PCEKBKANPGA = 10;
   uint32 MPNMPEJGPMD = 4;
 }
 
-message _SceneGalleryPacmanInfo {
-  uint32 start_time = 11;
-  uint32 coin_num = 12;
-  uint32 cur_score = 7;
-  uint32 killed_monster_num = 5;
-}
-
-message _SceneGalleryAnimalViewInfo {
+message SceneGalleryAnimalViewInfo {
   uint32 IKDHGCEKJFH = 8;
   uint32 entity_id = 5;
   uint32 HGBEJMPIHGC = 3;
 }
 
-message _SceneGalleryAkaFesRhythmInfo {
-  string transaction = 9;
-  bool KHCKCPMNBHC = 5;
-}
-
-message _SceneGalleryAutoTimeStopInfo {
+message SceneGalleryAutoTimeStopInfo {
   uint64 ICHNBLLGJBJ = 13;
   uint64 HBDNEIAIJPP = 9;
   uint32 NNLAKCLEMNO = 11;
@@ -833,86 +931,34 @@ message _SceneGalleryAutoTimeStopInfo {
   uint32 score = 3;
 }
 
-message _SceneGalleryFungusFighterV2Info {
-  message KMKHHNAJPDD {
-    uint32 fungus_id = 11;
-    bool is_alive = 5;
-    uint64 LBOBJPOILHF = 9;
-  }
-
-  string transaction = 5;
-  repeated KMKHHNAJPDD JPJENPMLHJP = 9;
-  uint64 ODGGCFMAANH = 10;
-  float IJMCBMJHPJL = 8;
-  uint32 DKDKGFOKIGB = 12;
-  uint32 FFNGEJFPNOJ = 3;
-}
-
-message _SceneGalleryTreasureHuntV4Info {
+message SceneGalleryTreasureHuntV4Info {
   uint32 goal = 2;
   uint32 progress = 4;
 }
 
-message _SceneGalleryBoxMatchInfo {
+message SceneGalleryBoxMatchInfo {
   repeated GPJCJPNECFO FGGJHHALDEN = 10;
   repeated GPJCJPNECFO BEMCHKPHOGB = 12;
 }
 
-message _SceneGalleryRemusArenaInfo {
+message SceneGalleryRemusArenaInfo {
   bool NLIOIPNFKDI = 4;
 }
 
-message _SceneGalleryHideAndSeekV4Info {
+message SceneGalleryHideAndSeekV4Info {
   repeated MDAAHAKBGMF CCCHLBILEIH = 13;
   repeated uint32 CNACJCJBFKO = 4;
   repeated uint32 JKKDGOILBGD = 9;
   repeated GCEFFLIIAKM OFKHFOOAMIE = 15;
 }
 
-message _SceneGallerySandwormInfo {
-  bool _is_sandworm_appear = 15;
-  _SceneGallerySandwormCannonSpecialEffectType _special_effect_type = 6;
-  uint32 _max_energy = 7;
-  uint32 energy = 4;
-}
-
-message _SceneGalleryJourneyDiceInfo {
-  repeated uint32 OODBDHBKFEL = 9;
-  uint32 kill_elite_monster_num = 1;
-  uint32 score = 15;
-  uint32 FHMMDPOBKCK = 11;
-}
-
-message _SceneGalleryPhotoInfo {
+message SceneGalleryPhotoInfo {
   string transaction = 1;
 }
 
-message _SceneGallerySorushTrialHitmanInfo {
-  uint64 KBMDFHOIOLC = 3;
-}
-
-message _GalleryContextEntry {
-  map<string, string> NCIOOEJAFII = 4;
-}
-
-message _CustomGalleryProgressInfo {
-  repeated uint32 uid_list = 4;
-  repeated string _score_board_list = 3;
-  uint32 HBBJHIEPAHM = 5;
-  uint32 LAINLHHJMOM = 6;
-}
-
-message _CustomGalleryScoreBoardInfo {
-  repeated uint32 _progress_id_list = 3;
-  string name = 1;
-  _CustomGalleryScoreBoardType type = 12;
-  uint32 _current_score = 11;
-  uint32 target_score = 6;
-  oneof detail {
-    _CustomGalleryNormalScoreBoard normal = 336;
-    _CustomGalleryTimerScoreBoard timer = 1181;
-    _CustomGalleryCountdownScoreBoard countdown = 1111;
-  }
+message INIPECMDBLO {
+  string title = 14;
+  repeated GalleryContextEntry MJGNDFPPIFB = 11;
 }
 
 message OBEBNFPCKCC {
@@ -945,31 +991,8 @@ message GCEFFLIIAKM {
   uint32 entity_id = 3;
 }
 
-enum _SceneGallerySandwormCannonSpecialEffectType {
-  _SceneGallerySandwormCannonSpecialEffectType_SANDWORM_CANNON_NONE_EFFECT = 0;
-  _SceneGallerySandwormCannonSpecialEffectType_SANDWORM_CANNON_WEAK_EFFECT = 1;
-  _SceneGallerySandwormCannonSpecialEffectType_SANDWORM_CANNON_STRONG_EFFECT = 2;
-}
-
-enum _CustomGalleryScoreBoardType {
-  _CustomGalleryScoreBoardType_CUSTOM_GALLERY_SCORE_BOARD_NORMAL = 0;
-  _CustomGalleryScoreBoardType_CUSTOM_GALLERY_SCORE_BOARD_COUNTDOWN = 1;
-  _CustomGalleryScoreBoardType_CUSTOM_GALLERY_SCORE_BOARD_TIMER = 2;
-}
-
-message _CustomGalleryNormalScoreBoard {
-}
-
-message _CustomGalleryTimerScoreBoard {
-  int32 _passed_time = 14;
-  uint32 start_time = 15;
-  bool is_paused = 4;
-}
-
-message _CustomGalleryCountdownScoreBoard {
-  int32 _passed_time = 7;
-  uint32 start_time = 14;
-  bool is_paused = 10;
+message GalleryContextEntry {
+  map<string, string> NCIOOEJAFII = 4;
 }
 
 enum GalleryStopReason {

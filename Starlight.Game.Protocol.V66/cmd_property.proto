@@ -17,7 +17,7 @@ message EntityFightPropChangeReasonNotify {
   repeated uint32 param_list = 12;
   FCMFLCPEGHO detail_info = 6;
   uint32 entity_id = 11;
-  _ChangeHpDebtsReason _change_hp_debts_reason = 13;
+  ChangeHpDebtsReason change_hp_debts_reason = 13;
   uint32 LJFGBOOMIPP = 2;
   float prop_delta = 3;
   uint32 prop_type = 14;
@@ -118,17 +118,17 @@ enum PropChangeReason {
 
 message FCMFLCPEGHO {
   oneof detail_info {
-    _DetailAbilityInfo detail_ability_info = 1;
+    DetailAbilityInfo detail_ability_info = 1;
   }
 }
 
-enum _ChangeHpDebtsReason {
-  _ChangeHpDebtsReason_CHANGE_HP_DEBTS_NONE = 0;
-  _ChangeHpDebtsReason_CHANGE_HP_DEBTS_PAY = 1;
-  _ChangeHpDebtsReason_CHANGE_HP_DEBTS_PAY_FINISH = 2;
-  _ChangeHpDebtsReason_CHANGE_HP_DEBTS_CLEAR = 21;
-  _ChangeHpDebtsReason_CHANGE_HP_DEBTS_REDUCE_ABILITY = 41;
-  _ChangeHpDebtsReason_CHANGE_HP_DEBTS_ADD_ABILITY = 51;
+enum ChangeHpDebtsReason {
+  ChangeHpDebtsReason_CHANGE_HP_DEBTS_NONE = 0;
+  ChangeHpDebtsReason_CHANGE_HP_DEBTS_PAY = 1;
+  ChangeHpDebtsReason_CHANGE_HP_DEBTS_PAY_FINISH = 2;
+  ChangeHpDebtsReason_CHANGE_HP_DEBTS_CLEAR = 21;
+  ChangeHpDebtsReason_CHANGE_HP_DEBTS_REDUCE_ABILITY = 41;
+  ChangeHpDebtsReason_CHANGE_HP_DEBTS_ADD_ABILITY = 51;
 }
 
 enum ChangeEnergyReason {
@@ -142,7 +142,7 @@ enum ChangeEnergyReason {
   ChangeEnergyReason_CHANGE_ENERGY_BEYOND_BLUEPRINT = 7;
 }
 
-message _DetailAbilityInfo {
+message DetailAbilityInfo {
   AbilityString parent_ability_name = 12;
   uint32 instanced_modifier_id = 8;
   uint32 instanced_ability_id = 6;

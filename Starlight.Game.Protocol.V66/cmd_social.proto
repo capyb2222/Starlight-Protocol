@@ -10,17 +10,17 @@ message GetPlayerBlacklistReq {
 }
 
 message SocialShowAvatarInfo {
-  uint32 _talent_level = 4;
+  uint32 talent_level = 4;
   uint32 avatar_id = 1;
   uint32 level = 2;
-  uint32 _avatar_element_type = 5;
+  uint32 avatar_element_type = 5;
   uint32 costume_id = 3;
 }
 
 message UpdatePlayerShowAvatarListReq {
   repeated uint32 show_avatar_id_list = 13;
   bool is_show_avatar = 14;
-  bool _is_show_constellation_num = 11;
+  bool is_show_constellation_num = 11;
 }
 
 message AddBlacklistReq {
@@ -30,7 +30,7 @@ message AddBlacklistReq {
 message PlayerReportReq {
   string content = 5;
   string target_home_module_name = 3;
-  _ReportReasonSubtype _sub_reason = 2;
+  ReportReasonSubtype sub_reason = 2;
   uint32 target_home_module_id = 4;
   uint32 target_uid = 6;
   ReportReasonType reason = 15;
@@ -61,27 +61,27 @@ message SocialDetail {
   string signature = 5;
   repeated SocialShowAvatarInfo show_avatar_info_list = 22;
   repeated FeatureBlockType NGLAGEBDGBJ = 43;
-  string _xbox_id = 30;
+  string xbox_id = 30;
   ProfilePicture profile_picture = 25;
   string nickname = 2;
   Version data_version = 36;
-  uint32 _tower_star_count = 35;
+  uint32 tower_star_count = 35;
   uint32 tower_level_index = 20;
   uint32 param = 10;
   FriendOnlineState online_state = 9;
-  uint32 _role_combat_difficulty_id = 28;
+  uint32 role_combat_difficulty_id = 28;
   FriendEnterHomeOption friend_enter_home_option = 24;
   uint32 uid = 1;
   uint32 world_level = 7;
   uint32 NCDENFEBAMN = 41;
-  uint32 _ley_line_challenge_last_best_time = 38;
+  uint32 ley_line_challenge_last_best_time = 38;
   uint32 tower_floor_index = 19;
-  uint32 _friendship_max_count = 34;
+  uint32 friendship_max_count = 34;
   uint32 finish_achievement_num = 18;
-  uint32 _role_combat_star_count = 32;
-  uint32 _role_combat_round = 27;
+  uint32 role_combat_star_count = 32;
+  uint32 role_combat_round = 27;
   bool is_show_avatar = 21;
-  bool _is_show_constellation_num = 33;
+  bool is_show_constellation_num = 33;
   bool FJHJLFLEJFI = 42;
   bool is_friend = 11;
   uint32 avatar_id = 4;
@@ -91,8 +91,8 @@ message SocialDetail {
   bool MHANMBINIJA = 40;
   PlatformType platform_type = 31;
   uint32 level = 3;
-  uint32 _ley_line_challenge_last_schedule_id = 39;
-  uint32 _ley_line_challenge_last_difficulty = 37;
+  uint32 ley_line_challenge_last_schedule_id = 39;
+  uint32 ley_line_challenge_last_difficulty = 37;
   uint32 name_card_id = 14;
 }
 
@@ -165,7 +165,7 @@ message DealAddFriendReq {
 
 message GetRecentMpPlayerListRsp {
   repeated FriendBrief recent_mp_player_brief_list = 2;
-  repeated uint32 _recent_beyond_player_uid_list = 1;
+  repeated uint32 recent_beyond_player_uid_list = 1;
   int32 retcode = 14;
 }
 
@@ -223,7 +223,7 @@ message UpdatePlayerShowNameCardListReq {
 
 message ChatEmojiCollectionData {
   repeated uint32 emoji_id_list = 1;
-  repeated uint32 _emoji_set_id_list = 2;
+  repeated uint32 emoji_set_id_list = 2;
 }
 
 message GetPlayerAskFriendListRsp {
@@ -243,7 +243,7 @@ message FriendBrief {
   string HADOFGGLMDB = 31;
   string signature = 6;
   string online_id = 11;
-  string _xbox_id = 32;
+  string xbox_id = 32;
   string nickname = 2;
   uint32 name_card_id = 13;
   FriendOnlineState online_state = 7;
@@ -260,8 +260,8 @@ message FriendBrief {
   bool is_chat_no_disturb = 15;
   bool CPICHEKLNLM = 33;
   bool CMKCONJAOBB = 30;
-  bool _is_in_duel = 28;
-  bool _is_duel_observable = 29;
+  bool is_in_duel = 28;
+  bool is_duel_observable = 29;
   bool is_game_source = 25;
   bool is_psn_source = 26;
   PlatformType platform_type = 27;
@@ -279,7 +279,7 @@ message SetFriendRemarkNameReq {
 
 message UpdatePlayerShowAvatarListRsp {
   repeated uint32 show_avatar_id_list = 1;
-  bool _is_show_constellation_num = 12;
+  bool is_show_constellation_num = 12;
   bool is_show_avatar = 6;
   int32 retcode = 10;
 }
@@ -299,28 +299,28 @@ message AddBlacklistRsp {
   int32 retcode = 11;
 }
 
-enum _ReportReasonSubtype {
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_NONE = 0;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_NICKNAME = 1;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_SIGNATURE = 2;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_ARRANGEMENT = 3;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_CHAT = 4;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_AVATAR_NAME = 5;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_OTHER = 6;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_LITTLE_DRILL_NAME = 7;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_UGC = 8;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_HALL_EDIT = 9;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_CHAT_V_2 = 10;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_COSTUME = 11;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_GIFT_TEXT = 12;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_LEVEL_DEPLOYMENT = 13;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_LEVEL_DESC = 14;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_HALL_DESC = 15;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_LEVEL_MAP = 16;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_CUSTOM_PROFILE_PICTURE = 17;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_DLC = 19;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_VOICE_CHAT = 20;
-  _ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_MINIMAP = 21;
+enum ReportReasonSubtype {
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_NONE = 0;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_NICKNAME = 1;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_SIGNATURE = 2;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_ARRANGEMENT = 3;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_CHAT = 4;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_AVATAR_NAME = 5;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_OTHER = 6;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_LITTLE_DRILL_NAME = 7;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_UGC = 8;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_HALL_EDIT = 9;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_INVALID_CHAT_V_2 = 10;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_COSTUME = 11;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_GIFT_TEXT = 12;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_LEVEL_DEPLOYMENT = 13;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_LEVEL_DESC = 14;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_HALL_DESC = 15;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_LEVEL_MAP = 16;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_CUSTOM_PROFILE_PICTURE = 17;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_DLC = 19;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_VOICE_CHAT = 20;
+  ReportReasonSubtype_REPORT_REASON_SUBTYPE_BEYOND_MINIMAP = 21;
 }
 
 enum FriendOnlineState {

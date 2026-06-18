@@ -13,7 +13,7 @@ message DelMailReq {
 
 message GetMailItemRsp {
   repeated EquipParam item_list = 9;
-  repeated ItemHint _beyond_item_hint = 12;
+  repeated ItemHint beyond_item_hint = 12;
   repeated uint32 mail_id_list = 4;
   int32 retcode = 14;
 }
@@ -73,7 +73,7 @@ message GetAuthkeyReq {
 
 message MailChangeNotify {
   repeated MailData mail_list = 2;
-  repeated MailData _change_mail_list = 4;
+  repeated MailData change_mail_list = 4;
   repeated uint32 del_mail_id_list = 8;
 }
 

@@ -399,11 +399,3 @@ message QuestRenameAvatarRsp {
   bool is_check = 4;
   RenameCooldownInfo cooldown_info = 5;
 }
-
-message InfernceWordInfo {
-  uint32 word_id = 1;
-  bool is_interpret = 2;
-  bool is_submit = 3;
-  bool is_associate = 4;
-  uint32 unlock_by_word_id = 5;
-}
