@@ -1839,6 +1839,14 @@ message Quest {
   map<uint32, uint32> lacked_place_map = 15;
 }
 
+enum QuestState {
+  QUEST_STATE_NONE = 0;
+  QUEST_STATE_UNSTARTED = 1;
+  QUEST_STATE_UNFINISHED = 2;
+  QUEST_STATE_FINISHED = 3;
+  QUEST_STATE_FAILED = 4;
+}
+
 message NpcPositionInfo {
   uint32 npc_id = 1;
   Vector pos = 2;

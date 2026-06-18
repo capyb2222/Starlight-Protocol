@@ -52,13 +52,3 @@ message PacketHead {
 message Chunk {
   bytes chunk = 1;
 }
-
-// AccountType and EnterReason are defined in define.proto (the canonical owner);
-// duplicating them here caused CS0101 in the generated namespace.
-enum QuestState {
-  QUEST_STATE_NONE = 0;
-  QUEST_STATE_UNSTARTED = 1;
-  QUEST_STATE_UNFINISHED = 2;
-  QUEST_STATE_FINISHED = 3;
-  QUEST_STATE_FAILED = 4;
-}
