@@ -17,18 +17,22 @@ message GroupLinkBundle {
   GroupLinkShowAreaState show_area_state = 13;
 }
 
+// CmdId: 28169
 message GroupLinkAllNotify {
   repeated GroupLinkBundle bundle_list = 10;
 }
 
+// CmdId: 29080
 message GroupLinkChangeNotify {
   GroupLinkBundle bundle = 1;
 }
 
+// CmdId: 21713
 message GroupLinkMarkUpdateNotify {
   GroupLinkBundle bundle = 9;
 }
 
+// CmdId: 6850
 message GroupLinkDeleteNotify {
   uint32 bundle_id = 2;
 }

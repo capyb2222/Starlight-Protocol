@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 20975
 message WorldPlayerRTTNotify {
   repeated PlayerRTTInfo player_rtt_list = 15;
 }
@@ -26,14 +27,17 @@ message SegmentCRCInfo {
   uint32 GENIJCGJLBB = 6;
 }
 
+// CmdId: 29324
 message UnionCmdNotify {
   repeated UnionCmd cmd_list = 12;
 }
 
+// CmdId: 9120
 message CheckSegmentCRCNotify {
   repeated SegmentInfo info_list = 11;
 }
 
+// CmdId: 7513
 message GetOnlinePlayerInfoReq {
   bool is_online_id = 1;
   oneof player_id {
@@ -44,19 +48,23 @@ message GetOnlinePlayerInfoReq {
   }
 }
 
+// CmdId: 1622
 message ServerTimeNotify {
   uint64 server_time = 1;
 }
 
+// CmdId: 2286
 message CheckSegmentCRCReq {
   repeated SegmentCRCInfo info_list = 10;
 }
 
+// CmdId: 24910
 message ClientReportNotify {
   string report_value = 4;
   string report_type = 14;
 }
 
+// CmdId: 23874
 message GetOnlinePlayerInfoRsp {
   OnlinePlayerInfo target_player_info = 2;
   int32 retcode = 10;
@@ -64,10 +72,12 @@ message GetOnlinePlayerInfoRsp {
   uint32 param = 8;
 }
 
+// CmdId: 4467
 message ClientReconnectNotify {
   ClientReconnectReason reason = 7;
 }
 
+// CmdId: 26395
 message PingRsp {
   uint32 seq = 1;
   int32 retcode = 10;
@@ -79,6 +89,7 @@ message UnionCmd {
   uint32 message_id = 1;
 }
 
+// CmdId: 2151
 message PingReq {
   bytes KHMBHIKDDBH = 1;
   bytes GAGLGOMNGAF = 11;
@@ -95,14 +106,17 @@ message PlayerRTTInfo {
   uint32 rtt = 12;
 }
 
+// CmdId: 28338
 message GetOnlinePlayerListReq {
 }
 
+// CmdId: 20976
 message ShowMessageNotify {
   repeated MsgParam params = 10;
   SvrMsgId msg_id = 5;
 }
 
+// CmdId: 7097
 message UpdateRedPointNotify {
   repeated RedPointData red_point_list = 13;
 }
@@ -113,17 +127,20 @@ message SegmentInfo {
   uint32 offset = 10;
 }
 
+// CmdId: 9726
 message EchoNotify {
   string content = 4;
   uint32 seq_id = 3;
 }
 
+// CmdId: 23001
 message GetOnlinePlayerListRsp {
   repeated OnlinePlayerInfo player_info_list = 10;
   int32 retcode = 15;
   uint32 param = 8;
 }
 
+// CmdId: 21311
 message GmTalkRsp {
   string msg = 2;
   string retmsg = 4;

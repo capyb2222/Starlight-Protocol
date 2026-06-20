@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 23617
 message GetBlossomBriefInfoListRsp {
   repeated BlossomBriefInfo brief_info_list = 7;
   int32 retcode = 12;
@@ -25,27 +26,33 @@ message BlossomBriefInfo {
   bool is_guide_opened = 13;
 }
 
+// CmdId: 28219
 message OpenBlossomCircleCampGuideNotify {
   repeated uint32 circle_camp_id_list = 13;
   uint32 refresh_id = 6;
 }
 
+// CmdId: 531
 message WorldOwnerBlossomBriefInfoNotify {
   repeated BlossomBriefInfo brief_info_list = 3;
 }
 
+// CmdId: 2859
 message WorldOwnerBlossomScheduleInfoNotify {
   BlossomScheduleInfo schedule_info = 2;
 }
 
+// CmdId: 8302
 message BlossomBriefInfoNotify {
   repeated BlossomBriefInfo brief_info_list = 10;
 }
 
+// CmdId: 21044
 message GetBlossomBriefInfoListReq {
   repeated uint32 city_id_list = 14;
 }
 
+// CmdId: 22896
 message BlossomChestCreateNotify {
   uint32 refresh_id = 3;
   uint32 circle_camp_id = 5;

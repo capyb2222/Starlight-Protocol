@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 28466
 message QuestDelNotify {
   uint32 quest_id = 10;
 }
@@ -16,12 +17,14 @@ message QuestVarOp {
   uint32 index = 3;
 }
 
+// CmdId: 28762
 message GetBargainDataRsp {
   BargainSnapshot snapshot = 12;
   int32 retcode = 3;
   uint32 bargain_id = 5;
 }
 
+// CmdId: 24314
 message SubmitInferenceWordRsp {
   int32 retcode = 7;
   uint32 word_id = 13;
@@ -29,18 +32,21 @@ message SubmitInferenceWordRsp {
   uint32 page_id = 1;
 }
 
+// CmdId: 28783
 message InterpretInferenceWordRsp {
   uint32 word_id = 6;
   uint32 page_id = 12;
   int32 retcode = 11;
 }
 
+// CmdId: 617
 message QuestRenameAvatarReq {
   string avatar_name = 9;
   bool is_check = 11;
   uint32 rename_id = 12;
 }
 
+// CmdId: 24476
 message QuestTransmitReq {
   uint32 quest_id = 1;
   uint32 point_id = 14;
@@ -48,9 +54,11 @@ message QuestTransmitReq {
   bool NEDFLJJOFEM = 7;
 }
 
+// CmdId: 21966
 message PersonalLineAllDataReq {
 }
 
+// CmdId: 26679
 message QuestUpdateQuestVarReq {
   repeated QuestVarOp quest_var_op_list = 8;
   uint32 parent_quest_var_seq = 9;
@@ -58,23 +66,27 @@ message QuestUpdateQuestVarReq {
   uint32 quest_id = 3;
 }
 
+// CmdId: 23681
 message GetAllActivatedBargainDataRsp {
   repeated BargainSnapshot snapshot_list = 1;
   int32 retcode = 8;
 }
 
+// CmdId: 2873
 message GetParentQuestVideoKeyRsp {
   uint64 video_key = 6;
   int32 retcode = 15;
   uint32 parent_quest_id = 13;
 }
 
+// CmdId: 29619
 message QuestUpdateQuestVarNotify {
   repeated int32 quest_var = 10;
   uint32 parent_quest_id = 1;
   uint32 parent_quest_var_seq = 4;
 }
 
+// CmdId: 21050
 message UnlockPersonalLineRsp {
   int32 retcode = 12;
   uint32 personal_line_id = 10;
@@ -84,10 +96,12 @@ message UnlockPersonalLineRsp {
   }
 }
 
+// CmdId: 8265
 message GetQuestLackingResourceReq {
   uint32 quest_id = 5;
 }
 
+// CmdId: 5541
 message QuestUpdateQuestVarRsp {
   uint32 quest_id = 7;
   uint32 parent_quest_var_seq = 10;
@@ -95,25 +109,30 @@ message QuestUpdateQuestVarRsp {
   int32 retcode = 11;
 }
 
+// CmdId: 1687
 message RedeemLegendaryKeyReq {
 }
 
+// CmdId: 1839
 message NpcTalkStateNotify {
   bool is_ban = 1;
 }
 
+// CmdId: 6446
 message QuestTransmitRsp {
   uint32 quest_id = 14;
   uint32 point_id = 13;
   int32 retcode = 12;
 }
 
+// CmdId: 4242
 message AssociateInferenceWordReq {
   uint32 associate_word_id = 13;
   uint32 page_id = 4;
   uint32 base_word_id = 8;
 }
 
+// CmdId: 27987
 message AddQuestContentProgressReq {
   uint32 add_progress = 3;
   uint32 param = 5;
@@ -126,20 +145,24 @@ message ParentQuestRandomInfo {
   uint32 template_id = 9;
 }
 
+// CmdId: 672
 message QuestListUpdateNotify {
   repeated Quest quest_list = 7;
 }
 
+// CmdId: 5895
 message RedeemLegendaryKeyRsp {
   int32 retcode = 15;
   uint32 legendary_key_count = 7;
 }
 
+// CmdId: 27699
 message InterpretInferenceWordReq {
   uint32 word_id = 11;
   uint32 page_id = 10;
 }
 
+// CmdId: 22154
 message AssociateInferenceWordRsp {
   uint32 base_word_id = 9;
   uint32 associate_word_id = 12;
@@ -147,27 +170,32 @@ message AssociateInferenceWordRsp {
   int32 retcode = 7;
 }
 
+// CmdId: 8046
 message ParentQuestInferenceDataNotify {
   repeated InferencePageInfo inference_page_list = 8;
   uint32 parent_quest_id = 9;
   bool EPLOAHJCIPD = 2;
 }
 
+// CmdId: 23417
 message FinishedParentQuestUpdateNotify {
   repeated ParentQuest parent_quest_list = 7;
 }
 
+// CmdId: 7176
 message GetQuestLackingResourceRsp {
   _LackingResourceInfo _lacking_resource_info = 9;
   int32 retcode = 14;
   uint32 quest_id = 5;
 }
 
+// CmdId: 560
 message BargainStartNotify {
   BargainSnapshot snapshot = 2;
   uint32 bargain_id = 13;
 }
 
+// CmdId: 22625
 message BargainTerminateNotify {
   uint32 bargain_id = 6;
 }
@@ -187,11 +215,13 @@ message ChildQuest {
   uint32 state = 14;
 }
 
+// CmdId: 6244
 message QuestUpdateQuestTimeVarNotify {
   map<uint32, uint32> time_var_map = 12;
   uint32 parent_quest_id = 9;
 }
 
+// CmdId: 3509
 message GetAllActivatedBargainDataReq {
 }
 
@@ -207,6 +237,7 @@ message BargainSnapshot {
   uint32 bargain_id = 6;
 }
 
+// CmdId: 24328
 message QuestDestroyEntityRsp {
   int32 retcode = 10;
   uint32 scene_id = 14;
@@ -214,6 +245,7 @@ message QuestDestroyEntityRsp {
   uint32 entity_id = 8;
 }
 
+// CmdId: 1149
 message AddQuestContentProgressRsp {
   uint32 content_type = 9;
   int32 retcode = 6;
@@ -257,6 +289,7 @@ message LockedPersonallineData {
   }
 }
 
+// CmdId: 23532
 message QuestRenameAvatarRsp {
   string avatar_name = 3;
   RenameCooldownInfo cooldown_info = 7;
@@ -265,20 +298,24 @@ message QuestRenameAvatarRsp {
   int32 retcode = 15;
 }
 
+// CmdId: 21585
 message QuestDestroyEntityReq {
   uint32 quest_id = 7;
   uint32 entity_id = 8;
   uint32 scene_id = 14;
 }
 
+// CmdId: 29556
 message FinishedParentQuestNotify {
   repeated ParentQuest parent_quest_list = 11;
 }
 
+// CmdId: 6658
 message CancelFinishParentQuestNotify {
   uint32 parent_quest_id = 8;
 }
 
+// CmdId: 5176
 message PersonalLineAllDataRsp {
   repeated LockedPersonallineData locked_personal_line_list = 9;
   repeated uint32 BAFJIOPLFEK = 7;
@@ -289,12 +326,14 @@ message PersonalLineAllDataRsp {
   int32 retcode = 11;
 }
 
+// CmdId: 27796
 message QuestDestroyNpcRsp {
   int32 retcode = 1;
   uint32 npc_id = 11;
   uint32 parent_quest_id = 5;
 }
 
+// CmdId: 7219
 message ChapterStateNotify {
   message NeedPlayerLevel {
     uint32 config_need_player_level = 11;
@@ -312,10 +351,12 @@ message ChapterStateNotify {
   uint32 chapter_id = 7;
 }
 
+// CmdId: 27881
 message QuestGlobalVarNotify {
   repeated QuestGlobalVar var_list = 11;
 }
 
+// CmdId: 10
 message QuestCreateEntityRsp {
   CreateEntityInfo entity = 11;
   uint32 quest_id = 15;
@@ -325,19 +366,23 @@ message QuestCreateEntityRsp {
   bool is_rewind = 8;
 }
 
+// CmdId: 2438
 message UnlockPersonalLineReq {
   uint32 personal_line_id = 2;
 }
 
+// CmdId: 24721
 message BargainOfferPriceReq {
   uint32 price = 1;
   uint32 bargain_id = 6;
 }
 
+// CmdId: 202
 message QuestListNotify {
   repeated Quest quest_list = 3;
 }
 
+// CmdId: 3820
 message GetBargainDataReq {
   uint32 bargain_id = 9;
 }
@@ -347,11 +392,13 @@ message InferencePageInfo {
   uint32 page_id = 3;
 }
 
+// CmdId: 21255
 message QuestDestroyNpcReq {
   uint32 npc_id = 1;
   uint32 parent_quest_id = 4;
 }
 
+// CmdId: 22004
 message BargainOfferPriceRsp {
   uint32 result_param = 5;
   int32 cur_mood = 6;
@@ -359,16 +406,19 @@ message BargainOfferPriceRsp {
   BargainResultType bargain_result = 12;
 }
 
+// CmdId: 3630
 message SubmitInferenceWordReq {
   uint32 page_id = 15;
   uint32 word_id = 8;
 }
 
+// CmdId: 20560
 message ServerCondMeetQuestListUpdateNotify {
   repeated uint32 add_quest_id_list = 1;
   repeated uint32 del_quest_id_list = 15;
 }
 
+// CmdId: 418
 message QuestCreateEntityReq {
   CreateEntityInfo entity = 14;
   uint32 parent_quest_id = 6;
@@ -376,6 +426,7 @@ message QuestCreateEntityReq {
   uint32 quest_id = 1;
 }
 
+// CmdId: 21775
 message QuestProgressUpdateNotify {
   repeated uint32 finish_progress_list = 11;
   repeated uint32 fail_progress_list = 7;

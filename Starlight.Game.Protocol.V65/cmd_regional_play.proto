@@ -9,10 +9,12 @@ message DeathZoneInfo {
   uint32 id = 11;
 }
 
+// CmdId: 4550
 message PlayerDeathZoneNotify {
   uint32 cur_death_zone_id = 9;
 }
 
+// CmdId: 26929
 message DeathZoneInfoNotify {
   repeated DeathZoneInfo death_zone_info_list = 10;
 }
@@ -24,6 +26,7 @@ message RegionalPlayVar {
   uint32 type = 7;
 }
 
+// CmdId: 25348
 message RegionalPlayInfoNotify {
   repeated RegionalPlayVar var_list = 12;
   string play_name = 15;

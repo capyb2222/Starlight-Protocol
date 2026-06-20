@@ -6,16 +6,19 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 4810
 message MaterialHintRsp {
   string client_params = 9;
   int32 retcode = 13;
 }
 
+// CmdId: 4409
 message TakeInvestigationRewardRsp {
   uint32 id = 4;
   int32 retcode = 6;
 }
 
+// CmdId: 8033
 message PlayerInvestigationTargetNotify {
   repeated InvestigationTarget investigation_target_list = 13;
 }
@@ -47,31 +50,37 @@ message InvestigationMonster {
   uint32 city_id = 14;
 }
 
+// CmdId: 20718
 message GetInvestigationMonsterReq {
   repeated uint32 city_id_list = 11;
   bool is_for_mark = 14;
 }
 
+// CmdId: 9796
 message InvestigationMonsterUpdateNotify {
   InvestigationMonster investigation_monster = 3;
   bool KMAFLMDPAPB = 2;
 }
 
+// CmdId: 8754
 message TakeInvestigationTargetRewardRsp {
   uint32 quest_id = 13;
   int32 retcode = 11;
 }
 
+// CmdId: 8011
 message PlayerInvestigationNotify {
   repeated Investigation investigation_list = 12;
 }
 
+// CmdId: 370
 message GetInvestigationMonsterRsp {
   repeated InvestigationMonster monster_list = 5;
   int32 retcode = 13;
   bool is_for_mark = 12;
 }
 
+// CmdId: 2945
 message PlayerInvestigationAllInfoNotify {
   repeated Investigation investigation_list = 14;
   repeated InvestigationTarget investigation_target_list = 2;
@@ -91,16 +100,19 @@ message Investigation {
   uint32 id = 9;
 }
 
+// CmdId: 7472
 message MarkTargetInvestigationMonsterNotify {
   InvestigationMonsterConfig CFKNMHCOFIL = 10;
   repeated InvestigationMonsterConfig config_list = 13;
   uint32 investigation_monster_id = 3;
 }
 
+// CmdId: 28830
 message TakeInvestigationTargetRewardReq {
   uint32 quest_id = 13;
 }
 
+// CmdId: 5155
 message TakeInvestigationRewardReq {
   uint32 id = 15;
 }

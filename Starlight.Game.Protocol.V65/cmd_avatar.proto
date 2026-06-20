@@ -6,30 +6,36 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 23205
 message AvatarExpeditionCallBackRsp {
   map<uint64, AvatarExpeditionInfo> expedition_info_map = 6;
   int32 retcode = 3;
 }
 
+// CmdId: 1913
 message AvatarWearFlycloakReq {
   repeated uint64 avatar_guid_list = 11;
   uint32 flycloak_id = 13;
 }
 
+// CmdId: 22539
 message ChangeMpTeamAvatarRsp {
   repeated uint64 avatar_guid_list = 10;
   uint64 cur_avatar_guid = 11;
   int32 retcode = 7;
 }
 
+// CmdId: 21545
 message AvatarGainCostumeNotify {
   uint32 costume_id = 8;
 }
 
+// CmdId: 28522
 message AvatarExpeditionCallBackReq {
   repeated uint64 avatar_guid = 8;
 }
 
+// CmdId: 8934
 message AvatarTeamAllDataNotify {
   map<uint32, AvatarTeam> avatar_team_map = 9;
   repeated uint32 backup_avatar_team_order_list = 10;
@@ -37,11 +43,13 @@ message AvatarTeamAllDataNotify {
   uint32 cur_avatar_team_id = 5;
 }
 
+// CmdId: 9842
 message AvatarAddNotify {
   AvatarInfo avatar = 12;
   bool is_in_team = 3;
 }
 
+// CmdId: 21326
 message AvatarExpeditionStartRsp {
   repeated int32 DGMDFFIGFPM = 8;
   repeated _AvatarExpeditionBasicInfo _expedition_basic_info_list = 13;
@@ -49,22 +57,26 @@ message AvatarExpeditionStartRsp {
   int32 retcode = 5;
 }
 
+// CmdId: 25575
 message AvatarChangeElementTypeReq {
   uint32 area_id = 1;
   uint32 scene_id = 11;
 }
 
+// CmdId: 1511
 message AvatarDieAnimationEndRsp {
   int32 retcode = 3;
   uint32 skill_id = 10;
   uint64 die_guid = 2;
 }
 
+// CmdId: 21427
 message ChooseCurAvatarTeamRsp {
   uint32 cur_team_id = 14;
   int32 retcode = 5;
 }
 
+// CmdId: 25875
 message AddBackupAvatarTeamReq {
 }
 
@@ -74,30 +86,36 @@ message AddNoGachaAvatarCardTransferItem {
   uint32 item_id = 9;
 }
 
+// CmdId: 7923
 message AvatarTeamUpdateNotify {
   repeated uint64 temp_avatar_guid_list = 10;
   map<uint32, AvatarTeam> avatar_team_map = 3;
 }
 
+// CmdId: 26744
 message ChooseCurAvatarTeamReq {
   uint32 team_id = 5;
 }
 
+// CmdId: 7961
 message FocusAvatarReq {
   uint64 avatar_guid = 11;
   bool is_focus = 5;
 }
 
+// CmdId: 26989
 message AvatarGainFlycloakNotify {
   uint32 flycloak_id = 1;
 }
 
+// CmdId: 27244
 message AvatarDieAnimationEndReq {
   Vector reborn_pos = 5;
   uint64 die_guid = 3;
   uint32 skill_id = 7;
 }
 
+// CmdId: 27150
 message AvatarFetterLevelRewardRsp {
   repeated uint32 _reward_id_list = 13;
   uint32 reward_id = 9;
@@ -106,9 +124,11 @@ message AvatarFetterLevelRewardRsp {
   uint32 fetter_level = 6;
 }
 
+// CmdId: 26
 message AvatarExpeditionAllDataReq {
 }
 
+// CmdId: 27016
 message DelBackupAvatarTeamReq {
   uint32 backup_avatar_team_id = 3;
 }
@@ -118,11 +138,13 @@ message AvatarRenameInfo {
   uint32 avatar_id = 14;
 }
 
+// CmdId: 23909
 message AvatarUpgradeReq {
   repeated ItemParam item_param_list = 12;
   uint64 avatar_guid = 5;
 }
 
+// CmdId: 5793
 message AvatarPromoteGetRewardRsp {
   uint32 promote_level = 13;
   uint64 avatar_guid = 9;
@@ -130,6 +152,7 @@ message AvatarPromoteGetRewardRsp {
   uint32 reward_id = 3;
 }
 
+// CmdId: 27107
 message AddNoGachaAvatarCardNotify {
   repeated AddNoGachaAvatarCardTransferItem transfer_item_list = 6;
   uint32 reason = 8;
@@ -140,17 +163,20 @@ message AddNoGachaAvatarCardNotify {
   bool is_transfer_to_item = 3;
 }
 
+// CmdId: 20623
 message ChangeAvatarRsp {
   uint64 cur_guid = 10;
   uint32 skill_id = 9;
   int32 retcode = 6;
 }
 
+// CmdId: 21351
 message SceneTeamUpdateNotify {
   repeated SceneTeamAvatar scene_team_avatar_list = 15;
   bool is_in_mp = 14;
 }
 
+// CmdId: 6489
 message AvatarExpeditionAllDataRsp {
   map<uint64, AvatarExpeditionInfo> expedition_info_map = 1;
   repeated uint32 open_expedition_list = 13;
@@ -158,6 +184,7 @@ message AvatarExpeditionAllDataRsp {
   uint32 expedition_count_limit = 8;
 }
 
+// CmdId: 1801
 message ChangeAvatarReq {
   Vector move_pos = 14;
   bool GEEBBKMECKH = 7;
@@ -166,16 +193,19 @@ message ChangeAvatarReq {
   uint64 guid = 6;
 }
 
+// CmdId: 27747
 message AvatarFetterLevelRewardReq {
   uint32 fetter_level = 8;
   uint64 avatar_guid = 9;
 }
 
+// CmdId: 4255
 message AvatarPromoteGetRewardReq {
   uint64 avatar_guid = 4;
   uint32 promote_level = 13;
 }
 
+// CmdId: 7301
 message AvatarChangeCostumeNotify {
   SceneEntityInfo entity_info = 7;
   AvatarChangeCostumeReason avatar_change_costume_reason = 15;
@@ -187,70 +217,84 @@ message AvatarSatiationData {
   float finish_time = 7;
 }
 
+// CmdId: 27858
 message ChangeMpTeamAvatarReq {
   repeated uint64 avatar_guid_list = 2;
   uint64 cur_avatar_guid = 11;
 }
 
+// CmdId: 5523
 message AvatarExpeditionGetRewardReq {
   bool _is_claim_all = 11;
   uint64 avatar_guid = 3;
 }
 
+// CmdId: 24660
 message RefreshBackgroundAvatarReq {
 }
 
+// CmdId: 3765
 message AvatarChangeCostumeRsp {
   uint64 avatar_guid = 7;
   uint32 costume_id = 11;
   int32 retcode = 3;
 }
 
+// CmdId: 23495
 message ItemRenameAvatarReq {
   string avatar_name = 5;
   uint32 rename_id = 2;
 }
 
+// CmdId: 22087
 message AvatarRenameInfoNotify {
   repeated AvatarRenameInfo avatar_rename_list = 7;
 }
 
+// CmdId: 99
 message ChangeTeamNameReq {
   string team_name = 3;
   int32 team_id = 7;
 }
 
+// CmdId: 29575
 message AvatarChangeCostumeReq {
   uint64 avatar_guid = 5;
   uint32 costume_id = 14;
 }
 
+// CmdId: 20998
 message FocusAvatarRsp {
   bool is_focus = 9;
   int32 retcode = 15;
   uint64 avatar_guid = 14;
 }
 
+// CmdId: 23365
 message AvatarPromoteRsp {
   int32 retcode = 2;
   uint64 guid = 14;
 }
 
+// CmdId: 29477
 message SetUpAvatarTeamReq {
   repeated uint64 avatar_team_guid_list = 9;
-  uint64 cur_avatar_guid = 5;
-  uint32 team_id = 13;
+  uint64 cur_avatar_guid = 5 [mask = "(value + 41090) ^ 1583"];
+  uint32 team_id = 13 [mask = "(value + 19529) ^ 63709"];
 }
 
+// CmdId: 26355
 message AvatarExpeditionStartReq {
   repeated _AvatarExpeditionBasicInfo _basic_info_list = 14;
 }
 
+// CmdId: 27280
 message AvatarFlycloakChangeNotify {
   repeated uint64 avatar_guid_list = 7;
   uint32 flycloak_id = 2;
 }
 
+// CmdId: 23684
 message ItemRenameAvatarRsp {
   RenameCooldownInfo cooldown_info = 4;
   uint32 rename_id = 7;
@@ -258,6 +302,7 @@ message ItemRenameAvatarRsp {
   uint32 cd_time = 8;
 }
 
+// CmdId: 26997
 message AvatarDataNotify {
   repeated uint32 owned_costume_list = 15;
   repeated uint64 temp_avatar_guid_list = 4;
@@ -271,6 +316,7 @@ message AvatarDataNotify {
   uint32 cur_avatar_team_id = 11;
 }
 
+// CmdId: 5740
 message AvatarUpgradeRsp {
   uint32 cur_level = 10;
   uint32 old_level = 8;
@@ -278,51 +324,61 @@ message AvatarUpgradeRsp {
   uint64 avatar_guid = 11;
 }
 
+// CmdId: 23611
 message SetUpAvatarTeamRsp {
   repeated uint64 avatar_team_guid_list = 8;
-  int32 retcode = 10;
-  uint32 team_id = 3;
-  uint64 cur_avatar_guid = 15;
+  int32 retcode = 10 [mask = "(value - 51228) ^ 9379"];
+  uint32 team_id = 3 [mask = "(value - 65504) ^ 27354"];
+  uint64 cur_avatar_guid = 15 [mask = "(value + 3667) ^ 14049"];
 }
 
+// CmdId: 24095
 message MirrorAvatarDataUpdateNotify {
   repeated AvatarInfo avatar_list = 9;
 }
 
+// CmdId: 22902
 message AvatarChangeAnimHashReq {
   uint32 anim_hash = 2;
   uint64 avatar_guid = 13;
 }
 
+// CmdId: 4496
 message DelBackupAvatarTeamRsp {
   int32 retcode = 3;
   uint32 backup_avatar_team_id = 10;
 }
 
+// CmdId: 1161
 message AvatarChangeAnimHashRsp {
   uint64 avatar_guid = 11;
   int32 retcode = 12;
   uint32 anim_hash = 1;
 }
 
+// CmdId: 27942
 message AvatarDelNotify {
   repeated uint64 avatar_guid_list = 12;
 }
 
+// CmdId: 27348
 message AvatarSatiationDataNotify {
   repeated AvatarSatiationData satiation_data_list = 4;
 }
 
+// CmdId: 24026
 message RefreshBackgroundAvatarRsp {
   map<uint64, uint32> hp_full_time_map = 11;
   int32 retcode = 5;
 }
 
+// CmdId: 22261
 message AvatarEquipAffixStartNotify {
   AvatarEquipAffixInfo equip_affix_info = 13;
   uint64 avatar_guid = 12;
 }
 
+// CmdId: 7264
 message AvatarExpeditionGetRewardRsp {
   repeated _AvatarExpeditionRewardInfo _expedition_reward_list = 13;
   map<uint64, AvatarExpeditionInfo> expedition_info_map = 15;
@@ -330,48 +386,58 @@ message AvatarExpeditionGetRewardRsp {
   int32 retcode = 14;
 }
 
+// CmdId: 29057
 message SpringUseReq {
   uint64 guid = 8;
 }
 
+// CmdId: 9171
 message PersistentDungeonSwitchAvatarReq {
   repeated uint64 avatar_team_guid_list = 13;
   uint64 cur_avatar_guid = 2;
 }
 
+// CmdId: 5592
 message AvatarFetterDataNotify {
   map<uint64, AvatarFetterInfo> fetter_info_map = 1;
 }
 
+// CmdId: 27503
 message ChangeTeamNameRsp {
   string team_name = 13;
   int32 retcode = 5;
   int32 team_id = 8;
 }
 
+// CmdId: 6262
 message PersistentDungeonSwitchAvatarRsp {
   repeated uint64 avatar_team_guid_list = 4;
   uint64 cur_avatar_guid = 10;
   int32 retcode = 3;
 }
 
+// CmdId: 6392
 message SpringUseRsp {
   int32 retcode = 9;
   uint64 guid = 13;
 }
 
+// CmdId: 27011
 message AvatarExpeditionDataNotify {
   map<uint64, AvatarExpeditionInfo> expedition_info_map = 15;
 }
 
+// CmdId: 22140
 message AvatarPromoteReq {
   uint64 guid = 7;
 }
 
+// CmdId: 4416
 message AddBackupAvatarTeamRsp {
   int32 retcode = 1;
 }
 
+// CmdId: 7707
 message AvatarWearFlycloakRsp {
   repeated uint64 JNGFOOKNAEN = 11;
   repeated uint64 avatar_guid_list = 10;

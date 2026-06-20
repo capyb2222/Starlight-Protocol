@@ -13,10 +13,12 @@ message CodexTypeData {
   CodexType type = 4;
 }
 
+// CmdId: 2518
 message QueryCodexMonsterBeKilledNumReq {
   repeated uint32 codex_id_list = 4;
 }
 
+// CmdId: 6715
 message CodexDataUpdateNotify {
   bool MJIHHLCAEDG = 3;
   uint32 id = 1;
@@ -24,6 +26,7 @@ message CodexDataUpdateNotify {
   uint32 weapon_max_promote_level = 4;
 }
 
+// CmdId: 3322
 message ViewCodexRsp {
   repeated uint32 PPNNHEHGNLA = 13;
   repeated uint32 CHEMIAFLDFI = 7;
@@ -32,6 +35,7 @@ message ViewCodexRsp {
   int32 retcode = 11;
 }
 
+// CmdId: 24645
 message CodexDataFullNotify {
   repeated CodexTypeData type_data_list = 1;
   repeated uint32 recent_viewed_pushtips_list = 11;
@@ -39,15 +43,18 @@ message CodexDataFullNotify {
   uint32 last_read_pushtips_type_id = 14;
 }
 
+// CmdId: 28264
 message ViewCodexReq {
   repeated CodexTypeData type_data_list = 13;
 }
 
+// CmdId: 7681
 message SetCodexPushtipsReadReq {
   uint32 type_id = 8;
   uint32 codex_id = 15;
 }
 
+// CmdId: 8472
 message QueryCodexMonsterBeKilledNumRsp {
   repeated uint32 CJEDKPFKPMC = 10;
   repeated uint32 codex_id_list = 2;
@@ -55,6 +62,7 @@ message QueryCodexMonsterBeKilledNumRsp {
   int32 retcode = 6;
 }
 
+// CmdId: 27204
 message SetCodexPushtipsReadRsp {
   uint32 codex_id = 8;
   uint32 type_id = 10;

@@ -4,16 +4,19 @@ syntax = "proto3";
 
 option csharp_namespace = "Starlight.Game.Protocol";
 
+// CmdId: 27461
 message UgcPlayerAssembleBuffRsp {
   repeated uint32 buff_id_list = 13;
   int32 retcode = 3;
 }
 
+// CmdId: 7645
 message UgcTowerLevelUpNotify {
   uint32 level = 3;
   uint32 entity = 6;
 }
 
+// CmdId: 239
 message UgcDungeonOpStarredRoomRsp {
   uint32 room_id = 2;
   uint64 dungeon_guid = 1;
@@ -21,31 +24,37 @@ message UgcDungeonOpStarredRoomRsp {
   int32 retcode = 14;
 }
 
+// CmdId: 23551
 message UgcDungeonOpStarredRoomReq {
   bool is_add = 1;
   uint32 room_id = 3;
   uint64 dungeon_guid = 11;
 }
 
+// CmdId: 26906
 message UgcDungeonOpStarredDungeonReq {
   bool is_add = 1;
   uint64 dungeon_guid = 4;
 }
 
+// CmdId: 566
 message UgcDungeonScoreNotify {
   uint32 cur_score = 13;
 }
 
+// CmdId: 26771
 message UgcDungeonOpStarredDungeonRsp {
   int32 retcode = 12;
   bool is_add = 7;
   uint64 dungeon_guid = 6;
 }
 
+// CmdId: 25443
 message UgcDungeonSwitchRoomInviteResultNotify {
   bool is_succ = 15;
 }
 
+// CmdId: 1459
 message UgcDungeonSwitchRoomInviteReplyNotify {
   uint32 uid = 2;
   bool is_accept = 9;

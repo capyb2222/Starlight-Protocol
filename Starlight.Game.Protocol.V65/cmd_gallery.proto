@@ -40,6 +40,7 @@ message SceneGalleryBulletInfo {
   uint32 end_time = 4;
 }
 
+// CmdId: 21076
 message CoinCollectGallerySettleNotify {
   uint32 level_id = 3;
   bool is_new_record = 14;
@@ -89,11 +90,13 @@ message SceneGalleryTreasureSeelieInfo {
   uint32 progress = 3;
 }
 
+// CmdId: 23153
 message GalleryFallScoreNotify {
   map<uint32, FallPlayerBrief> uid_brief_map = 12;
   uint32 gallery_id = 15;
 }
 
+// CmdId: 3315
 message GalleryBrokenFloorFallNotify {
   uint32 fall_count = 11;
   uint32 gallery_id = 5;
@@ -128,6 +131,7 @@ message SceneGalleryIrodoriMasterInfo {
   uint32 level_id = 7;
 }
 
+// CmdId: 3985
 message WindFieldGalleryInfoNotify {
   uint32 EPAEGLAIEHD = 9;
   uint32 PAAOGIFNKIL = 12;
@@ -182,6 +186,7 @@ message SceneGalleryInstableSprayBuffInfo {
   uint64 AGBMIPOBLJO = 15;
 }
 
+// CmdId: 27077
 message GetAllSceneGalleryInfoRsp {
   repeated SceneGalleryInfo gallery_info_list = 2;
   int32 retcode = 9;
@@ -213,6 +218,7 @@ message BuoyantCombatGallerySettleInfo {
   uint32 gallery_level = 1;
 }
 
+// CmdId: 28587
 message GalleryBounceConjuringHitNotify {
   uint32 add_score = 14;
   bool is_perfect = 13;
@@ -228,6 +234,7 @@ message FallSettleInfo {
   uint32 remain_time = 2;
 }
 
+// CmdId: 27328
 message InterruptGalleryRsp {
   int32 retcode = 13;
   uint32 gallery_id = 14;
@@ -249,11 +256,13 @@ message LuminanceStoneChallengeGallerySettleInfo {
   uint32 kill_monster_count = 6;
 }
 
+// CmdId: 20996
 message GalleryStopNotify {
   uint32 gallery_id = 1;
   GalleryStopReason _stop_reason = 3;
 }
 
+// CmdId: 3850
 message SorushTrialHitmanGallerySettleNotify {
   uint32 hit_count = 10;
   bool is_success = 8;
@@ -264,11 +273,13 @@ message SceneGalleryLanV3BoatMultiInfo {
   repeated LanV3BoatMultiPlayerData player_data = 10;
 }
 
+// CmdId: 24612
 message GalleryCrystalLinkKillMonsterNotify {
   uint32 gallery_id = 14;
   uint32 score = 6;
 }
 
+// CmdId: 1676
 message FungusFighterTrainingInfoNotify {
   uint32 buff_id = 14;
   uint32 PMJAJKLEFII = 15;
@@ -286,10 +297,12 @@ message SceneGallerySummerTimeV2BoatInfo {
   uint32 param3 = 7;
 }
 
+// CmdId: 7312
 message SceneGalleryInfoNotify {
   SceneGalleryInfo gallery_info = 5;
 }
 
+// CmdId: 8943
 message GallerySumoKillMonsterNotify {
   uint32 kill_normal_mosnter_num = 13;
   uint32 kill_elite_monster_num = 10;
@@ -297,6 +310,7 @@ message GallerySumoKillMonsterNotify {
   uint32 score = 12;
 }
 
+// CmdId: 4049
 message GalleryBulletHitNotify {
   uint32 gallery_id = 11;
   uint32 hit_count = 9;
@@ -310,6 +324,7 @@ message SceneGalleryEffigyChallengeV2Info {
   uint32 CLBICJENFEK = 12;
 }
 
+// CmdId: 1003
 message WindFieldGalleryChallengeInfoNotify {
   uint32 NOPJCNCBHGK = 7;
   uint32 BNHGOGPNKIM = 3;
@@ -329,6 +344,7 @@ message SceneGalleryHomeBalloonInfo {
   uint32 score = 4;
 }
 
+// CmdId: 29485
 message GalleryFallCatchNotify {
   map<uint32, uint32> ball_catch_count_map = 5;
   bool is_ground = 8;
@@ -351,6 +367,7 @@ message SceneGalleryFlowerInfo {
   uint32 end_time = 1;
 }
 
+// CmdId: 5717
 message GalleryFlowerCatchNotify {
   uint32 gallery_id = 5;
   uint32 add_score = 15;
@@ -378,6 +395,7 @@ message BalloonGallerySettleInfo {
   uint32 score = 2;
 }
 
+// CmdId: 7089
 message GalleryIslandPartyDownHillInfoNotify {
   uint32 total_kill_monster_count = 1;
   uint32 gallery_id = 6;
@@ -391,6 +409,7 @@ message SceneGalleryMuqadasPotionInfo {
   uint32 capture_weakness_count = 6;
 }
 
+// CmdId: 955
 message IslandPartySailInfoNotify {
   uint32 kill_monster_count = 2;
   IslandPartySailStage stage = 14;
@@ -398,6 +417,7 @@ message IslandPartySailInfoNotify {
   uint32 progress = 9;
 }
 
+// CmdId: 26735
 message GalleryCrystalLinkBuffInfoNotify {
   uint32 buff_id = 12;
   uint32 gallery_id = 8;
@@ -426,6 +446,7 @@ message FallPlayerInfo {
   uint32 uid = 1;
 }
 
+// CmdId: 24227
 message SorushTrialPhotoMatchGallerySettleNotify {
   bool is_success = 14;
   uint32 gallery_id = 13;
@@ -441,6 +462,7 @@ message SceneGalleryFallInfo {
   uint32 end_time = 1;
 }
 
+// CmdId: 4467
 message GalleryWillStartCountdownNotify {
   uint32 end_time = 6;
   bool is_end = 13;
@@ -448,6 +470,7 @@ message GalleryWillStartCountdownNotify {
   uint32 gallery_id = 7;
 }
 
+// CmdId: 22828
 message InterruptGalleryReq {
   bool JMEJCAPILAL = 2;
   uint32 gallery_id = 5;
@@ -493,6 +516,7 @@ message SceneGalleryCharAmusementInfo {
   bool is_last_level = 13;
 }
 
+// CmdId: 23581
 message InstableSprayGalleryInfoNotify {
   uint32 score = 10;
 }
@@ -584,6 +608,7 @@ message SceneGalleryInfo {
   }
 }
 
+// CmdId: 2940
 message GetAllSceneGalleryInfoReq {
 }
 
@@ -615,6 +640,7 @@ message SceneGallerySalvagePreventInfo {
   uint32 monster_count = 8;
 }
 
+// CmdId: 5686
 message GalleryBalloonShootNotify {
   uint64 combo_disable_time = 3;
   uint32 combo = 7;
@@ -628,6 +654,7 @@ message SceneGalleryFungusFighterCaptureInfo {
   bool is_hide_progress = 7;
 }
 
+// CmdId: 24781
 message GalleryStartNotify {
   uint32 end_time = 5;
   uint32 player_count = 9;
@@ -640,6 +667,7 @@ message GalleryStartNotify {
   }
 }
 
+// CmdId: 8105
 message GalleryBalloonScoreNotify {
   map<uint32, uint32> uid_score_map = 8;
   uint32 gallery_id = 2;
@@ -653,11 +681,13 @@ message BalloonSettleInfo {
   uint32 max_combo = 15;
 }
 
+// CmdId: 25218
 message GalleryPreStartNotify {
   uint32 pre_start_end_time = 13;
   uint32 gallery_id = 11;
 }
 
+// CmdId: 6753
 message IslandPartyRaftInfoNotify {
   uint32 coin = 6;
   uint32 point_id = 1;

@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 23608
 message ScenePlayOwnerInviteNotify {
   bool is_remain_reward = 10;
   uint32 invite_cd = 15;
@@ -30,16 +31,19 @@ message ScenePlayBattleSettleRewardInfo {
   uint32 uid = 2;
 }
 
+// CmdId: 3586
 message ScenePlayBattleInfoNotify {
   ScenePlayBattleInfo battle_info = 1;
 }
 
+// CmdId: 27121
 message ScenePlayGuestReplyInviteRsp {
   int32 retcode = 13;
   bool is_agree = 10;
   uint32 play_id = 1;
 }
 
+// CmdId: 22106
 message ScenePlayBattleResultNotify {
   repeated ScenePlayBattleSettleRewardInfo settle_reward_info_list = 4;
   repeated ScenePlayBattleSettlePlayerInfo settle_player_info_list = 5;
@@ -56,11 +60,13 @@ message ScenePlayInfo {
   uint32 play_id = 5;
 }
 
+// CmdId: 20526
 message ScenePlayGuestReplyInviteReq {
   bool is_agree = 3;
   uint32 play_id = 11;
 }
 
+// CmdId: 28095
 message ScenePlayInviteResultNotify {
   bool is_all_argee = 15;
   uint32 play_id = 11;
@@ -77,6 +83,7 @@ message ScenePlayBattleSettlePlayerInfo {
   uint32 head_image = 2;
 }
 
+// CmdId: 2072
 message ScenePlayBattleUidOpNotify {
   repeated uint32 uid_list = 13;
   repeated uint32 param_list = 5;
@@ -90,6 +97,7 @@ message ScenePlayBattleUidOpNotify {
   uint32 play_id = 10;
 }
 
+// CmdId: 23286
 message ScenePlayOwnerCheckRsp {
   repeated uint32 param_list = 11;
   int32 retcode = 7;
@@ -98,32 +106,38 @@ message ScenePlayOwnerCheckRsp {
   uint32 wrong_uid = 1;
 }
 
+// CmdId: 24850
 message ScenePlayBattleInterruptNotify {
   uint32 play_id = 15;
   uint32 play_type = 6;
   uint32 interrupt_state = 14;
 }
 
+// CmdId: 6324
 message ScenePlayGuestReplyNotify {
   bool is_agree = 8;
   uint32 play_id = 1;
   uint32 guest_uid = 4;
 }
 
+// CmdId: 5048
 message ScenePlayOwnerStartInviteRsp {
   uint32 play_id = 4;
   int32 retcode = 15;
   bool is_skip_match = 1;
 }
 
+// CmdId: 2175
 message ScenePlayBattleInfoListNotify {
   repeated ScenePlayBattleInfo battle_info_list = 8;
 }
 
+// CmdId: 22005
 message ScenePlayOutofRegionNotify {
   uint32 play_id = 4;
 }
 
+// CmdId: 23517
 message ScenePlayInfoListNotify {
   repeated ScenePlayInfo play_info_list = 9;
 }

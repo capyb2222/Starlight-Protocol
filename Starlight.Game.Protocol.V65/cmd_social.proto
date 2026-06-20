@@ -6,30 +6,36 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 2518
 message PlayerSignatureNotify {
   string signature = 13;
 }
 
+// CmdId: 5436
 message AddFriendNotify {
   FriendBrief target_friend_brief = 12;
   uint32 target_uid = 5;
 }
 
+// CmdId: 25020
 message GetPlayerAskFriendListReq {
 }
 
+// CmdId: 3206
 message GetFriendShowAvatarInfoRsp {
   repeated ShowAvatarInfo show_avatar_info_list = 11;
   uint32 uid = 1;
   int32 retcode = 14;
 }
 
+// CmdId: 25851
 message UpdatePlayerShowAvatarListReq {
   repeated uint32 show_avatar_id_list = 1;
   bool is_show_avatar = 4;
   bool _is_show_constellation_num = 6;
 }
 
+// CmdId: 23747
 message GetRecentMpPlayerListReq {
 }
 
@@ -85,6 +91,7 @@ message SocialDetail {
   uint32 _ley_line_challenge_last_best_time = 38;
 }
 
+// CmdId: 7684
 message SetPlayerHeadImageReq {
   uint32 _profile_picture_id = 12;
 }
@@ -94,66 +101,80 @@ message ChatEmojiCollectionData {
   repeated uint32 emoji_id_list = 1;
 }
 
+// CmdId: 6053
 message GetFriendShowAvatarInfoReq {
   uint32 uid = 8;
 }
 
+// CmdId: 9176
 message GetRecentMpPlayerListRsp {
   repeated FriendBrief recent_mp_player_brief_list = 4;
   repeated uint32 _recent_beyond_player_uid_list = 10;
   int32 retcode = 3;
 }
 
+// CmdId: 8286
 message GetPlayerSocialDetailReq {
   uint32 uid = 15;
   uint32 param = 13;
 }
 
+// CmdId: 23026
 message AddBlacklistRsp {
   FriendBrief target_friend_brief = 10;
   int32 retcode = 2;
 }
 
+// CmdId: 7678
 message DeleteFriendNotify {
   uint32 target_uid = 15;
 }
 
+// CmdId: 8747
 message DealAddFriendRsp {
   int32 retcode = 5;
   uint32 target_uid = 1;
   DealAddFriendResultType deal_add_friend_result = 12;
 }
 
+// CmdId: 7439
 message SetPlayerSignatureReq {
   string signature = 14;
 }
 
+// CmdId: 6413
 message SetPlayerBirthdayReq {
   Birthday birthday = 11;
 }
 
+// CmdId: 716
 message AddBlacklistReq {
   uint32 target_uid = 4;
 }
 
+// CmdId: 25426
 message DealAddFriendReq {
   uint32 target_uid = 4;
   DealAddFriendResultType deal_add_friend_result = 14;
 }
 
+// CmdId: 8056
 message SetChatEmojiCollectionRsp {
   int32 retcode = 13;
 }
 
+// CmdId: 2465
 message GetAllUnlockNameCardRsp {
   repeated uint32 name_card_list = 4;
   int32 retcode = 14;
 }
 
+// CmdId: 20436
 message SetNameCardReq {
   uint32 name_card_id = 10;
 }
 
+// CmdId: 7983
 message SetFriendRemarkNameRsp {
   string remark_name = 2;
   bool is_clear_remark = 13;
@@ -161,36 +182,43 @@ message SetFriendRemarkNameRsp {
   uint32 uid = 8;
 }
 
+// CmdId: 1073
 message UnlockNameCardNotify {
   uint32 name_card_id = 7;
 }
 
+// CmdId: 22488
 message RemoveBlacklistRsp {
   uint32 target_uid = 15;
   int32 retcode = 8;
 }
 
+// CmdId: 2668
 message GetPlayerFriendListRsp {
   repeated FriendBrief friend_list = 2;
   repeated FriendBrief ask_friend_list = 4;
   int32 retcode = 15;
 }
 
+// CmdId: 4369
 message GetPlayerBlacklistRsp {
   repeated FriendBrief blacklist = 5;
   int32 retcode = 12;
 }
 
+// CmdId: 9181
 message GetPlayerAskFriendListRsp {
   repeated FriendBrief ask_friend_list = 14;
   int32 retcode = 3;
 }
 
+// CmdId: 25319
 message UpdatePlayerShowNameCardListRsp {
   repeated uint32 show_name_card_id_list = 9;
   int32 retcode = 15;
 }
 
+// CmdId: 25688
 message RemoveBlacklistReq {
   uint32 target_uid = 2;
 }
@@ -203,34 +231,41 @@ message SocialShowAvatarInfo {
   uint32 _avatar_element_type = 5;
 }
 
+// CmdId: 24138
 message AskAddFriendReq {
   uint32 target_uid = 14;
   uint32 source_id = 1;
 }
 
+// CmdId: 24700
 message GetChatEmojiCollectionRsp {
   ChatEmojiCollectionData chat_emoji_collection_data = 14;
   int32 retcode = 3;
 }
 
+// CmdId: 21010
 message UpdatePlayerShowNameCardListReq {
   repeated uint32 show_name_card_id_list = 1;
 }
 
+// CmdId: 23474
 message GetChatEmojiCollectionReq {
 }
 
+// CmdId: 23630
 message SetPlayerBirthdayRsp {
   Birthday birthday = 15;
   int32 retcode = 5;
 }
 
+// CmdId: 5175
 message AskAddFriendRsp {
   uint32 target_uid = 15;
   int32 retcode = 13;
   uint32 param = 5;
 }
 
+// CmdId: 26474
 message GetAllUnlockNameCardReq {
 }
 
@@ -265,42 +300,51 @@ message FriendBrief {
   uint32 avatar_id = 4;
 }
 
+// CmdId: 29583
 message GetPlayerFriendListReq {
 }
 
+// CmdId: 26814
 message PlayerSignatureAuditDataNotify {
   ContentAuditInfo info = 9;
 }
 
+// CmdId: 21874
 message GetFriendShowNameCardInfoRsp {
   repeated uint32 show_name_card_id_list = 2;
   int32 retcode = 1;
   uint32 uid = 8;
 }
 
+// CmdId: 7683
 message DeleteFriendRsp {
   uint32 target_uid = 13;
   int32 retcode = 11;
 }
 
+// CmdId: 6465
 message SetChatEmojiCollectionReq {
   ChatEmojiCollectionData chat_emoji_collection_data = 3;
 }
 
+// CmdId: 23884
 message GetPlayerBlacklistReq {
 }
 
+// CmdId: 20354
 message FriendInfoChangeNotify {
   string CAFGDLOOKOP = 11;
   string online_id = 4;
   uint32 uid = 15;
 }
 
+// CmdId: 335
 message SetNameCardRsp {
   int32 retcode = 3;
   uint32 name_card_id = 11;
 }
 
+// CmdId: 29479
 message UpdatePlayerShowAvatarListRsp {
   repeated uint32 show_avatar_id_list = 13;
   bool is_show_avatar = 8;
@@ -308,44 +352,52 @@ message UpdatePlayerShowAvatarListRsp {
   int32 retcode = 3;
 }
 
+// CmdId: 3916
 message GetPlayerSocialDetailRsp {
   SocialDetail detail_data = 4;
   int32 retcode = 13;
   uint32 param = 6;
 }
 
+// CmdId: 23066
 message ForceAddPlayerFriendRsp {
   FriendBrief target_friend_brief = 11;
   uint32 target_uid = 15;
   int32 retcode = 13;
 }
 
+// CmdId: 8274
 message SetPlayerSignatureRsp {
   string signature = 6;
   int32 retcode = 10;
 }
 
+// CmdId: 4822
 message SetPlayerHeadImageRsp {
   ProfilePicture profile_picture = 15;
   int32 retcode = 11;
 }
 
+// CmdId: 24855
 message PlayerReportRsp {
   uint32 target_uid = 8;
   uint32 cd_time = 10;
   int32 retcode = 4;
 }
 
+// CmdId: 487
 message AskAddFriendNotify {
   FriendBrief target_friend_brief = 11;
   uint32 target_uid = 4;
 }
 
+// CmdId: 24444
 message SetFriendRemarkNameReq {
   string remark_name = 15;
   uint32 uid = 12;
 }
 
+// CmdId: 29106
 message PlayerReportReq {
   string content = 3;
   string target_home_module_name = 15;
@@ -355,11 +407,13 @@ message PlayerReportReq {
   ReportReasonType reason = 8;
 }
 
+// CmdId: 8714
 message UpdatePS4FriendListRsp {
   repeated string psn_id_list = 7;
   int32 retcode = 8;
 }
 
+// CmdId: 29637
 message DeleteFriendReq {
   uint32 target_uid = 1;
 }

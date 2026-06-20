@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 7288
 message OrderFinishNotify {
   string product_id = 5;
   repeated ItemParam item_list = 15;
@@ -15,11 +16,13 @@ message OrderFinishNotify {
   uint32 card_product_remain_days = 6;
 }
 
+// CmdId: 3608
 message ResinCardDataUpdateNotify {
   repeated ResinCardData card_data_list = 6;
   uint32 today_start_time = 8;
 }
 
+// CmdId: 1143
 message PlayerRechargeDataNotify {
   repeated ProductPriceTier product_price_tier_list = 4;
   uint32 card_product_remain_days = 2;
@@ -32,10 +35,12 @@ message ResinCardData {
   uint32 remain_reward_days = 13;
 }
 
+// CmdId: 4913
 message TakeResinCardDailyRewardReq {
   uint32 product_config_id = 13;
 }
 
+// CmdId: 5860
 message CardProductRewardNotify {
   string product_id = 6;
   bool EFKEBFKPGGO = 12;
@@ -48,6 +53,7 @@ message ProductPriceTier {
   string price_tier = 14;
 }
 
+// CmdId: 26541
 message RechargeReq {
   ShopCardProduct card_product = 4;
   CJPCCFCLBMO LIGANBLJOOD = 7;
@@ -60,12 +66,14 @@ message RechargeReq {
   ELNOIEKABGC BPLNAFICIPA = 8;
 }
 
+// CmdId: 21298
 message TakeResinCardDailyRewardRsp {
   repeated ItemParam item_vec = 6;
   int32 retcode = 14;
   uint32 product_config_id = 13;
 }
 
+// CmdId: 3900
 message RechargeRsp {
   string product_id = 3;
   int32 retcode = 4;

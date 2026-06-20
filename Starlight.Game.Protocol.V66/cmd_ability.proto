@@ -10,6 +10,7 @@ message AbilityMixinWidgetMpSupport {
   uint32 target_entity_id = 8;
 }
 
+// CmdId: 24564
 message ServerGlobalValueChangeNotify {
   float value = 5;
   uint32 entity_id = 7;
@@ -94,6 +95,7 @@ message AbilityMixinFireworksLauncher {
   uint32 phase = 15;
 }
 
+// CmdId: 29404
 message ClientAbilitiesInitFinishCombineNotify {
   repeated EntityAbilityInvokeEntry entity_invoke_list = 8;
 }
@@ -157,11 +159,13 @@ message AbilityActionSetCrashDamage {
   float damage = 6;
 }
 
+// CmdId: 20280
 message AbilityChangeNotify {
   AbilityControlBlock ability_control_block = 1;
   uint32 entity_id = 11;
 }
 
+// CmdId: 2244
 message ClientAIStateNotify {
   uint32 entity_id = 1;
   uint32 BCKPPFECHAO = 15;
@@ -173,6 +177,7 @@ message AbilityActionBlink {
   Vector rot = 5;
 }
 
+// CmdId: 2636
 message AbilityInvocationFixedNotify {
   AbilityInvokeEntry NFLKPDAJDFN = 2;
   AbilityInvokeEntry LEGEJFGPGLI = 8;
@@ -182,6 +187,7 @@ message AbilityInvocationFixedNotify {
   AbilityInvokeEntry CPDEHGALNPF = 7;
 }
 
+// CmdId: 7944
 message WindSeedClientNotify {
   message RefreshNotify {
     uint32 refresh_num = 6;
@@ -212,6 +218,7 @@ message AbilityMixinDoActionByElementReaction {
   uint32 reaction_type = 1;
 }
 
+// CmdId: 7590
 message ServerUpdateGlobalValueNotify {
   enum UpdateType {
     UpdateType_INVALUE = 0;
@@ -226,6 +233,7 @@ message ServerUpdateGlobalValueNotify {
   float value = 2;
 }
 
+// CmdId: 20998
 message PerformOperationNotify {
   enum OperateType {
     OperateType_NONE = 0;
@@ -247,6 +255,7 @@ message AbilityMixinAvatarSteerByCamera {
   uint32 ref_id = 13;
 }
 
+// CmdId: 7772
 message ClientAbilityChangeNotify {
   repeated AbilityInvokeEntry invokes = 9;
   uint32 entity_id = 14;
@@ -266,6 +275,7 @@ message BreakoutSyncCreateConnect {
   repeated BreakoutSyncConnectUidInfo uid_info_list = 7;
 }
 
+// CmdId: 24147
 message ServerCombatEndNotify {
   repeated uint32 combat_end_type_list = 11;
 }
@@ -294,6 +304,7 @@ message EntityAbilityInvokeEntry {
   uint32 entity_id = 9;
 }
 
+// CmdId: 5913
 message AbilityInvocationFailNotify {
   AbilityInvokeEntry invoke = 10;
   string reason = 6;
@@ -313,6 +324,7 @@ message AbilityFireworkBornType {
   uint32 effect_index = 7;
 }
 
+// CmdId: 1623
 message ClientAbilityInitFinishNotify {
   repeated AbilityInvokeEntry invokes = 2;
   uint32 entity_id = 4;
@@ -340,6 +352,7 @@ message AbilityMixinBreakout {
   }
 }
 
+// CmdId: 20808
 message AbilityInvocationsNotify {
   repeated AbilityInvokeEntry invokes = 12;
 }
@@ -395,6 +408,7 @@ message AbilityMixinScenePropSync {
   bool is_clear_all = 7;
 }
 
+// CmdId: 24858
 message ClientRemoveCombatEndModifierNotify {
   repeated uint32 combat_end_type_list = 11;
 }

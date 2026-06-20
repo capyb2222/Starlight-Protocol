@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 21535
 message PlayerPropChangeReasonNotify {
   float cur_value = 6;
   PropChangeReason reason = 12;
@@ -13,6 +14,7 @@ message PlayerPropChangeReasonNotify {
   float old_value = 1;
 }
 
+// CmdId: 4914
 message EntityFightPropChangeReasonNotify {
   repeated uint32 param_list = 12;
   FCMFLCPEGHO detail_info = 6;
@@ -27,6 +29,7 @@ message EntityFightPropChangeReasonNotify {
   ChangeEnergyReason change_energy_reson = 15;
 }
 
+// CmdId: 25266
 message AvatarPropChangeReasonNotify {
   PropChangeReason reason = 5;
   uint32 prop_type = 13;
@@ -35,11 +38,13 @@ message AvatarPropChangeReasonNotify {
   float old_value = 9;
 }
 
+// CmdId: 28659
 message AvatarPropNotify {
   map<uint32, int64> prop_map = 3;
   uint64 avatar_guid = 13;
 }
 
+// CmdId: 1076
 message AvatarLifeStateChangeNotify {
   repeated ServerBuff server_buff_list = 3;
   string attack_tag = 13;
@@ -53,36 +58,43 @@ message AvatarLifeStateChangeNotify {
   uint32 IAOLAMKOGKH = 9;
 }
 
+// CmdId: 7346
 message AvatarFightPropUpdateNotify {
   map<uint32, float> fight_prop_map = 14;
   uint64 avatar_guid = 6;
 }
 
+// CmdId: 29325
 message EntityPropNotify {
   map<uint32, PropValue> prop_map = 1;
   uint32 entity_id = 2;
 }
 
+// CmdId: 26740
 message MarkNewNotify {
   repeated uint32 id_list = 3;
   uint32 mark_new_type = 15;
 }
 
+// CmdId: 29409
 message AvatarFightPropNotify {
   map<uint32, float> fight_prop_map = 7;
   uint64 avatar_guid = 1;
 }
 
+// CmdId: 24281
 message EntityFightPropUpdateNotify {
   map<uint32, float> fight_prop_map = 11;
   uint32 entity_id = 5;
 }
 
+// CmdId: 2271
 message EntityFightPropNotify {
   map<uint32, float> fight_prop_map = 10;
   uint32 entity_id = 14;
 }
 
+// CmdId: 28860
 message LifeStateChangeNotify {
   repeated string JHHCACAKIDH = 10;
   string attack_tag = 4;

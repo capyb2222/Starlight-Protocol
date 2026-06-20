@@ -7,15 +7,18 @@ option csharp_namespace = "Starlight.Game.Protocol";
 import "define.proto";
 import "cmd_item.proto";
 
+// CmdId: 29459
 message MailChangeNotify {
   repeated MailData mail_list = 6;
   repeated uint32 del_mail_id_list = 8;
 }
 
+// CmdId: 20254
 message DelMailReq {
   repeated uint32 mail_id_list = 10;
 }
 
+// CmdId: 1607
 message GetAuthkeyRsp {
   string authkey = 6;
   string game_biz = 10;
@@ -25,6 +28,7 @@ message GetAuthkeyRsp {
   int32 retcode = 8;
 }
 
+// CmdId: 22399
 message GetMailItemRsp {
   repeated EquipParam item_list = 14;
   repeated uint32 mail_id_list = 12;
@@ -32,10 +36,12 @@ message GetMailItemRsp {
   int32 retcode = 1;
 }
 
+// CmdId: 8474
 message GetMailItemReq {
   repeated uint32 mail_id_list = 4;
 }
 
+// CmdId: 28973
 message GetAllMailRsp {
   repeated MailData mail_list = 2;
   int32 retcode = 13;
@@ -43,28 +49,34 @@ message GetAllMailRsp {
   bool is_truncated = 10;
 }
 
+// CmdId: 28758
 message GetAllMailReq {
   bool is_collected = 10;
 }
 
+// CmdId: 3829
 message GetAllMailNotify {
   bool is_collected = 8;
 }
 
+// CmdId: 24655
 message ChangeMailStarNotify {
   repeated uint32 mail_id_list = 6;
   bool is_star = 14;
 }
 
+// CmdId: 4028
 message ReadMailNotify {
   repeated uint32 mail_id_list = 2;
 }
 
+// CmdId: 20682
 message DelMailRsp {
   repeated uint32 mail_id_list = 9;
   int32 retcode = 12;
 }
 
+// CmdId: 3042
 message GetAllMailResultNotify {
   repeated MailData mail_list = 3;
   string transaction = 4;
@@ -74,6 +86,7 @@ message GetAllMailResultNotify {
   bool is_collected = 9;
 }
 
+// CmdId: 28079
 message GetAuthkeyReq {
   string auth_appid = 8;
   uint32 authkey_ver = 4;

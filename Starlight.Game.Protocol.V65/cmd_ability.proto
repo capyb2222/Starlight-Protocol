@@ -40,6 +40,7 @@ message AbilityMixinBreakout {
   }
 }
 
+// CmdId: 2694
 message PerformOperationNotify {
   enum OperateType {
     OperateType_NONE = 0;
@@ -69,6 +70,7 @@ message BreakoutSyncCreateConnect {
   repeated BreakoutSyncConnectUidInfo uid_info_list = 12;
 }
 
+// CmdId: 20007
 message ClientAbilityInitFinishNotify {
   repeated AbilityInvokeEntry invokes = 15;
   uint32 entity_id = 5;
@@ -125,6 +127,7 @@ message ModifierProperty {
   float value = 11;
 }
 
+// CmdId: 4088
 message ClientAbilitiesInitFinishCombineNotify {
   repeated EntityAbilityInvokeEntry entity_invoke_list = 5;
 }
@@ -135,6 +138,7 @@ message AbilityActionCreateGadget {
   uint32 room_id = 4;
 }
 
+// CmdId: 25821
 message ClientAbilityChangeNotify {
   repeated AbilityInvokeEntry invokes = 9;
   bool is_init_hash = 4;
@@ -151,6 +155,7 @@ message AbilityActionSummon {
   Vector pos = 11;
 }
 
+// CmdId: 5503
 message ClientAIStateNotify {
   uint32 entity_id = 6;
   uint32 cur_tactic = 12;
@@ -186,6 +191,7 @@ message AbilityActionBlink {
   Vector pos = 6;
 }
 
+// CmdId: 27173
 message WindSeedClientNotify {
   message RefreshNotify {
     uint32 refresh_num = 10;
@@ -235,10 +241,12 @@ message AbilityMetaSetPoseParameter {
   AnimatorParameterValueInfoPair value = 8;
 }
 
+// CmdId: 21735
 message ClientRemoveCombatEndModifierNotify {
   repeated uint32 combat_end_type_list = 15;
 }
 
+// CmdId: 20493
 message ServerUpdateGlobalValueNotify {
   enum UpdateType {
     UpdateType_INVALUE = 0;
@@ -279,6 +287,7 @@ message AbilityMixinDoActionByElementReaction {
   uint32 target_entity_id = 2;
 }
 
+// CmdId: 27868
 message ServerGlobalValueChangeNotify {
   uint32 key_hash = 12;
   uint32 entity_id = 11;
@@ -332,10 +341,12 @@ message AbilityFireworkBornType {
   uint32 effect_index = 4;
 }
 
+// CmdId: 9370
 message AbilityInvocationsNotify {
   repeated AbilityInvokeEntry invokes = 13;
 }
 
+// CmdId: 8476
 message AbilityInvocationFailNotify {
   string reason = 8;
   AbilityInvokeEntry invoke = 1;
@@ -351,6 +362,7 @@ message AbilityMixinWindZone {
   repeated uint32 entity_ids = 4;
 }
 
+// CmdId: 29200
 message AbilityInvocationFixedNotify {
   AbilityInvokeEntry DJKLPBFEIOK = 6;
   AbilityInvokeEntry LEKGKDAALFB = 7;
@@ -392,6 +404,7 @@ message AbilityMixinFireworksLauncher {
   uint32 EBMIBJGFKJK = 2;
 }
 
+// CmdId: 28188
 message AbilityChangeNotify {
   AbilityControlBlock ability_control_block = 9;
   uint32 entity_id = 13;
@@ -401,6 +414,7 @@ message AbilityMetaSetModifierApplyEntityId {
   uint32 apply_entity_id = 9;
 }
 
+// CmdId: 6607
 message ServerCombatEndNotify {
   repeated uint32 combat_end_type_list = 13;
 }

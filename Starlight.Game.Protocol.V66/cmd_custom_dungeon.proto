@@ -63,6 +63,7 @@ message CustomDungeonSocial {
   uint32 play_num = 15;
 }
 
+// CmdId: 5210
 message RemoveCustomDungeonRsp {
   int32 retcode = 10;
   uint64 dungeon_guid = 4;

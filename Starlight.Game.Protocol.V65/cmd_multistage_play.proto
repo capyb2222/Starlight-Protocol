@@ -7,6 +7,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 import "define.proto";
 import "cmd_activity.proto";
 
+// CmdId: 29654
 message BrickBreakerSelectSkillReq {
   repeated uint32 skill_id = 8;
 }
@@ -20,6 +21,7 @@ message HideAndSeekStageInfo {
   uint32 map_id = 15;
 }
 
+// CmdId: 1747
 message BrickBreakerSelectAvatarReq {
   repeated uint32 avatar_id = 13;
   repeated uint32 IEFJIINDGIO = 12;
@@ -41,12 +43,14 @@ message ChessEntranceInfo {
   uint32 entrance_point_id = 5;
 }
 
+// CmdId: 28174
 message MultistagePlayFinishStageRsp {
   uint32 group_id = 14;
   int32 retcode = 8;
   uint32 play_index = 9;
 }
 
+// CmdId: 23733
 message GlobalBuildingInfoNotify {
   repeated BuildingInfo building_list = 12;
   uint32 current_num = 10;
@@ -62,6 +66,7 @@ message InBattleIrodoriChessSettleInfo {
   uint32 kill_monster_num = 8;
 }
 
+// CmdId: 9279
 message HideAndSeekSettleNotify {
   enum SettleReason {
     SettleReason_TIME_OUT = 0;
@@ -79,6 +84,7 @@ message HideAndSeekSettleNotify {
   SettleReason reason = 6;
 }
 
+// CmdId: 23566
 message FleurFairStageSettleNotify {
   uint32 stage_type = 7;
   oneof detail {
@@ -87,6 +93,7 @@ message FleurFairStageSettleNotify {
   }
 }
 
+// CmdId: 1028
 message ChessPickCardNotify {
   ChessNormalCardInfo normal_card_info = 4;
   uint32 curse_card_id = 1;
@@ -133,6 +140,7 @@ message InBattleMechanicusInfo {
   uint32 BPDOMGEKJNF = 15;
 }
 
+// CmdId: 4506
 message MultistagePlayInfoNotify {
   MultistagePlayInfo info = 12;
 }
@@ -178,10 +186,12 @@ message CharAmusementInfo {
   uint32 total_cost_time = 1;
 }
 
+// CmdId: 27527
 message CoinCollectPrepareStageNotify {
   CoinCollectStageInfo coin_collect_info = 15;
 }
 
+// CmdId: 20172
 message LanV3BoatSettleNotify {
   repeated ExhibitionDisplayInfo score_list = 14;
   repeated uint32 winner_uid_list = 4;
@@ -194,6 +204,7 @@ message LanV3BoatSettleNotify {
   uint32 stage_type = 1;
 }
 
+// CmdId: 4901
 message ChessPickCardReq {
   uint32 card_index = 8;
   uint32 card_id = 12;
@@ -205,11 +216,13 @@ message IrodoriChessMysteryInfo {
   repeated uint32 entrance_point_id_list = 14;
 }
 
+// CmdId: 2664
 message BrickBreakerPlayerSetSkillNotify {
   repeated uint32 skill_id_list = 14;
   uint32 uid = 2;
 }
 
+// CmdId: 4962
 message BrickBreakerPlayerSetChangingNotify {
   bool is_changing = 5;
   uint32 uid = 8;
@@ -220,6 +233,7 @@ message CoinCollectTeamAvatarInfo {
   uint32 costume_id = 5;
 }
 
+// CmdId: 23332
 message InBattleMechanicusSettleNotify {
   repeated MultistageSettleWatcherInfo watcher_list = 15;
   uint32 EOJMIEAEHHG = 2;
@@ -231,6 +245,7 @@ message InBattleMechanicusSettleNotify {
   uint32 DBLMNOGBOLN = 5;
 }
 
+// CmdId: 4626
 message ChessSelectedCardsNotify {
   repeated ChessCardInfo selected_card_info_list = 7;
 }
@@ -276,16 +291,19 @@ message MultistagePlayInfo {
   }
 }
 
+// CmdId: 26418
 message ChessPickCardRsp {
   uint32 card_index = 14;
   int32 retcode = 9;
   uint32 card_id = 12;
 }
 
+// CmdId: 6569
 message BrickBreakerSetChangingReq {
   bool is_changing = 9;
 }
 
+// CmdId: 8969
 message BrickBreakerSelectAvatarRsp {
   repeated uint32 avatar_id = 5;
   int32 retcode = 3;
@@ -323,6 +341,7 @@ message BrickBreakerStageInfo {
   uint32 level_id = 2;
 }
 
+// CmdId: 9619
 message FleurFairBuffEnergyNotify {
   uint32 energy = 15;
 }
@@ -355,6 +374,7 @@ message FleurFairGallerySettleInfo {
   uint32 energy = 2;
 }
 
+// CmdId: 5455
 message InBattleMechanicusCardResultNotify {
   map<uint32, uint32> player_confirmed_card_map = 6;
   repeated InBattleMechanicusCardInfo card_list = 10;
@@ -370,6 +390,7 @@ message IrodoriChessPlayerInfo {
   uint32 settle_score = 6;
 }
 
+// CmdId: 21169
 message IrodoriChessPlayerInfoNotify {
   IrodoriChessPlayerInfo player_info = 9;
 }
@@ -385,6 +406,7 @@ message BrickBreakerPlayerBattleInfo {
   bool is_changing = 13;
 }
 
+// CmdId: 6857
 message MultistagePlaySettleNotify {
   uint32 play_index = 8;
   uint32 group_id = 3;
@@ -395,6 +417,7 @@ message MultistagePlaySettleNotify {
   }
 }
 
+// CmdId: 23211
 message ChessPlayerInfoNotify {
   ChessPlayerInfo player_info = 4;
 }
@@ -415,6 +438,7 @@ message InBattleMechanicusMonsterInfo {
   uint32 count = 12;
 }
 
+// CmdId: 1782
 message BrickBreakerSelectSkillRsp {
   repeated uint32 skill_id = 6;
   int32 retcode = 12;

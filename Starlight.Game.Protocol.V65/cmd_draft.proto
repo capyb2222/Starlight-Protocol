@@ -4,6 +4,7 @@ syntax = "proto3";
 
 option csharp_namespace = "Starlight.Game.Protocol";
 
+// CmdId: 8868
 message DraftOwnerStartInviteRsp {
   repeated DraftInviteFailInfo invite_fail_info_list = 6;
   uint32 draft_id = 10;
@@ -17,6 +18,7 @@ message DraftInviteFailInfo {
   uint32 uid = 5;
 }
 
+// CmdId: 21520
 message DraftOwnerStartInviteReq {
   uint32 draft_id = 5;
 }

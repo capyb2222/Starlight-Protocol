@@ -54,6 +54,7 @@ message HomeGroupPlayerInfo {
   uint32 player_level = 14;
 }
 
+// CmdId: 28120
 message TryEnterHomeReq {
   uint32 target_point = 1;
   uint32 target_uid = 3;
@@ -61,11 +62,13 @@ message TryEnterHomeReq {
   bool LPOLOOJKPEG = 15;
 }
 
+// CmdId: 23690
 message HomePreviewBlueprintReq {
   string share_code = 7;
   uint32 slot_id = 14;
 }
 
+// CmdId: 3457
 message PlayerApplyCreateBlueprintResultRsp {
   uint32 apply_uid = 3;
   bool is_agreed = 13;
@@ -77,12 +80,14 @@ message HomeStakePlayRecord {
   uint32 timestamp = 5;
 }
 
+// CmdId: 33
 message HomeKickPlayerRsp {
   int32 retcode = 2;
   uint32 target_uid = 5;
   bool is_kick_all = 8;
 }
 
+// CmdId: 29606
 message PlayerQuitFromHomeNotify {
   enum QuitReason {
     QuitReason_INVALID = 0;
@@ -108,17 +113,20 @@ message HomeAvatarTalkFinishInfo {
   uint32 avatar_id = 14;
 }
 
+// CmdId: 20823
 message HomeAvatarRewardEventGetReq {
   uint32 avatar_id = 5;
   uint32 event_id = 10;
 }
 
+// CmdId: 29692
 message HomeAvatarRewardEventNotify {
   repeated HomeAvatarRewardEventInfo pending_list = 10;
   HomeAvatarRewardEventInfo reward_event = 11;
   bool is_event_trigger = 12;
 }
 
+// CmdId: 23165
 message UnlockedFurnitureSuiteDataNotify {
   repeated uint32 furniture_suite_id_list = 14;
   bool is_all = 13;
@@ -143,11 +151,13 @@ message HomeSceneArrangementInfo {
   bool OCIHMJGDNFD = 14;
 }
 
+// CmdId: 4557
 message HomeResourceTakeFetterExpRsp {
   HomeResource fetter_exp = 7;
   int32 retcode = 11;
 }
 
+// CmdId: 22917
 message HomeResourceTakeHomeCoinRsp {
   HomeResource home_coin = 12;
   int32 retcode = 6;
@@ -160,16 +170,19 @@ message HomeBlueprintSearchInfo {
   uint32 block_id = 9;
 }
 
+// CmdId: 9961
 message HomePlantInfoNotify {
   repeated HomePlantFieldData field_list = 3;
 }
 
+// CmdId: 29761
 message HomeTransferReq {
   uint32 guid = 4;
   bool MMJEJHJEHII = 1;
   bool LPOLOOJKPEG = 13;
 }
 
+// CmdId: 9211
 message HomeBalloonGallerySettleNotify {
   BalloonGallerySettleInfo settle_info = 6;
   bool is_new_record = 12;
@@ -177,6 +190,7 @@ message HomeBalloonGallerySettleNotify {
   uint32 rank = 4;
 }
 
+// CmdId: 20462
 message SetFriendEnterHomeOptionReq {
   FriendEnterHomeOption option = 8;
 }
@@ -199,6 +213,7 @@ message HomeBlockDotPattern {
   uint32 height = 15;
 }
 
+// CmdId: 20747
 message FurnitureMakeReq {
 }
 
@@ -208,10 +223,12 @@ message HomeAnimalData {
   uint32 furniture_id = 2;
 }
 
+// CmdId: 26770
 message HomeUpdateArrangementInfoReq {
   HomeSceneArrangementInfo scene_arrangement_info = 7;
 }
 
+// CmdId: 5241
 message HomeRacingGallerySettleNotify {
   RacingGallerySettleInfo settle_info = 10;
   bool is_new_record = 9;
@@ -219,16 +236,19 @@ message HomeRacingGallerySettleNotify {
   uint32 rank = 6;
 }
 
+// CmdId: 4775
 message HomeLimitedShopBuyGoodsReq {
   HomeLimitedShopGoods goods = 1;
   uint32 buy_count = 14;
 }
 
+// CmdId: 585
 message HomeClearGroupRecordRsp {
   uint32 group_id = 3;
   int32 retcode = 8;
 }
 
+// CmdId: 25274
 message TakeFurnitureMakeRsp {
   FurnitureMakeSlot furniture_make_slot = 15;
   repeated ItemParam return_item_list = 2;
@@ -237,6 +257,7 @@ message TakeFurnitureMakeRsp {
   int32 retcode = 12;
 }
 
+// CmdId: 28563
 message HomeSaveArrangementNoChangeReq {
   uint32 scene_id = 4;
 }
@@ -250,32 +271,39 @@ message HomeFurnitureData {
   uint32 furniture_id = 7;
 }
 
+// CmdId: 21397
 message HomePriorCheckNotify {
   fixed32 end_time = 2;
 }
 
+// CmdId: 5650
 message HomeMarkPointNotify {
   repeated HomeMarkPointSceneData mark_point_data_list = 11;
 }
 
+// CmdId: 3692
 message HomeGetOnlineStatusRsp {
   repeated OnlinePlayerInfo player_info_list = 12;
   int32 retcode = 1;
 }
 
+// CmdId: 27501
 message FurnitureMakeBeHelpedNotify {
   FurnitureMakeBeHelpedData furniture_make_helped_data = 6;
   FurnitureMakeSlot furniture_make_slot = 9;
 }
 
+// CmdId: 25660
 message HomeUpdateScenePointFishFarmingInfoReq {
   HomeScenePointFishFarmingInfo fish_farming_info = 2;
 }
 
+// CmdId: 21890
 message HomeLimitedShopInfoChangeNotify {
   repeated HomeLimitedShopGoods goods_list = 8;
 }
 
+// CmdId: 7073
 message FunitureMakeMakeInfoChangeNotify {
   FurnitureMakeMakeInfo make_info = 3;
 }
@@ -284,17 +312,20 @@ message HomeBalloonRecord {
   repeated HomeBalloonGalleryRecord record_list = 2;
 }
 
+// CmdId: 3481
 message HomePlantInfoRsp {
   repeated HomePlantFieldData field_list = 4;
   int32 retcode = 1;
 }
 
+// CmdId: 22633
 message TryEnterHomeRsp {
   repeated uint32 param_list = 15;
   uint32 target_uid = 9;
   int32 retcode = 5;
 }
 
+// CmdId: 5214
 message HomeCreateBlueprintReq {
   string server_share_code = 10;
   HomeSceneArrangementInfo scene_arrangement_info = 1;
@@ -307,6 +338,7 @@ message FurnitureMakeMakeInfo {
   uint32 make_count = 15;
 }
 
+// CmdId: 635
 message HomeEditCustomFurnitureRsp {
   HomeCustomFurnitureInfo custom_furniture_info = 11;
   int32 retcode = 13;
@@ -317,6 +349,7 @@ message HomeFishFarmingInfo {
   uint32 fishpond_guid = 14;
 }
 
+// CmdId: 5825
 message HomeAvatarRewardEventGetRsp {
   repeated ItemParam item_list = 7;
   int32 retcode = 10;
@@ -340,41 +373,50 @@ message FurnitureMakeData {
   uint32 make_id = 7;
 }
 
+// CmdId: 26306
 message HomeAvatarTalkFinishInfoNotify {
   repeated HomeAvatarTalkFinishInfo avatar_talk_info_list = 6;
 }
 
+// CmdId: 9525
 message HomePlantWeedReq {
   uint32 index = 5;
   uint32 field_guid = 7;
 }
 
+// CmdId: 23362
 message GetHomeExchangeWoodInfoReq {
 }
 
+// CmdId: 8418
 message HomeUpdatePictureFrameInfoRsp {
   HomePictureFrameInfo picture_frame_info = 14;
   int32 retcode = 8;
 }
 
+// CmdId: 21432
 message HomeAvatarCostumeChangeNotify {
   uint32 avatar_id = 11;
   uint32 costume_id = 15;
 }
 
+// CmdId: 23285
 message HomeSetBlueprintSlotOptionReq {
   bool is_allow_copy = 2;
   uint32 slot_id = 1;
 }
 
+// CmdId: 9099
 message FurnitureMakeStartReq {
   uint32 avatar_id = 5;
   uint32 make_id = 1;
 }
 
+// CmdId: 23684
 message HomeGetBlueprintSlotInfoReq {
 }
 
+// CmdId: 6425
 message FurnitureMakeCancelReq {
   uint32 make_id = 13;
   uint32 index = 9;
@@ -385,18 +427,22 @@ message HomeFurnitureGroupData {
   uint32 group_furniture_index = 9;
 }
 
+// CmdId: 492
 message HomeBasicInfoNotify {
   HomeBasicInfo basic_info = 9;
 }
 
+// CmdId: 1856
 message HomeEditCustomFurnitureReq {
   HomeCustomFurnitureInfo custom_furniture_info = 15;
 }
 
+// CmdId: 25934
 message HomeScenePointFishFarmingInfoNotify {
   repeated HomeScenePointFishFarmingInfo fish_farming_info_list = 6;
 }
 
+// CmdId: 4592
 message HomeLimitedShopBuyGoodsRsp {
   repeated HomeLimitedShopGoods goods_list = 1;
   HomeLimitedShopGoods goods = 7;
@@ -409,23 +455,27 @@ message HomeBlockSubFieldData {
   Vector pos = 6;
 }
 
+// CmdId: 3975
 message HomeKickPlayerReq {
   bool is_kick_all = 9;
   uint32 target_uid = 4;
 }
 
+// CmdId: 903
 message FurnitureMakeCancelRsp {
   FurnitureMakeSlot furniture_make_slot = 8;
   int32 retcode = 3;
   uint32 make_id = 7;
 }
 
+// CmdId: 4427
 message HomeGetGroupRecordRsp {
   HomeGroupRecord group_record = 6;
   int32 retcode = 13;
   uint32 record_type = 4;
 }
 
+// CmdId: 29133
 message PlayerHomeCompInfoNotify {
   PlayerHomeCompInfo comp_info = 10;
 }
@@ -434,23 +484,28 @@ message HomeSeekFurnitureAllRecord {
   repeated HomeSeekFurnitureOneRecord record_list = 11;
 }
 
+// CmdId: 1258
 message HomeDeleteBlueprintRsp {
   uint32 slot_id = 4;
   int32 retcode = 2;
 }
 
+// CmdId: 5647
 message HomeResourceTakeHomeCoinReq {
 }
 
+// CmdId: 8825
 message HomeGetArrangementInfoReq {
   repeated uint32 scene_id_list = 14;
 }
 
+// CmdId: 9382
 message HomeLimitedShopGoodsListRsp {
   HomeLimitedShop shop = 7;
   int32 retcode = 5;
 }
 
+// CmdId: 2894
 message HomeResourceTakeFetterExpReq {
 }
 
@@ -479,11 +534,13 @@ message HomeGroupRecord {
   }
 }
 
+// CmdId: 22920
 message HomeGetArrangementInfoRsp {
   repeated HomeSceneArrangementInfo scene_arrangement_info_list = 12;
   int32 retcode = 5;
 }
 
+// CmdId: 26928
 message OtherPlayerEnterHomeNotify {
   enum Reason {
     Reason_INVALID = 0;
@@ -495,6 +552,7 @@ message OtherPlayerEnterHomeNotify {
   Reason reason = 12;
 }
 
+// CmdId: 23503
 message FurnitureMakeRsp {
   repeated NOEPFAGBAOD LFACJDGJPPB = 14;
   repeated FurnitureMakeMakeInfo make_info_list = 4;
@@ -505,6 +563,7 @@ message FurnitureMakeRsp {
   int32 retcode = 11;
 }
 
+// CmdId: 21255
 message PlayerApplyEnterHomeResultNotify {
   enum Reason {
     Reason_PLAYER_JUDGE = 0;
@@ -543,6 +602,7 @@ message HomeLimitedShopGoods {
   uint32 goods_id = 7;
 }
 
+// CmdId: 26638
 message HomeAvatarSummonEventReq {
   uint32 guid = 13;
   uint32 suit_id = 9;
@@ -560,37 +620,44 @@ message HomeBlueprintSlotInfo {
   uint32 create_time = 3;
 }
 
+// CmdId: 21452
 message HomeUpdateFishFarmingInfoRsp {
   int32 retcode = 2;
 }
 
+// CmdId: 8261
 message HomePlantSeedReq {
   repeated uint32 seed_id_list = 6;
   uint32 field_guid = 5;
   uint32 index = 9;
 }
 
+// CmdId: 8598
 message HomeAvatarTalkRsp {
   HomeAvatarTalkFinishInfo avatar_talk_info = 10;
   int32 retcode = 7;
 }
 
+// CmdId: 24344
 message HomeChooseModuleRsp {
   uint32 module_id = 5;
   int32 retcode = 2;
 }
 
+// CmdId: 3650
 message HomeSearchBlueprintRsp {
   HomeBlueprintSearchInfo search_info = 1;
   int32 retcode = 2;
 }
 
+// CmdId: 24543
 message HomeSetBlueprintSlotOptionRsp {
   int32 retcode = 11;
   bool is_allow_copy = 4;
   uint32 slot_id = 9;
 }
 
+// CmdId: 25464
 message HomeCustomFurnitureInfoNotify {
   repeated uint32 delete_custom_furniture_list = 14;
   repeated HomeCustomFurnitureInfo custom_furniture_info_list = 8;
@@ -602,20 +669,24 @@ message HomeCustomFurnitureInfo {
   uint32 guid = 5;
 }
 
+// CmdId: 26716
 message TakeFurnitureMakeReq {
   uint32 index = 15;
   bool is_fast_finish = 4;
   uint32 make_id = 5;
 }
 
+// CmdId: 26106
 message HomeDeleteBlueprintReq {
   uint32 slot_id = 1;
 }
 
+// CmdId: 25310
 message HomeAvatarSummonFinishReq {
   uint32 event_id = 10;
 }
 
+// CmdId: 23012
 message GetHomeExchangeWoodInfoRsp {
   message HomeExchangeWoodInfo {
     uint32 exchange_limit = 4;
@@ -628,6 +699,7 @@ message GetHomeExchangeWoodInfoRsp {
   int32 retcode = 4;
 }
 
+// CmdId: 1777
 message HomeFishFarmingInfoNotify {
   repeated HomeFishFarmingInfo fish_farming_info_list = 4;
 }
@@ -649,41 +721,49 @@ message HomeSeekFurniturePlayerScore {
   uint32 score = 10;
 }
 
+// CmdId: 28558
 message UnlockedFurnitureFormulaDataNotify {
   repeated uint32 furniture_id_list = 3;
   bool is_all = 4;
 }
 
+// CmdId: 8586
 message HomeLimitedShopInfoRsp {
   HomeLimitedShopInfo shop_info = 11;
   int32 retcode = 3;
 }
 
+// CmdId: 29748
 message HomeGetBlueprintSlotInfoRsp {
   repeated uint32 delete_slot_id_list = 12;
   repeated HomeBlueprintSlotInfo slot_info_list = 10;
   int32 retcode = 13;
 }
 
+// CmdId: 28684
 message HomeGetGroupRecordReq {
   uint32 group_id = 11;
 }
 
+// CmdId: 22654
 message HomeSeekFurnitureGalleryScoreNotify {
   HomeSeekFurnitureOneRecord record = 11;
   uint32 gallery_id = 3;
   GalleryStopReason reason = 4;
 }
 
+// CmdId: 5535
 message HomeAvatarTalkReq {
   uint32 talk_id = 15;
   uint32 avatar_id = 11;
 }
 
+// CmdId: 23983
 message HomeAvatarSummonAllEventNotify {
   repeated HomeAvatarSummonEventInfo summon_event_list = 7;
 }
 
+// CmdId: 23074
 message HomePreviewBlueprintRsp {
   string share_code = 15;
   HomeSceneArrangementInfo scene_arrangement_info = 6;
@@ -695,6 +775,7 @@ message WeekendDjinnInfo {
   Vector rot = 10;
 }
 
+// CmdId: 25327
 message HomeBalloonGalleryScoreNotify {
   uint32 gallery_id = 6;
   uint32 trigger_entity_id = 8;
@@ -702,6 +783,7 @@ message HomeBalloonGalleryScoreNotify {
   uint32 add_score = 3;
 }
 
+// CmdId: 23095
 message HomeExchangeWoodRsp {
   int32 retcode = 6;
   uint32 MLNNENFIAKH = 11;
@@ -709,6 +791,7 @@ message HomeExchangeWoodRsp {
   uint32 DFKHOJFCKFE = 4;
 }
 
+// CmdId: 29982
 message HomeGetFishFarmingInfoRsp {
   repeated HomeFishFarmingInfo fish_farming_info_list = 15;
   int32 retcode = 8;
@@ -726,6 +809,7 @@ message HomeBasicInfo {
   uint32 cur_room_scene_id = 8;
 }
 
+// CmdId: 21287
 message HomeUpdatePictureFrameInfoReq {
   HomePictureFrameInfo picture_frame_info = 11;
 }
@@ -736,6 +820,7 @@ message HomeRacingGalleryRecord {
   uint32 timestamp = 9;
 }
 
+// CmdId: 24351
 message HomeComfortInfoNotify {
   repeated HomeModuleComfortInfo module_info_list = 7;
 }
@@ -757,6 +842,7 @@ message HomeBlockFieldData {
   uint32 guid = 13;
 }
 
+// CmdId: 27126
 message HomeClearGroupRecordReq {
   uint32 group_id = 15;
 }
@@ -765,6 +851,7 @@ message HomeStakeRecord {
   repeated HomeStakePlayRecord record_list = 6;
 }
 
+// CmdId: 8333
 message PlayerApplyEnterHomeResultRsp {
   int32 retcode = 14;
   uint32 apply_uid = 9;
@@ -772,10 +859,12 @@ message PlayerApplyEnterHomeResultRsp {
   uint32 param = 6;
 }
 
+// CmdId: 5293
 message HomePlantFieldNotify {
   HomePlantFieldData field = 11;
 }
 
+// CmdId: 482
 message HomeSaveArrangementNoChangeRsp {
   int32 retcode = 5;
   uint32 scene_id = 8;
@@ -789,6 +878,7 @@ message HomeFurnitureSuiteData {
   bool is_allow_summon = 6;
 }
 
+// CmdId: 6488
 message HomePictureFrameInfoNotify {
   repeated HomePictureFrameInfo picture_frame_info_list = 14;
 }
@@ -831,10 +921,12 @@ message HomeNpcData {
   uint32 costume_id = 12;
 }
 
+// CmdId: 9500
 message HomeUpdateFishFarmingInfoReq {
   HomeFishFarmingInfo fish_farming_info = 9;
 }
 
+// CmdId: 2007
 message HomeResourceNotify {
   HomeResource fetter_exp = 7;
   HomeResource home_coin = 10;

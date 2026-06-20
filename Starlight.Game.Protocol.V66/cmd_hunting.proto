@@ -6,11 +6,13 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 21076
 message HuntingGiveUpRsp {
   HuntingPair hunting_pair = 6;
   int32 retcode = 10;
 }
 
+// CmdId: 3525
 message HuntingStartNotify {
   Vector clue_position = 12;
   HuntingPair hunting_pair = 6;
@@ -29,6 +31,7 @@ message HuntingPair {
   uint32 refresh_id = 8;
 }
 
+// CmdId: 5457
 message HuntingOngoingNotify {
   HuntingPair hunting_pair = 9;
   Vector next_position = 7;
@@ -38,26 +41,31 @@ message HuntingOngoingNotify {
   uint32 fail_time = 8;
 }
 
+// CmdId: 23751
 message HuntingFailNotify {
   HuntingPair hunting_pair = 12;
 }
 
+// CmdId: 25776
 message HuntingRevealFinalNotify {
   HuntingPair hunting_pair = 9;
   Vector final_position = 1;
   uint32 finished_group_id = 15;
 }
 
+// CmdId: 27268
 message GetHuntingOfferRewardRsp {
   HuntingPair hunting_pair = 3;
   int32 retcode = 2;
   uint32 city_id = 9;
 }
 
+// CmdId: 6306
 message HuntingSuccessNotify {
   HuntingPair hunting_pair = 7;
 }
 
+// CmdId: 24306
 message GetCityHuntingOfferRsp {
   repeated HuntingOfferData hunting_offer_list = 15;
   HuntingPair ongoing_hunting_pair = 12;
@@ -67,6 +75,7 @@ message GetCityHuntingOfferRsp {
   uint32 city_id = 14;
 }
 
+// CmdId: 6872
 message HuntingRevealClueNotify {
   HuntingPair hunting_pair = 14;
   Vector clue_position = 10;
@@ -74,26 +83,31 @@ message HuntingRevealClueNotify {
   uint32 finish_clue_count = 8;
 }
 
+// CmdId: 3032
 message TakeHuntingOfferRsp {
   HuntingPair hunting_pair = 8;
   int32 retcode = 11;
   uint32 city_id = 13;
 }
 
+// CmdId: 26315
 message HuntingGiveUpReq {
   HuntingPair hunting_pair = 4;
 }
 
+// CmdId: 7075
 message TakeHuntingOfferReq {
   HuntingPair hunting_pair = 3;
   uint32 city_id = 7;
 }
 
+// CmdId: 7867
 message GetHuntingOfferRewardReq {
   HuntingPair hunting_pair = 4;
   uint32 city_id = 9;
 }
 
+// CmdId: 26341
 message GetCityHuntingOfferReq {
   uint32 city_id = 6;
 }

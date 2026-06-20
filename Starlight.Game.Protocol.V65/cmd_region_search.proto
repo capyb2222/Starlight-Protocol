@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 26042
 message RegionSearchChangeRegionNotify {
   enum RegionEvent {
     RegionEvent_NONE = 0;
@@ -17,9 +18,11 @@ message RegionSearchChangeRegionNotify {
   RegionEvent event = 11;
 }
 
+// CmdId: 1058
 message GetRegionSearchReq {
 }
 
+// CmdId: 21308
 message TakeRegionSearchRewardRsp {
   uint32 search_id = 14;
   uint32 id = 15;
@@ -32,6 +35,7 @@ message RegionSearchInfo {
   bool is_entered = 4;
 }
 
+// CmdId: 5562
 message RegionSearchNotify {
   repeated RegionSearchInfo region_search_list = 2;
   uint32 uid = 13;
@@ -44,6 +48,7 @@ message RegionSearch {
   RegionSearchState state = 10;
 }
 
+// CmdId: 23389
 message TakeRegionSearchRewardReq {
   uint32 id = 9;
   uint32 search_id = 3;

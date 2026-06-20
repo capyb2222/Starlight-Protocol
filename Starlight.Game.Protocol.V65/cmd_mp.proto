@@ -6,17 +6,20 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 8433
 message MpPlayOwnerStartInviteRsp {
   uint32 mp_play_id = 15;
   bool is_skip_match = 5;
   int32 retcode = 8;
 }
 
+// CmdId: 24564
 message MpPlayGuestReplyInviteReq {
   uint32 mp_play_id = 9;
   bool is_agree = 7;
 }
 
+// CmdId: 1637
 message PlayerApplyEnterMpResultRsp {
   uint32 param = 14;
   uint32 apply_uid = 1;
@@ -24,36 +27,43 @@ message PlayerApplyEnterMpResultRsp {
   bool is_agreed = 12;
 }
 
+// CmdId: 5803
 message PlayerApplyEnterMpRsp {
   uint32 target_uid = 6;
   int32 retcode = 13;
   uint32 param = 11;
 }
 
+// CmdId: 7557
 message MpBlockNotify {
   bool OMLLHAFMCDL = 6;
   uint32 end_time = 5;
 }
 
+// CmdId: 3303
 message MpPlayOwnerInviteNotify {
   uint32 cd = 8;
   uint32 mp_play_id = 1;
   bool is_remain_reward = 4;
 }
 
+// CmdId: 4530
 message PlayerApplyEnterMpResultReq {
   uint32 apply_uid = 10;
   bool is_agreed = 8;
 }
 
+// CmdId: 25023
 message GetPlayerMpModeAvailabilityReq {
 }
 
+// CmdId: 20173
 message MpPlayInviteResultNotify {
   bool all_argee = 1;
   uint32 mp_play_id = 15;
 }
 
+// CmdId: 3136
 message PlayerApplyEnterMpResultNotify {
   enum Reason {
     Reason_PLAYER_JUDGE = 0;
@@ -83,11 +93,13 @@ message PlayerApplyEnterMpResultNotify {
   uint32 target_uid = 1;
 }
 
+// CmdId: 1431
 message MpPlayGuestReplyInviteRsp {
   int32 retcode = 3;
   uint32 mp_play_id = 12;
 }
 
+// CmdId: 21599
 message MpPlayOwnerCheckRsp {
   uint32 wrong_uid = 9;
   bool is_skip_match = 12;
@@ -95,6 +107,7 @@ message MpPlayOwnerCheckRsp {
   int32 retcode = 6;
 }
 
+// CmdId: 9073
 message PlayerPreEnterMpNotify {
   enum State {
     State_INVALID = 0;
@@ -107,10 +120,12 @@ message PlayerPreEnterMpNotify {
   uint32 uid = 5;
 }
 
+// CmdId: 23480
 message MpPlayPrepareInterruptNotify {
   uint32 mp_play_id = 12;
 }
 
+// CmdId: 2827
 message PlayerQuitFromMpNotify {
   enum QuitReason {
     QuitReason_INVALID = 0;
@@ -131,21 +146,25 @@ message PlayerQuitFromMpNotify {
   QuitReason reason = 4;
 }
 
+// CmdId: 29998
 message MpPlayGuestReplyNotify {
   uint32 uid = 9;
   bool is_agree = 10;
   uint32 mp_play_id = 4;
 }
 
+// CmdId: 7511
 message MpPlayPrepareNotify {
   uint32 mp_play_id = 4;
   uint32 prepare_end_time = 7;
 }
 
+// CmdId: 25677
 message PlayerApplyEnterMpReq {
   uint32 target_uid = 3;
 }
 
+// CmdId: 9466
 message PlayerApplyEnterMpNotify {
   OnlinePlayerInfo src_player_info = 3;
   bool GGLIJAPDKDN = 1;
@@ -153,12 +172,14 @@ message PlayerApplyEnterMpNotify {
   uint32 src_app_id = 9;
 }
 
+// CmdId: 8529
 message PSPlayerApplyEnterMpRsp {
   string target_psn_id = 13;
   uint32 param = 14;
   int32 retcode = 11;
 }
 
+// CmdId: 3359
 message GetPlayerMpModeAvailabilityRsp {
   repeated uint32 param_list = 5;
   int32 mp_ret = 13;

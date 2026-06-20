@@ -4,15 +4,18 @@ syntax = "proto3";
 
 option csharp_namespace = "Starlight.Game.Protocol";
 
+// CmdId: 6202
 message WorldAllRoutineTypeNotify {
   repeated WorldRoutineTypeInfo world_routine_type_list = 6;
 }
 
+// CmdId: 9169
 message WorldRoutineChangeNotify {
   WorldRoutineInfo routine_info = 10;
   uint32 routine_type = 11;
 }
 
+// CmdId: 9764
 message WorldRoutineTypeRefreshNotify {
   WorldRoutineTypeInfo world_routine_type = 14;
 }
@@ -24,6 +27,7 @@ message WorldRoutineInfo {
   uint32 progress = 6;
 }
 
+// CmdId: 24160
 message PlayerRoutineDataNotify {
   repeated PlayerRoutineInfo routine_info_list = 5;
 }
@@ -39,6 +43,7 @@ message WorldRoutineTypeInfo {
   uint32 routine_type = 14;
 }
 
+// CmdId: 5248
 message WorldRoutineTypeCloseNotify {
   uint32 routine_type = 13;
 }

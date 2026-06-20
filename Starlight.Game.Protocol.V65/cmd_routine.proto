@@ -17,6 +17,7 @@ message WorldRoutineInfo {
   bool is_finished = 5;
 }
 
+// CmdId: 22990
 message WorldAllRoutineTypeNotify {
   repeated WorldRoutineTypeInfo world_routine_type_list = 1;
 }
@@ -26,19 +27,23 @@ message PlayerRoutineInfo {
   uint32 routine_type = 4;
 }
 
+// CmdId: 23953
 message WorldRoutineChangeNotify {
   WorldRoutineInfo routine_info = 4;
   uint32 routine_type = 1;
 }
 
+// CmdId: 9564
 message PlayerRoutineDataNotify {
   repeated PlayerRoutineInfo routine_info_list = 12;
 }
 
+// CmdId: 4646
 message WorldRoutineTypeRefreshNotify {
   WorldRoutineTypeInfo world_routine_type = 4;
 }
 
+// CmdId: 28112
 message WorldRoutineTypeCloseNotify {
   uint32 routine_type = 10;
 }

@@ -58,6 +58,7 @@ message CustomDungeonBrief {
   uint32 HCDFBJFECLP = 1;
 }
 
+// CmdId: 1092
 message RemoveCustomDungeonRsp {
   int32 retcode = 2;
   uint64 dungeon_guid = 15;

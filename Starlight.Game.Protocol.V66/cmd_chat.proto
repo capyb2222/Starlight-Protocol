@@ -6,28 +6,34 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "cmd_scene.proto";
 
+// CmdId: 4186
 message ChatChannelInfoNotify {
   ChatChannelInfo channel_info = 13;
 }
 
+// CmdId: 5810
 message ChatChannelDataNotify {
   repeated ChatChannelPlayerInfo channel_player_info_list = 5;
   repeated ChatChannelInfo channel_info_list = 6;
 }
 
+// CmdId: 5051
 message PrivateChatNotify {
   ChatInfo chat_info = 11;
 }
 
+// CmdId: 1943
 message PullRecentChatRsp {
   repeated ChatInfo chat_info = 5;
   int32 retcode = 8;
 }
 
+// CmdId: 4718
 message ReadPrivateChatRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 8498
 message ChatChannelUpdateNotify {
   ChatChannelPlayerInfo channel_player_info = 5;
   ChatChannelInfo channel_info = 11;
@@ -35,16 +41,19 @@ message ChatChannelUpdateNotify {
   uint32 channel_id = 15;
 }
 
+// CmdId: 28981
 message ChatChannelShieldNotify {
   uint32 channel_id = 2;
   bool is_shield = 8;
 }
 
+// CmdId: 25944
 message PullPrivateChatRsp {
   repeated ChatInfo chat_info = 3;
   int32 retcode = 8;
 }
 
+// CmdId: 27651
 message PrivateChatReq {
   message BeyondCostumeShareCode {
     bytes PGLHKNCCMOE = 13;
@@ -58,21 +67,25 @@ message PrivateChatReq {
   }
 }
 
+// CmdId: 27785
 message PrivateChatRsp {
   int32 retcode = 4;
   uint32 chat_forbidden_endtime = 14;
 }
 
+// CmdId: 29149
 message ReadPrivateChatReq {
   uint32 target_uid = 13;
 }
 
+// CmdId: 25719
 message PullPrivateChatReq {
   uint32 pull_num = 8;
   uint32 from_sequence = 15;
   uint32 target_uid = 1;
 }
 
+// CmdId: 2145
 message PullRecentChatReq {
   uint32 begin_sequence = 7;
   uint32 pull_num = 13;

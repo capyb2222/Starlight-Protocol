@@ -25,24 +25,29 @@ message CoopChapter {
   uint32 id = 3;
 }
 
+// CmdId: 27486
 message CoopPointUpdateNotify {
   CoopPoint coop_point = 5;
 }
 
+// CmdId: 20965
 message TakeCoopRewardRsp {
   int32 retcode = 13;
   uint32 reward_config_id = 1;
 }
 
+// CmdId: 20764
 message MainCoopFailNotify {
   string textmap_id = 4;
   uint32 chapter_id = 5;
 }
 
+// CmdId: 21083
 message CoopRewardUpdateNotify {
   repeated CoopReward reward_list = 5;
 }
 
+// CmdId: 28808
 message SaveMainCoopRsp {
   repeated uint32 save_point_id_list = 9;
   uint32 id = 3;
@@ -61,10 +66,12 @@ message CoopPoint {
   uint32 id = 3;
 }
 
+// CmdId: 29785
 message CoopChapterUpdateNotify {
   repeated CoopChapter chapter_list = 11;
 }
 
+// CmdId: 8510
 message StartCoopPointRsp {
   MainCoop start_main_coop = 3;
   uint32 coop_point = 14;
@@ -72,19 +79,23 @@ message StartCoopPointRsp {
   bool is_start = 5;
 }
 
+// CmdId: 8201
 message TakeCoopRewardReq {
   uint32 reward_config_id = 8;
 }
 
+// CmdId: 25311
 message CoopProgressUpdateNotify {
   bool is_have_progress = 5;
   uint32 cur_coop_point = 13;
 }
 
+// CmdId: 27187
 message CancelCoopTaskReq {
   uint32 chapter_id = 11;
 }
 
+// CmdId: 2155
 message CoopDataNotify {
   repeated CoopChapter chapter_list = 11;
   repeated uint32 viewed_chapter_list = 13;
@@ -97,14 +108,17 @@ message CoopCg {
   uint32 id = 10;
 }
 
+// CmdId: 24186
 message MainCoopUpdateNotify {
   repeated MainCoop main_coop_list = 14;
 }
 
+// CmdId: 6443
 message StartCoopPointReq {
   uint32 coop_point = 6;
 }
 
+// CmdId: 28687
 message AllCoopInfoNotify {
   repeated MainCoop main_coop_list = 13;
 }
@@ -125,11 +139,13 @@ message MainCoop {
   uint32 self_confidence = 1;
 }
 
+// CmdId: 25682
 message CancelCoopTaskRsp {
   uint32 chapter_id = 3;
   int32 retcode = 4;
 }
 
+// CmdId: 21531
 message SaveMainCoopReq {
   map<uint32, int32> temp_var_map = 2;
   map<uint32, int32> CDKIKAIMDKC = 12;

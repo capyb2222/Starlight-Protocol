@@ -6,12 +6,14 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 1446
 message NpcTalkReq {
   uint32 entity_id = 15;
   uint32 npc_entity_id = 4;
   uint32 talk_id = 1;
 }
 
+// CmdId: 26175
 message NpcTalkRsp {
   int32 retcode = 4;
   uint32 npc_entity_id = 3;
@@ -19,25 +21,30 @@ message NpcTalkRsp {
   uint32 entity_id = 2;
 }
 
+// CmdId: 28280
 message MeetNpcReq {
   uint32 npc_id = 12;
 }
 
+// CmdId: 25100
 message GetSceneNpcPositionReq {
   repeated uint32 npc_id_list = 1;
   uint32 scene_id = 9;
 }
 
+// CmdId: 24070
 message GetSceneNpcPositionRsp {
   repeated NpcPositionInfo npc_info_list = 12;
   int32 retcode = 14;
   uint32 scene_id = 3;
 }
 
+// CmdId: 6757
 message FinishedTalkIdListNotify {
   repeated uint32 finished_talk_id_list = 15;
 }
 
+// CmdId: 1912
 message MeetNpcRsp {
   int32 retcode = 11;
   uint32 npc_first_met_id = 15;

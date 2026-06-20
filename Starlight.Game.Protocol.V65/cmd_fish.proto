@@ -6,9 +6,11 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 21667
 message ExitFishingReq {
 }
 
+// CmdId: 27028
 message FishEscapeNotify {
   Vector pos = 8;
   repeated uint32 fish_id_list = 5;
@@ -16,23 +18,28 @@ message FishEscapeNotify {
   uint32 uid = 14;
 }
 
+// CmdId: 25704
 message FishAttractNotify {
   Vector pos = 10;
   repeated uint32 fish_id_list = 7;
   uint32 uid = 6;
 }
 
+// CmdId: 9899
 message FishChosenNotify {
   uint32 fish_id = 11;
 }
 
+// CmdId: 24475
 message FishBiteReq {
 }
 
+// CmdId: 29358
 message FishBaitGoneNotify {
   uint32 uid = 4;
 }
 
+// CmdId: 1008
 message FishCastRodReq {
   Vector pos = 12;
   uint32 bait_id = 2;
@@ -40,24 +47,29 @@ message FishCastRodReq {
   uint32 rod_id = 6;
 }
 
+// CmdId: 7145
 message FishBattleBeginRsp {
   int32 retcode = 14;
 }
 
+// CmdId: 1982
 message FishBattleEndReq {
   bool is_always_bonus = 7;
   uint32 max_bonus_time = 3;
   FishBattleResult battle_result = 4;
 }
 
+// CmdId: 6091
 message StartFishingReq {
   uint32 fish_pool_id = 4;
   uint32 rod_entity_id = 14;
 }
 
+// CmdId: 9540
 message FishBattleBeginReq {
 }
 
+// CmdId: 7399
 message FishBattleEndRsp {
   enum FishNoRewardReason {
     FishNoRewardReason_FISH_NO_REWARD_NONE = 0;
@@ -75,32 +87,39 @@ message FishBattleEndRsp {
   FishBattleResult battle_result = 6;
 }
 
+// CmdId: 22373
 message EnterFishingReq {
   uint32 fish_pool_id = 1;
 }
 
+// CmdId: 9405
 message StartFishingRsp {
   int32 retcode = 7;
   uint32 fish_pool_id = 3;
 }
 
+// CmdId: 2768
 message FishPoolDataNotify {
   uint32 entity_id = 4;
   uint32 today_fish_num = 15;
 }
 
+// CmdId: 25585
 message ExitFishingRsp {
   int32 retcode = 12;
 }
 
+// CmdId: 1918
 message FishBiteRsp {
   int32 retcode = 14;
 }
 
+// CmdId: 21266
 message FishCastRodRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 29921
 message EnterFishingRsp {
   uint32 fish_pool_id = 9;
   int32 retcode = 14;

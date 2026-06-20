@@ -6,16 +6,19 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 6669
 message UnionCmdNotify {
   repeated UnionCmd cmd_list = 7;
 }
 
+// CmdId: 5948
 message GmTalkRsp {
   string msg = 3;
   string retmsg = 7;
   int32 retcode = 14;
 }
 
+// CmdId: 8771
 message UpdateRedPointNotify {
   repeated RedPointData red_point_list = 12;
 }
@@ -39,29 +42,35 @@ message MsgParam {
   }
 }
 
+// CmdId: 4678
 message ServerTimeNotify {
   uint64 server_time = 1;
 }
 
+// CmdId: 1678
 message ClientReconnectNotify {
   ClientReconnectReason reason = 4;
 }
 
+// CmdId: 22579
 message ClientReportNotify {
   string report_type = 10;
   string report_value = 15;
 }
 
+// CmdId: 1719
 message CheckSegmentCRCNotify {
   repeated SegmentInfo info_list = 7;
 }
 
+// CmdId: 26996
 message GetOnlinePlayerListRsp {
   repeated OnlinePlayerInfo player_info_list = 2;
   uint32 param = 3;
   int32 retcode = 13;
 }
 
+// CmdId: 28603
 message WorldPlayerRTTNotify {
   repeated PlayerRTTInfo player_rtt_list = 8;
 }
@@ -74,6 +83,7 @@ message SegmentCRCInfo {
   uint32 offset = 8;
 }
 
+// CmdId: 22228
 message GetOnlinePlayerInfoRsp {
   OnlinePlayerInfo target_player_info = 6;
   int32 retcode = 8;
@@ -81,6 +91,7 @@ message GetOnlinePlayerInfoRsp {
   uint32 target_uid = 1;
 }
 
+// CmdId: 29231
 message PingReq {
   bytes JDGLEPNDCFF = 12;
   bytes FNPPAAIEDHG = 15;
@@ -92,17 +103,20 @@ message PingReq {
   uint64 memory_usage = 2;
 }
 
+// CmdId: 24017
 message PingRsp {
   uint32 client_time = 4;
   uint32 seq = 3;
   int32 retcode = 8;
 }
 
+// CmdId: 9067
 message ShowMessageNotify {
   repeated MsgParam params = 14;
   SvrMsgId msg_id = 1;
 }
 
+// CmdId: 29441
 message CheckSegmentCRCReq {
   repeated SegmentCRCInfo info_list = 15;
 }
@@ -112,9 +126,11 @@ message UnionCmd {
   uint32 message_id = 10;
 }
 
+// CmdId: 22224
 message GetOnlinePlayerListReq {
 }
 
+// CmdId: 23371
 message GetOnlinePlayerInfoReq {
   bool is_online_id = 9;
   oneof player_id {
@@ -125,6 +141,7 @@ message GetOnlinePlayerInfoReq {
   }
 }
 
+// CmdId: 2430
 message EchoNotify {
   string content = 7;
   uint32 seq_id = 9;

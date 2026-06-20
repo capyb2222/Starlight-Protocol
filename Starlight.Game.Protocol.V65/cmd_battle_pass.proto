@@ -35,11 +35,13 @@ message BattlePassMission {
   uint32 reward_battle_pass_point = 13;
 }
 
+// CmdId: 20265
 message TakeBattlePassMissionPointRsp {
   repeated uint32 mission_id_list = 1;
   int32 retcode = 14;
 }
 
+// CmdId: 4854
 message BattlePassMissionDelNotify {
   repeated uint32 del_mission_id_list = 1;
 }
@@ -70,6 +72,7 @@ message BattlePassSchedule {
   uint32 paid_platform_flags = 3;
 }
 
+// CmdId: 2094
 message BattlePassCurScheduleUpdateNotify {
   BattlePassSchedule cur_schedule = 9;
   bool have_cur_schedule = 1;
@@ -78,6 +81,7 @@ message BattlePassCurScheduleUpdateNotify {
   uint32 _battle_pass_plan = 10;
 }
 
+// CmdId: 3187
 message BattlePassAllDataNotify {
   BattlePassSchedule cur_schedule = 5;
   repeated BattlePassMission mission_list = 1;
@@ -93,29 +97,35 @@ message BattlePassRewardTakeOption {
   uint32 _battle_pass_plan = 15;
 }
 
+// CmdId: 6077
 message SetBattlePassViewedReq {
   uint32 schedule_id = 3;
 }
 
+// CmdId: 27359
 message SetBattlePassViewedRsp {
   uint32 schedule_id = 13;
   int32 retcode = 9;
 }
 
+// CmdId: 28575
 message TakeBattlePassRewardRsp {
   repeated ItemParam item_list = 4;
   repeated BattlePassRewardTakeOption take_option_list = 6;
   int32 retcode = 13;
 }
 
+// CmdId: 29669
 message TakeBattlePassRewardReq {
   repeated BattlePassRewardTakeOption take_option_list = 4;
 }
 
+// CmdId: 26806
 message BattlePassMissionUpdateNotify {
   repeated BattlePassMission mission_list = 8;
 }
 
+// CmdId: 1276
 message TakeBattlePassMissionPointReq {
   repeated uint32 mission_id_list = 12;
 }

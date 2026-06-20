@@ -20,14 +20,17 @@ message TowerFloorRecord {
   uint32 floor_id = 11;
 }
 
+// CmdId: 25842
 message TowerSurrenderReq {
   bool _is_reconfigure_party = 2;
 }
 
+// CmdId: 24236
 message TowerTeamSelectRsp {
   int32 retcode = 8;
 }
 
+// CmdId: 28123
 message TowerLevelEndNotify {
   repeated uint32 finished_star_cond_list = 1;
   repeated ItemParam reward_item_list = 5;
@@ -36,15 +39,18 @@ message TowerLevelEndNotify {
   uint32 next_floor_id = 14;
 }
 
+// CmdId: 1827
 message TowerBuffSelectReq {
   uint32 tower_buff_id = 14;
 }
 
+// CmdId: 3698
 message TowerTeamSelectReq {
   repeated TowerTeam tower_team_list = 5;
   uint32 floor_id = 8;
 }
 
+// CmdId: 9971
 message TowerCurLevelRecordChangeNotify {
   TowerCurLevelRecord cur_level_record = 2;
 }
@@ -71,6 +77,7 @@ message TowerCurLevelRecord {
   uint32 cur_level_index = 11;
 }
 
+// CmdId: 451
 message TowerBuffSelectRsp {
   int32 retcode = 12;
   uint32 tower_buff_id = 5;
@@ -85,6 +92,7 @@ message TowerMonthlyCombatRecord {
   TowerFightRecordPair LBFLFMPIKEI = 10;
 }
 
+// CmdId: 8017
 message TowerBriefDataNotify {
   uint32 schedule_start_time = 4;
   uint32 tower_schedule_id = 3;
@@ -96,10 +104,12 @@ message TowerBriefDataNotify {
   uint32 last_level_index = 2;
 }
 
+// CmdId: 9235
 message TowerGetFloorStarRewardReq {
   uint32 floor_id = 4;
 }
 
+// CmdId: 23525
 message TowerAllDataRsp {
   enum _TowerSkipFloorState {
     _TowerSkipFloorState_TOWER_SKIP_FLOOR_STATE_NONE = 0;
@@ -133,21 +143,25 @@ message TowerLevelRecord {
   uint32 level_id = 10;
 }
 
+// CmdId: 9097
 message TowerSurrenderRsp {
   int32 retcode = 15;
 }
 
+// CmdId: 4190
 message TowerDailyRewardProgressChangeNotify {
   uint32 IEIJAFCLJCJ = 14;
   uint32 PKFAOKAFNAG = 11;
 }
 
+// CmdId: 414
 message TowerLevelStarCondNotify {
   repeated TowerLevelStarCondData cond_data_list = 6;
   uint32 level_index = 9;
   uint32 floor_id = 5;
 }
 
+// CmdId: 8810
 message TowerEnterLevelRsp {
   repeated uint32 tower_buff_id_list = 12;
   uint32 floor_id = 10;
@@ -155,6 +169,7 @@ message TowerEnterLevelRsp {
   int32 retcode = 14;
 }
 
+// CmdId: 20077
 message TowerRecordHandbookRsp {
   repeated TowerMonthlyDetail monthly_detail_list = 1;
   int32 retcode = 13;
@@ -172,21 +187,25 @@ message TowerTeam {
   uint32 tower_team_id = 13;
 }
 
+// CmdId: 23210
 message TowerEnterLevelReq {
   bool KGDGBFHIPIH = 8;
   uint32 enter_point_id = 9;
 }
 
+// CmdId: 4413
 message TowerGetFloorStarRewardRsp {
   uint32 floor_id = 8;
   int32 retcode = 9;
 }
 
+// CmdId: 27115
 message TowerFloorRecordChangeNotify {
   repeated TowerFloorRecord tower_floor_record_list = 13;
   bool is_finished_entrance_floor = 7;
 }
 
+// CmdId: 26260
 message TowerAllDataReq {
   bool is_interact = 15;
 }

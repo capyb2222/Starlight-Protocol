@@ -4,6 +4,7 @@ syntax = "proto3";
 
 option csharp_namespace = "Starlight.Game.Protocol";
 
+// CmdId: 4395
 message PlayerDeathZoneNotify {
   uint32 cur_death_zone_id = 11;
 }
@@ -15,6 +16,7 @@ message RegionalPlayVar {
   uint32 type = 12;
 }
 
+// CmdId: 24909
 message DeathZoneInfoNotify {
   repeated DeathZoneInfo death_zone_info_list = 1;
 }
@@ -24,6 +26,7 @@ message DeathZoneInfo {
   uint32 id = 10;
 }
 
+// CmdId: 9870
 message RegionalPlayInfoNotify {
   string play_name = 2;
   repeated RegionalPlayVar var_list = 8;

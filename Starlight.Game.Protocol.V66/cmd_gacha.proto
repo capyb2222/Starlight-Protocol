@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 3880
 message GetGachaInfoRsp {
   repeated GachaInfo gacha_info_list = 5;
   uint32 daily_gacha_times = 14;
@@ -15,6 +16,7 @@ message GetGachaInfoRsp {
   bool IPAPAKHLNDJ = 10;
 }
 
+// CmdId: 6060
 message DoGachaReq {
   string gacha_tag = 6;
   uint32 gacha_schedule_id = 10;
@@ -23,6 +25,7 @@ message DoGachaReq {
   uint32 gacha_times = 9;
 }
 
+// CmdId: 9399
 message GachaWishRsp {
   uint32 gacha_schedule_id = 6;
   uint32 wish_item_id = 7;
@@ -32,6 +35,7 @@ message GachaWishRsp {
   uint32 wish_max_progress = 11;
 }
 
+// CmdId: 22378
 message GetGachaInfoReq {
 }
 
@@ -53,6 +57,7 @@ message GachaItem {
   bool is_gacha_item_new = 11;
 }
 
+// CmdId: 4034
 message DoGachaRsp {
   repeated GachaItem gacha_item_list = 12;
   uint32 cost_item_num = 15;
@@ -76,6 +81,7 @@ message DoGachaRsp {
   uint32 gacha_times_limit = 10;
 }
 
+// CmdId: 22851
 message GachaSimpleInfoNotify {
   bool is_new = 7;
 }
@@ -111,12 +117,14 @@ message GachaInfo {
   uint32 ten_cost_item_num = 15;
 }
 
+// CmdId: 1492
 message GachaWishReq {
   uint32 gacha_schedule_id = 4;
   uint32 item_id = 12;
   uint32 gacha_type = 15;
 }
 
+// CmdId: 7051
 message GachaOpenWishNotify {
   uint32 gacha_schedule_id = 11;
   uint32 gacha_type = 4;

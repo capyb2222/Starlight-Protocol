@@ -8,6 +8,7 @@ import "define.proto";
 import "cmd_ability.proto";
 import "cmd_scene.proto";
 
+// CmdId: 24546
 message EvtAvatarStandUpNotify {
   uint64 chair_id = 3;
   int32 direction = 5;
@@ -15,6 +16,7 @@ message EvtAvatarStandUpNotify {
   int32 performID = 7;
 }
 
+// CmdId: 8459
 message EvtRushMoveNotify {
   EvtRushMoveInfo evt_rush_move_info = 2;
   ForwardType forward_type = 11;
@@ -27,11 +29,13 @@ message EvtSyncTransform {
   uint32 entity_id = 2;
 }
 
+// CmdId: 6896
 message EvtBeingHitsCombineNotify {
   repeated EvtBeingHitInfo evt_being_hit_info_list = 1;
   ForwardType forward_type = 7;
 }
 
+// CmdId: 23894
 message EvtBulletDeactiveNotify {
   Vector disappear_pos = 14;
   ForwardType forward_type = 8;
@@ -44,11 +48,13 @@ message AiSyncInfo {
   uint32 entity_id = 3;
 }
 
+// CmdId: 9557
 message EvtDestroyGadgetNotify {
   ForwardType forward_type = 1;
   uint32 entity_id = 4;
 }
 
+// CmdId: 28739
 message EvtAvatarExitFocusNotify {
   Vector finish_forward = 7;
   uint32 entity_id = 6;
@@ -70,10 +76,12 @@ message EvtLightCoreMove {
   float max_absorb_time = 14;
 }
 
+// CmdId: 7278
 message EvtAiSyncSkillCdNotify {
   map<uint32, AiSkillCdInfo> ai_cd_map = 1;
 }
 
+// CmdId: 2447
 message EvtFaceToEntityNotify {
   uint32 entity_id = 1;
   uint32 face_entity_id = 3;
@@ -86,12 +94,14 @@ message AuthorityChange {
   uint32 entity_id = 9;
 }
 
+// CmdId: 507
 message MonsterAlertChangeNotify {
   repeated uint32 monster_entity_list = 14;
   uint32 is_alert = 9;
   uint32 avatar_entity_id = 2;
 }
 
+// CmdId: 7378
 message TriggerCreateGadgetToEquipPartNotify {
   string equip_part = 10;
   uint32 gadget_entity_id = 7;
@@ -99,6 +109,7 @@ message TriggerCreateGadgetToEquipPartNotify {
   uint32 entity_id = 5;
 }
 
+// CmdId: 9977
 message AnimatorForceSetAirMoveNotify {
   ForwardType forward_type = 15;
   uint32 entity_id = 2;
@@ -112,6 +123,7 @@ message EvtAnimatorParameterInfo {
   int32 name_id = 6;
 }
 
+// CmdId: 23449
 message EvtDoSkillSuccNotify {
   Vector forward = 14;
   ForwardType forward_type = 13;
@@ -124,6 +136,7 @@ message EvtSyncSkillAnchorPosition {
   uint32 entity_id = 5;
 }
 
+// CmdId: 446
 message EvtBeingHealedNotify {
   string MDFHMEGGEIH = 15;
   float real_heal_amount = 10;
@@ -133,6 +146,7 @@ message EvtBeingHealedNotify {
   uint32 target_id = 3;
 }
 
+// CmdId: 1895
 message EntityAuthorityChangeNotify {
   repeated AuthorityChange authority_change_list = 12;
 }
@@ -153,12 +167,14 @@ message EvtFixedRushMove {
   bool need_set_is_in_air = 8;
 }
 
+// CmdId: 20266
 message EvtAvatarLockChairReq {
   Vector position = 6;
   uint64 chair_id = 12;
   int32 direction = 2;
 }
 
+// CmdId: 9960
 message EvtSetAttackTargetNotify {
   EvtSetAttackTargetInfo evt_set_attack_target_info = 8;
   ForwardType forward_type = 4;
@@ -181,16 +197,19 @@ message EvtSyncEntityPositionInfo {
   uint32 normalized_time_compact = 11;
 }
 
+// CmdId: 28734
 message EvtBeingHitNotify {
   EvtBeingHitInfo being_hit_info = 10;
   ForwardType forward_type = 5;
 }
 
+// CmdId: 21124
 message DelTeamEntityNotify {
   repeated uint32 del_entity_id_list = 3;
   uint32 scene_id = 5;
 }
 
+// CmdId: 24442
 message EvtLocalGadgetOwnerLeaveSceneNotify {
   repeated _LifeByOwnerType _life_by_owner_type_list = 13;
   uint32 entity_id = 7;
@@ -218,6 +237,7 @@ message EvtGrapplingHookMove {
   float speed = 15;
 }
 
+// CmdId: 25070
 message EvtCreateGadgetNotify {
   repeated uint32 target_entity_id_list = 808;
   AbilityString ability_name = 591;
@@ -248,6 +268,7 @@ message EvtCreateGadgetNotify {
   ForwardType forward_type = 8;
 }
 
+// CmdId: 29384
 message ServerBuffChangeNotify {
   enum ServerBuffChangeType {
     ServerBuffChangeType_ADD_SERVER_BUFF = 0;
@@ -261,6 +282,7 @@ message ServerBuffChangeNotify {
   ServerBuffChangeType server_buff_change_type = 15;
 }
 
+// CmdId: 20197
 message MonsterForceAlertNotify {
   uint32 monster_entity_id = 3;
 }
@@ -271,11 +293,13 @@ message EvtSetAttackTargetInfo {
   uint32 attack_target_id = 7;
 }
 
+// CmdId: 23341
 message HostPlayerNotify {
   uint32 host_peer_id = 12;
   uint32 host_uid = 5;
 }
 
+// CmdId: 20014
 message EvtAvatarSitDownNotify {
   Vector position = 2;
   uint64 chair_id = 8;
@@ -283,6 +307,7 @@ message EvtAvatarSitDownNotify {
   uint32 entity_id = 1;
 }
 
+// CmdId: 24801
 message EvtBulletHitNotify {
   Vector hit_normal = 11;
   Vector hit_point = 14;
@@ -295,17 +320,20 @@ message EvtBulletHitNotify {
   int32 hit_box_index = 12;
 }
 
+// CmdId: 6592
 message EvtAvatarUpdateFocusNotify {
   Vector focus_forward = 9;
   uint32 entity_id = 12;
   ForwardType forward_type = 1;
 }
 
+// CmdId: 4810
 message CombatInvocationsNotify {
   repeated CombatInvokeEntry invoke_list = 13;
   uint32 client_sequence_id = 7;
 }
 
+// CmdId: 5765
 message EvtAvatarLockChairRsp {
   Vector position = 15;
   uint64 chair_id = 8;
@@ -314,6 +342,7 @@ message EvtAvatarLockChairRsp {
   int32 retcode = 11;
 }
 
+// CmdId: 26163
 message LuaSetOptionNotify {
   enum LuaOptionType {
     LuaOptionType_LUA_OPTION_NONE = 0;
@@ -324,11 +353,13 @@ message LuaSetOptionNotify {
   LuaOptionType option_type = 1;
 }
 
+// CmdId: 20640
 message EvtAnimatorStateChangedNotify {
   EvtAnimatorStateChangedInfo evt_animator_state_changed_info = 8;
   ForwardType forward_type = 1;
 }
 
+// CmdId: 5529
 message EvtEntityRenderersChangedNotify {
   EntityRendererChangedInfo renderer_changed_info = 4;
   ForwardType forward_type = 15;
@@ -341,11 +372,13 @@ message AiSkillCdInfo {
   map<uint32, uint32> skill_group_cd_map = 13;
 }
 
+// CmdId: 3438
 message AvatarEnterElementViewNotify {
   uint32 avatar_entity_id = 13;
   bool is_triggerd = 14;
 }
 
+// CmdId: 669
 message EvtAvatarEnterFocusNotify {
   Vector focus_forward = 5;
   ForwardType forward_type = 9;
@@ -371,6 +404,7 @@ message EvtCompensatePosDiffInfo {
   int32 face_angle_compact = 8;
 }
 
+// CmdId: 9522
 message EntityAiSyncNotify {
   repeated uint32 local_avatar_alerted_monster_list = 1;
   repeated AiSyncInfo info_list = 4;
@@ -383,20 +417,24 @@ message EvtCombatSteerMotionInfo {
   uint32 entity_id = 8;
 }
 
+// CmdId: 9904
 message EvtAiSyncCombatThreatInfoNotify {
   map<uint32, AiThreatInfo> combat_threat_info_map = 10;
 }
 
+// CmdId: 8199
 message EvtFaceToDirNotify {
   EvtFaceToDirInfo evt_face_to_dir_info = 10;
   ForwardType forward_type = 6;
 }
 
+// CmdId: 3110
 message EvtCostStaminaNotify {
   uint32 skill_id = 6;
   float cost_stamina = 2;
 }
 
+// CmdId: 8411
 message MassiveEntityElementOpBatchNotify {
   int32 entity_type = 10;
   int32 reaction_source_type = 15;
@@ -411,6 +449,7 @@ message MassiveEntityElementOpBatchNotify {
   }
 }
 
+// CmdId: 28081
 message EvtEntityStartDieEndNotify {
   uint32 die_state_flag = 10;
   ForwardType forward_type = 2;
@@ -418,6 +457,7 @@ message EvtEntityStartDieEndNotify {
   uint32 entity_id = 8;
 }
 
+// CmdId: 8758
 message EvtBulletMoveNotify {
   Vector cur_pos = 8;
   uint32 entity_id = 13;
@@ -425,6 +465,7 @@ message EvtBulletMoveNotify {
   bool IEFEMOCOLNO = 1;
 }
 
+// CmdId: 6289
 message EvtAnimatorParameterNotify {
   EvtAnimatorParameterInfo animator_param_info = 13;
   ForwardType forward_type = 8;
@@ -450,6 +491,7 @@ message EvtCombatForceSetPosInfo {
   uint32 ice_id = 2;
 }
 
+// CmdId: 8626
 message SyncTeamEntityNotify {
   repeated TeamEntityInfo team_entity_info_list = 15;
   uint32 scene_id = 5;

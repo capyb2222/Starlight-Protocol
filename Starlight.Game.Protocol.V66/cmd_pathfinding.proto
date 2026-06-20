@@ -11,6 +11,7 @@ message PBNavMeshTile {
   repeated Vector vecs = 12;
 }
 
+// CmdId: 2329
 message QueryPathReq {
   enum OptionType {
     OptionType_OPTION_NONE = 0;
@@ -28,10 +29,12 @@ message QueryPathReq {
   int32 query_id = 11;
 }
 
+// CmdId: 2355
 message PathfindingEnterSceneRsp {
   int32 retcode = 10;
 }
 
+// CmdId: 2358
 message QueryPathRsp {
   enum PathStatusType {
     PathStatusType_STATUS_FAIL = 0;
@@ -54,6 +57,7 @@ message GMObstacleInfo {
   int32 obstacle_id = 12;
 }
 
+// CmdId: 2335
 message GMShowNavMeshRsp {
   repeated PBNavMeshTile tiles = 2;
   int32 retcode = 1;
@@ -64,6 +68,7 @@ message QueryFilter {
   int32 type_id = 1;
 }
 
+// CmdId: 2389
 message ObstacleModifyNotify {
   repeated int32 FANLIIOLBCA = 1;
   repeated int32 remove_obstacle_ids = 15;
@@ -85,11 +90,13 @@ message ObstacleInfo {
   int32 obstacle_id = 11;
 }
 
+// CmdId: 2391
 message GMShowObstacleRsp {
   repeated GMObstacleInfo obstacles = 11;
   int32 retcode = 14;
 }
 
+// CmdId: 2349
 message PathfindingEnterSceneReq {
   repeated ObstacleInfo obstacles = 10;
   repeated int32 KKIDJCCDKCK = 4;

@@ -6,12 +6,14 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 5928
 message SetWidgetSlotReq {
   repeated WidgetSlotTag tag_list = 12;
   uint32 material_id = 5;
   WidgetSlotOp op = 10;
 }
 
+// CmdId: 4742
 message QuickUseWidgetReq {
   bool is_force_ignore_cd = 722;
   uint32 HMDAJNJJHIA = 1458;
@@ -26,6 +28,7 @@ message QuickUseWidgetReq {
   }
 }
 
+// CmdId: 9387
 message WidgetUpdateExtraCDReq {
   uint32 material_id = 4;
   WidgetExtraCdType extra_cd_type = 5;
@@ -45,11 +48,13 @@ message FireworksReformData {
   uint32 id = 4;
 }
 
+// CmdId: 23359
 message SetWidgetQuickSlotListReq {
   repeated uint32 material_id_list = 12;
   uint32 current_slot_num = 10;
 }
 
+// CmdId: 24738
 message WidgetDoBagReq {
   uint32 material_id = 10;
   oneof op_info {
@@ -62,6 +67,7 @@ message WidgetThunderBirdFeatherInfo {
   repeated uint32 entity_id_list = 11;
 }
 
+// CmdId: 23594
 message SetWidgetSlotRsp {
   repeated WidgetSlotTag tag_list = 15;
   uint32 material_id = 11;
@@ -69,6 +75,7 @@ message SetWidgetSlotRsp {
   WidgetSlotOp op = 3;
 }
 
+// CmdId: 7067
 message SorushWidgetDataNotify {
   SorushWidgetData sorush_widget_data = 8;
 }
@@ -78,6 +85,7 @@ message WidgetGadgetData {
   uint32 gadget_id = 8;
 }
 
+// CmdId: 3366
 message WidgetCaptureAnimalRsp {
   Vector pos = 8;
   int32 retcode = 14;
@@ -85,6 +93,7 @@ message WidgetCaptureAnimalRsp {
   uint32 entity_id = 6;
 }
 
+// CmdId: 28789
 message QuickUseWidgetRsp {
   int32 retcode = 4;
   uint32 material_id = 15;
@@ -97,10 +106,12 @@ message QuickUseWidgetRsp {
   }
 }
 
+// CmdId: 5228
 message SetUpLunchBoxWidgetReq {
   LunchBoxData lunch_box_data = 14;
 }
 
+// CmdId: 4514
 message AnchorPointOpRsp {
   uint32 anchor_point_id = 8;
   uint32 anchor_point_op_type = 14;
@@ -121,15 +132,18 @@ message WidgetSorushInfo {
   uint32 slot = 9;
 }
 
+// CmdId: 9756
 message FireworksLaunchDataNotify {
   repeated FireworksLaunchSchemeData scheme_data_list = 6;
   uint32 last_use_scheme_id = 1;
 }
 
+// CmdId: 22492
 message SkyCrystalDetectorDataUpdateNotify {
   SkyCrystalDetectorData sky_crystal_detector_data = 9;
 }
 
+// CmdId: 23766
 message SetWidgetQuickSlotListRsp {
   repeated uint32 material_id_list = 10;
   uint32 current_slot_num = 9;
@@ -149,6 +163,7 @@ message OneoffGatherPointDetectorData {
   uint32 material_id = 7;
 }
 
+// CmdId: 25897
 message AnchorPointDataNotify {
   repeated Uint32Pair anchor_point_material_next_usable_time_list = 9;
   repeated AnchorPointData anchor_point_list = 14;
@@ -161,10 +176,12 @@ message WidgetSlotData {
   WidgetSlotTag tag = 1;
 }
 
+// CmdId: 5860
 message ReformFireworksReq {
   FireworksReformData fireworks_reform_data = 9;
 }
 
+// CmdId: 1026
 message GetWidgetQuickSlotListReq {
 }
 
@@ -174,6 +191,7 @@ message WidgetCreatorInfo {
   WidgetCreatorOpType op_type = 9;
 }
 
+// CmdId: 2236
 message FireworksReformDataNotify {
   repeated FireworksReformData fireworks_reform_data_list = 11;
 }
@@ -183,30 +201,36 @@ message WidgetCreateLocationInfo {
   Vector rot = 5;
 }
 
+// CmdId: 22838
 message AllWidgetBackgroundActiveStateNotify {
   repeated uint32 background_active_widget_list = 15;
 }
 
+// CmdId: 9914
 message WidgetCoolDownNotify {
   repeated WidgetCoolDownData group_cool_down_data_list = 14;
   repeated WidgetCoolDownData normal_cool_down_data_list = 1;
 }
 
+// CmdId: 6805
 message GetWidgetQuickSlotListRsp {
   repeated uint32 material_id_list = 4;
   uint32 current_slot_num = 1;
   int32 retcode = 14;
 }
 
+// CmdId: 26335
 message WidgetUseAttachAbilityGroupChangeNotify {
   uint32 material_id = 1;
   bool is_attach = 12;
 }
 
+// CmdId: 21376
 message WidgetWeatherWizardDataNotify {
   uint32 shield_value = 2;
 }
 
+// CmdId: 7100
 message AnchorPointOpReq {
   uint32 anchor_point_op_type = 7;
   uint32 anchor_point_id = 10;
@@ -222,24 +246,29 @@ message WidgetCameraInfo {
   uint32 target_entity_id = 10;
 }
 
+// CmdId: 1440
 message ChangeWidgetBackgroundActiveStateReq {
   bool is_active = 13;
   uint32 material_id = 5;
 }
 
+// CmdId: 25593
 message WidgetGadgetAllDataNotify {
   repeated WidgetGadgetData widget_gadget_data = 4;
 }
 
+// CmdId: 8933
 message GetWidgetSlotReq {
 }
 
+// CmdId: 779
 message UseWidgetCreateGadgetReq {
   Vector pos = 2;
   Vector rot = 12;
   uint32 material_id = 1;
 }
 
+// CmdId: 4122
 message ChangeWidgetBackgroundActiveStateRsp {
   uint32 material_id = 4;
   int32 retcode = 15;
@@ -255,6 +284,7 @@ message WeatherWizardData {
   uint32 shield_value = 12;
 }
 
+// CmdId: 21068
 message WidgetGadgetDataNotify {
   WidgetGadgetData widget_gadget_data = 2;
 }
@@ -273,6 +303,7 @@ message FireworksLaunchParam {
   int32 value = 13;
 }
 
+// CmdId: 4310
 message OneoffGatherPointDetectorDataNotify {
   repeated OneoffGatherPointDetectorData oneoff_gather_point_detector_data_list = 12;
 }
@@ -284,17 +315,20 @@ message SkyCrystalDetectorData {
   bool is_hint_valid = 11;
 }
 
+// CmdId: 5861
 message GetWidgetSlotRsp {
   repeated WidgetSlotData slot_list = 14;
   int32 retcode = 9;
 }
 
+// CmdId: 7917
 message WidgetCaptureAnimalReq {
   Vector pos = 14;
   uint32 entity_id = 7;
   uint32 material_id = 1;
 }
 
+// CmdId: 218
 message WidgetReportReq {
   uint32 weather_wizard_shield_value = 1;
   bool HNMHHMMGPLL = 15;
@@ -303,22 +337,27 @@ message WidgetReportReq {
   uint32 material_id = 7;
 }
 
+// CmdId: 21614
 message ClientCollectorDataNotify {
   repeated ClientCollectorData client_collector_data_list = 15;
 }
 
+// CmdId: 23452
 message WidgetActiveChangeNotify {
   repeated WidgetSlotData widget_data_list = 10;
 }
 
+// CmdId: 26182
 message RemotePlayerWidgetNotify {
   repeated PlayerWidgetInfo player_widget_info_list = 1;
 }
 
+// CmdId: 20463
 message TreasureMapDetectorDataNotify {
   TreasureMapDetectorData data = 1;
 }
 
+// CmdId: 4854
 message WidgetUpdateExtraCDRsp {
   WidgetCoolDownData cool_data = 1;
   uint32 material_id = 5;
@@ -327,6 +366,7 @@ message WidgetUpdateExtraCDRsp {
   WidgetExtraCdType extra_cd_type = 8;
 }
 
+// CmdId: 20058
 message WidgetDoBagRsp {
   int32 retcode = 14;
   uint32 material_id = 10;
@@ -341,10 +381,12 @@ message AnchorPointData {
   uint32 material_id = 15;
 }
 
+// CmdId: 27723
 message LaunchFireworksReq {
   FireworksLaunchSchemeData scheme_data = 4;
 }
 
+// CmdId: 20049
 message AllWidgetDataNotify {
   repeated WidgetCoolDownData normal_cool_down_data_list = 2;
   SkyCrystalDetectorData sky_crystal_detector_data = 11;
@@ -365,6 +407,7 @@ message AllWidgetDataNotify {
   uint32 current_slot_num = 1840;
 }
 
+// CmdId: 28507
 message WidgetSlotChangeNotify {
   WidgetSlotData slot = 10;
   WidgetSlotOp op = 4;
@@ -376,11 +419,13 @@ message ClientCollectorData {
   uint32 curr_points = 15;
 }
 
+// CmdId: 29580
 message SetUpLunchBoxWidgetRsp {
   LunchBoxData lunch_box_data = 2;
   int32 retcode = 13;
 }
 
+// CmdId: 3352
 message WidgetGadgetDestroyNotify {
   uint32 entity_id = 13;
 }

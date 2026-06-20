@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 26451
 message AvatarEquipChangeNotify {
   SceneWeaponInfo weapon = 4;
   SceneReliquaryInfo reliquary = 13;
@@ -15,31 +16,37 @@ message AvatarEquipChangeNotify {
   uint64 equip_guid = 14;
 }
 
+// CmdId: 22981
 message SetEquipLockStateRsp {
   bool is_locked = 14;
   int32 retcode = 6;
   uint64 target_equip_guid = 3;
 }
 
+// CmdId: 27435
 message SetIsAutoUnlockSpecificEquipReq {
   bool is_auto_unlock_specific_equip = 9;
 }
 
+// CmdId: 28146
 message DestroyMaterialRsp {
   repeated uint32 item_id_list = 12;
   repeated uint32 item_count_list = 5;
   int32 retcode = 9;
 }
 
+// CmdId: 26526
 message BuyResinRsp {
   uint32 cur_value = 7;
   int32 retcode = 8;
 }
 
+// CmdId: 6626
 message ItemCdGroupTimeNotify {
   map<uint32, uint64> item_cd_map = 1;
 }
 
+// CmdId: 8012
 message ForgeQueueManipulateRsp {
   repeated ItemHint return_item_list = 2;
   repeated ItemHint extra_output_item_list = 5;
@@ -48,18 +55,21 @@ message ForgeQueueManipulateRsp {
   int32 retcode = 1;
 }
 
+// CmdId: 25397
 message TakeoffEquipRsp {
   uint32 slot = 11;
   int32 retcode = 9;
   uint64 avatar_guid = 4;
 }
 
+// CmdId: 28985
 message WeaponAwakenReq {
   repeated uint64 item_guid_list = 9;
   uint64 target_weapon_guid = 6;
   uint32 _awaken_material_count = 3;
 }
 
+// CmdId: 21529
 message ForgeDataNotify {
   repeated uint32 forge_id_list = 1;
   map<uint32, ForgeQueueData> forge_queue_map = 11;
@@ -71,6 +81,7 @@ message MaterilaInfo {
   uint32 count = 2;
 }
 
+// CmdId: 28129
 message UseItemReq {
   repeated uint32 _option_idx_list = 2;
   bool is_enter_mp_dungeon_team = 11;
@@ -80,22 +91,26 @@ message UseItemReq {
   uint32 option_idx = 15;
 }
 
+// CmdId: 1236
 message WearEquipReq {
   uint64 equip_guid = 5;
   uint64 avatar_guid = 12;
 }
 
+// CmdId: 29634
 message ReliquaryPromoteReq {
   uint64 item_guid = 11;
   uint64 target_guid = 8;
 }
 
+// CmdId: 26815
 message McoinExchangeHcoinRsp {
   uint32 hcoin = 8;
   int32 retcode = 9;
   uint32 mcoin_cost = 15;
 }
 
+// CmdId: 26571
 message StoreItemChangeNotify {
   enum StoreItemChangeReason {
     StoreItemChangeReason_OTHERS = 0;
@@ -107,39 +122,46 @@ message StoreItemChangeNotify {
   StoreType store_type = 7;
 }
 
+// CmdId: 1327
 message MaterialDeleteReturnNotify {
   map<uint32, uint32> delete_material_map = 10;
   map<uint32, uint32> return_item_map = 8;
   MaterialDeleteReturnType type = 15;
 }
 
+// CmdId: 29881
 message ForgeGetQueueDataRsp {
   map<uint32, ForgeQueueData> forge_queue_map = 2;
   int32 retcode = 15;
   uint32 max_queue_num = 3;
 }
 
+// CmdId: 6629
 message AvatarCardChangeReq {
   uint32 count = 9;
   uint32 item_id = 5;
   uint64 avatar_guid = 1;
 }
 
+// CmdId: 1843
 message ForgeQueueDataNotify {
   map<uint32, ForgeQueueData> forge_queue_map = 12;
   repeated uint32 removed_forge_queue_list = 7;
 }
 
+// CmdId: 4248
 message StoreItemDelNotify {
   repeated uint64 guid_list = 11;
   StoreType store_type = 1;
 }
 
+// CmdId: 2056
 message SetEquipLockStateReq {
   bool is_locked = 1;
   uint64 target_equip_guid = 4;
 }
 
+// CmdId: 3201
 message WeaponAwakenRsp {
   map<uint32, uint32> old_affix_level_map = 14;
   map<uint32, uint32> cur_affix_level_map = 10;
@@ -149,12 +171,14 @@ message WeaponAwakenRsp {
   uint32 target_weapon_awaken_level = 9;
 }
 
+// CmdId: 6986
 message ResinChangeNotify {
   uint32 cur_value = 4;
   uint32 cur_buy_count = 13;
   uint32 next_add_timestamp = 6;
 }
 
+// CmdId: 8715
 message WeaponUpgradeRsp {
   repeated ItemParam item_param_list = 8;
   uint32 cur_level = 11;
@@ -163,24 +187,28 @@ message WeaponUpgradeRsp {
   uint64 target_weapon_guid = 1;
 }
 
+// CmdId: 13
 message CalcWeaponUpgradeReturnItemsRsp {
   repeated ItemParam item_param_list = 15;
   uint64 target_weapon_guid = 3;
   int32 retcode = 8;
 }
 
+// CmdId: 29554
 message DropItemRsp {
   int32 retcode = 6;
   StoreType store_type = 10;
   uint64 guid = 2;
 }
 
+// CmdId: 6707
 message CalcWeaponUpgradeReturnItemsReq {
   repeated ItemParam item_param_list = 14;
   repeated uint64 food_weapon_guid_list = 9;
   uint64 target_weapon_guid = 5;
 }
 
+// CmdId: 28864
 message ItemAddHintNotify {
   repeated ItemHint overflow_transformed_item_list = 11;
   Vector position = 14;
@@ -192,45 +220,54 @@ message ItemAddHintNotify {
   uint32 reason = 9;
 }
 
+// CmdId: 26313
 message ForgeStartRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 5798
 message DestroyMaterialReq {
   repeated MaterilaInfo material_list = 6;
 }
 
+// CmdId: 4595
 message WeaponPromoteReq {
   uint64 target_weapon_guid = 8;
 }
 
+// CmdId: 4982
 message ForgeQueueManipulateReq {
   ForgeQueueManipulateType manipulate_type = 13;
   uint32 forge_queue_id = 15;
 }
 
+// CmdId: 29681
 message ForgeStartReq {
   uint32 forge_id = 1;
   uint32 avatar_id = 9;
   uint32 forge_count = 6;
 }
 
+// CmdId: 7428
 message WearEquipRsp {
   uint64 equip_guid = 4;
   int32 retcode = 9;
   uint64 avatar_guid = 5;
 }
 
+// CmdId: 1920
 message WeaponUpgradeReq {
   repeated uint64 food_weapon_guid_list = 4;
   repeated ItemParam item_param_list = 9;
   uint64 target_weapon_guid = 12;
 }
 
+// CmdId: 7415
 message TakeMaterialDeleteReturnRsp {
   int32 retcode = 1;
 }
 
+// CmdId: 24810
 message CheckAddItemExceedLimitNotify {
   enum ItemExceedLimitMsgType {
     ItemExceedLimitMsgType_ITEM_EXCEED_LIMIT_MSG_DEFAULT = 0;
@@ -246,6 +283,7 @@ message CheckAddItemExceedLimitNotify {
   bool is_drop = 1;
 }
 
+// CmdId: 5130
 message CombineDataNotify {
   repeated uint32 combine_id_list = 15;
 }
@@ -260,20 +298,24 @@ message ForgeQueueData {
   uint32 unfinish_count = 10;
 }
 
+// CmdId: 21016
 message SetIsAutoUnlockSpecificEquipRsp {
   int32 retcode = 2;
 }
 
+// CmdId: 24003
 message ReliquaryDecomposeReq {
   repeated uint64 guid_list = 13;
   uint32 target_count = 9;
   uint32 config_id = 10;
 }
 
+// CmdId: 21401
 message GrantRewardNotify {
   Reward reward = 2;
 }
 
+// CmdId: 9130
 message WeaponPromoteRsp {
   uint64 target_weapon_guid = 12;
   uint32 old_promote_level = 4;
@@ -281,10 +323,12 @@ message WeaponPromoteRsp {
   int32 retcode = 3;
 }
 
+// CmdId: 21954
 message TakeMaterialDeleteReturnReq {
   MaterialDeleteReturnType type = 11;
 }
 
+// CmdId: 22480
 message ReliquaryUpgradeRsp {
   repeated uint32 old_append_prop_list = 4;
   repeated uint32 cur_append_prop_list = 6;
@@ -295,12 +339,14 @@ message ReliquaryUpgradeRsp {
   int32 retcode = 8;
 }
 
+// CmdId: 23022
 message CombineReq {
   uint64 avatar_guid = 15;
   uint32 combine_id = 2;
   uint32 combine_count = 4;
 }
 
+// CmdId: 7211
 message DropHintNotify {
   Vector rotation = 15;
   repeated uint32 item_id_list = 10;
@@ -309,6 +355,7 @@ message DropHintNotify {
   uint32 entity_id = 9;
 }
 
+// CmdId: 6646
 message StoreWeightLimitNotify {
   StoreType store_type = 8;
   uint32 material_count_limit = 3;
@@ -320,12 +367,14 @@ message StoreWeightLimitNotify {
   uint32 weight_limit = 7;
 }
 
+// CmdId: 24104
 message PlayerStoreNotify {
   repeated Item item_list = 3;
   uint32 weight_limit = 2;
   StoreType store_type = 6;
 }
 
+// CmdId: 1374
 message UseItemRsp {
   repeated uint32 _option_idx_list = 10;
   uint64 target_guid = 15;
@@ -335,11 +384,13 @@ message UseItemRsp {
   uint32 item_id = 5;
 }
 
+// CmdId: 4188
 message McoinExchangeHcoinReq {
   uint32 hcoin = 9;
   uint32 mcoin_cost = 11;
 }
 
+// CmdId: 24404
 message DropItemReq {
   Vector pos = 11;
   uint64 guid = 9;
@@ -347,6 +398,7 @@ message DropItemReq {
   uint32 count = 14;
 }
 
+// CmdId: 3877
 message ReliquaryDecomposeRsp {
   repeated uint64 guid_list = 7;
   int32 retcode = 13;
@@ -360,9 +412,11 @@ message ItemHint {
   uint64 guid = 4;
 }
 
+// CmdId: 21350
 message ForgeGetQueueDataReq {
 }
 
+// CmdId: 28428
 message CombineRsp {
   repeated ItemParam total_extra_item_list = 7;
   repeated ItemParam cost_item_list = 10;
@@ -376,27 +430,32 @@ message CombineRsp {
   uint64 avatar_guid = 6;
 }
 
+// CmdId: 1060
 message CombineFormulaDataNotify {
   bool is_locked = 1;
   uint32 combine_id = 5;
 }
 
+// CmdId: 332
 message ReliquaryUpgradeReq {
   repeated ItemParam item_param_list = 4;
   repeated uint64 food_reliquary_guid_list = 6;
   uint64 target_reliquary_guid = 11;
 }
 
+// CmdId: 9729
 message ForgeFormulaDataNotify {
   bool is_locked = 11;
   uint32 forge_id = 15;
 }
 
+// CmdId: 941
 message TakeoffEquipReq {
   uint64 avatar_guid = 6;
   uint32 slot = 9;
 }
 
+// CmdId: 355
 message ReliquaryPromoteRsp {
   repeated uint32 cur_append_prop_list = 10;
   repeated uint32 old_append_prop_list = 5;

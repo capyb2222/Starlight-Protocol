@@ -6,11 +6,13 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 2311
 message GMShowObstacleRsp {
   repeated GMObstacleInfo obstacles = 1;
   int32 retcode = 10;
 }
 
+// CmdId: 2301
 message QueryPathReq {
   enum OptionType {
     OptionType_OPTION_NONE = 0;
@@ -28,10 +30,12 @@ message QueryPathReq {
   uint32 scene_id = 11;
 }
 
+// CmdId: 2392
 message PathfindingEnterSceneRsp {
   int32 retcode = 5;
 }
 
+// CmdId: 2334
 message QueryPathRsp {
   enum PathStatusType {
     PathStatusType_STATUS_FAIL = 0;
@@ -63,6 +67,7 @@ message QueryFilter {
   int32 area_mask = 2;
 }
 
+// CmdId: 2322
 message PathfindingEnterSceneReq {
   repeated int32 EHFGODDHDCH = 6;
   repeated ObstacleInfo obstacles = 9;
@@ -100,11 +105,13 @@ message PBNavMeshTile {
   repeated PBNavMeshPoly polys = 5;
 }
 
+// CmdId: 2396
 message GMShowNavMeshRsp {
   repeated PBNavMeshTile tiles = 12;
   int32 retcode = 11;
 }
 
+// CmdId: 2351
 message ObstacleModifyNotify {
   repeated int32 remove_obstacle_ids = 5;
   repeated int32 MHKNLFHCAGO = 11;

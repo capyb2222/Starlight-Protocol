@@ -6,14 +6,17 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 26143
 message BonusActivityInfoReq {
 }
 
+// CmdId: 6080
 message GetSignInRewardReq {
   uint32 schedule_id = 6;
   uint32 reward_day = 13;
 }
 
+// CmdId: 20891
 message GetBonusActivityRewardReq {
   uint32 bonus_activity_id = 3;
   uint32 _hexenzirkel_reward_index = 9;
@@ -32,15 +35,18 @@ message SignInInfo {
   uint32 begin_time = 6;
 }
 
+// CmdId: 3873
 message BonusActivityUpdateNotify {
   repeated BonusActivityInfo bonus_activity_info_list = 1;
 }
 
+// CmdId: 5628
 message BonusActivityInfoRsp {
   repeated BonusActivityInfo bonus_activity_info_list = 15;
   int32 retcode = 5;
 }
 
+// CmdId: 26796
 message SignInInfoRsp {
   repeated SignInInfo sign_in_info_list = 9;
   int32 retcode = 7;
@@ -51,16 +57,19 @@ message SignInData {
   uint32 day_count = 2;
 }
 
+// CmdId: 26779
 message OpActivityStateNotify {
   repeated OpActivityTagBriefInfo opened_op_activity_info_list = 1;
   repeated uint32 finished_bonus_activity_id_list = 7;
 }
 
+// CmdId: 21511
 message GetSignInRewardRsp {
   SignInInfo sign_in_info = 6;
   int32 retcode = 4;
 }
 
+// CmdId: 26739
 message GetBonusActivityRewardRsp {
   BonusActivityInfo bonus_activity_info_list = 9;
   int32 retcode = 1;

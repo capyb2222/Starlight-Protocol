@@ -6,16 +6,19 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 6135
 message ToTheMoonEnterSceneRsp {
   int32 retcode = 7;
 }
 
+// CmdId: 6179
 message ToTheMoonRemoveObstacleReq {
   int32 handle = 13;
   int32 query_id = 15;
   uint32 scene_id = 9;
 }
 
+// CmdId: 6138
 message ToTheMoonAddObstacleReq {
   ToTheMoonObstacleInfo obstacle = 8;
   bool use_edge = 15;
@@ -23,6 +26,7 @@ message ToTheMoonAddObstacleReq {
   uint32 scene_id = 6;
 }
 
+// CmdId: 6120
 message ToTheMoonEnterSceneReq {
   uint32 scene_id = 11;
   uint32 MKKMMJGAIPD = 1;
@@ -30,6 +34,7 @@ message ToTheMoonEnterSceneReq {
   uint32 BAOJKCNOHJC = 13;
 }
 
+// CmdId: 6185
 message ToTheMoonObstaclesModifyNotify {
   repeated int32 remove_obstacle_ids = 4;
   repeated ToTheMoonObstacleInfo add_obstacles = 15;
@@ -37,6 +42,7 @@ message ToTheMoonObstaclesModifyNotify {
   uint32 scene_id = 5;
 }
 
+// CmdId: 6128
 message ToTheMoonQueryPathReq {
   enum OptionType {
     OptionType_OPTION_NONE = 0;
@@ -76,6 +82,7 @@ message DynamicSVONode {
   int64 index = 8;
 }
 
+// CmdId: 6146
 message ToTheMoonQueryPathRsp {
   enum PathStatusType {
     PathStatusType_STATUS_FAIL = 0;

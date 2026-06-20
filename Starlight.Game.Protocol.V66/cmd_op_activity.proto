@@ -16,15 +16,18 @@ message OpActivityInfo {
   }
 }
 
+// CmdId: 8116
 message OpActivityDataNotify {
   repeated OpActivityInfo op_activity_info_list = 15;
 }
 
+// CmdId: 23421
 message GetOpActivityInfoRsp {
   repeated OpActivityInfo op_activity_info_list = 15;
   int32 retcode = 9;
 }
 
+// CmdId: 9610
 message OpActivityUpdateNotify {
   OpActivityInfo op_activity_info = 3;
 }

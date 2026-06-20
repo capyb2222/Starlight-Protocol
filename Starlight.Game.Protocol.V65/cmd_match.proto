@@ -16,12 +16,14 @@ message GeneralMatchInfo {
   uint32 match_id = 7;
 }
 
+// CmdId: 22022
 message PlayerApplyEnterMpAfterMatchAgreedNotify {
   OnlinePlayerInfo src_player_info = 11;
   uint32 matchserver_id = 2;
   MatchType match_type = 6;
 }
 
+// CmdId: 5395
 message PlayerMatchAgreedResultNotify {
   enum Reason {
     Reason_SUCC = 0;
@@ -36,17 +38,20 @@ message PlayerMatchAgreedResultNotify {
   MatchType match_type = 12;
 }
 
+// CmdId: 23722
 message PlayerCancelMatchRsp {
   MatchType match_type = 1;
   int32 retcode = 14;
 }
 
+// CmdId: 24967
 message PlayerMatchStopNotify {
   MatchType match_type = 15;
   MatchReason reason = 9;
   uint32 host_uid = 14;
 }
 
+// CmdId: 26412
 message PlayerStartMatchReq {
   FPCLNOGOJHM FMLDNGABCGE = 1799;
   repeated uint32 match_param_list = 8;
@@ -56,6 +61,7 @@ message PlayerStartMatchReq {
   uint32 match_id = 15;
 }
 
+// CmdId: 21790
 message PlayerConfirmMatchReq {
   bool is_agreed = 11;
   MatchType match_type = 2;
@@ -66,10 +72,12 @@ message MatchPlayerInfo {
   bool is_agreed = 14;
 }
 
+// CmdId: 23249
 message PlayerCancelMatchReq {
   MatchType match_type = 10;
 }
 
+// CmdId: 24973
 message PlayerStartMatchRsp {
   FPCLNOGOJHM FMLDNGABCGE = 1807;
   repeated IOFOHPDGEBN KFDLMDMNFOI = 1653;
@@ -82,6 +90,7 @@ message PlayerStartMatchRsp {
   uint32 match_id = 6;
 }
 
+// CmdId: 8994
 message PlayerConfirmMatchRsp {
   int32 retcode = 6;
   uint32 match_id = 1;
@@ -89,12 +98,14 @@ message PlayerConfirmMatchRsp {
   bool is_agreed = 10;
 }
 
+// CmdId: 20712
 message PlayerGetForceQuitBanInfoRsp {
   uint32 expire_time = 5;
   int32 retcode = 15;
   uint32 match_id = 14;
 }
 
+// CmdId: 27517
 message PlayerMatchInfoNotify {
   FPCLNOGOJHM FMLDNGABCGE = 1324;
   repeated uint32 match_param_list = 7;
@@ -107,6 +118,7 @@ message PlayerMatchInfoNotify {
   MatchType match_type = 3;
 }
 
+// CmdId: 28059
 message PlayerMatchSuccNotify {
   GCGMatchInfo gcg_match_info = 9;
   GeneralMatchInfo general_match_info = 14;
@@ -117,6 +129,7 @@ message PlayerMatchSuccNotify {
   uint32 dungeon_id = 1;
 }
 
+// CmdId: 8480
 message PlayerGetForceQuitBanInfoReq {
 }
 

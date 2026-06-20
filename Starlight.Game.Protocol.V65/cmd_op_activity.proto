@@ -20,15 +20,18 @@ message BonusOpActivityInfo {
   uint32 left_bonus_count = 1;
 }
 
+// CmdId: 26298
 message OpActivityUpdateNotify {
   OpActivityInfo op_activity_info = 10;
 }
 
+// CmdId: 4795
 message GetOpActivityInfoRsp {
   repeated OpActivityInfo op_activity_info_list = 8;
   int32 retcode = 10;
 }
 
+// CmdId: 715
 message OpActivityDataNotify {
   repeated OpActivityInfo op_activity_info_list = 8;
 }

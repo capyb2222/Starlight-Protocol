@@ -10,6 +10,7 @@ import "cmd_gallery.proto";
 import "cmd_social.proto";
 import "cmd_tower.proto";
 
+// CmdId: 26229
 message DungeonChallengeBeginNotify {
   repeated uint32 param_list = 12;
   repeated uint32 uid_list = 9;
@@ -19,6 +20,7 @@ message DungeonChallengeBeginNotify {
   uint32 challenge_index = 5;
 }
 
+// CmdId: 29702
 message PlayerQuitDungeonReq {
   bool is_quit_immediately = 11;
   uint32 point_id = 10;
@@ -32,13 +34,16 @@ message DungeonCandidateTeamAvatar {
   }
 }
 
+// CmdId: 4133
 message DungeonPlayerDieRsp {
   int32 retcode = 4;
 }
 
+// CmdId: 29328
 message DungeonCandidateTeamLeaveReq {
 }
 
+// CmdId: 29886
 message DungeonCandidateTeamSetChangingAvatarRsp {
   int32 retcode = 5;
 }
@@ -53,15 +58,18 @@ message CrystalLinkDungeonSettleInfo {
   uint32 level_id = 15;
 }
 
+// CmdId: 6652
 message DungeonWayPointNotify {
   repeated uint32 active_way_point_list = 5;
   bool is_add = 2;
 }
 
+// CmdId: 20108
 message DungeonWayPointActivateReq {
   uint32 way_point_id = 14;
 }
 
+// CmdId: 20684
 message DungeonRestartInviteNotify {
   uint32 point_id = 11;
   uint32 player_uid = 8;
@@ -69,27 +77,32 @@ message DungeonRestartInviteNotify {
   uint32 cd = 1;
 }
 
+// CmdId: 29910
 message DungeonCandidateTeamKickReq {
   uint32 player_uid = 8;
 }
 
+// CmdId: 4979
 message DungeonInterruptChallengeReq {
   uint32 group_id = 15;
   uint32 challenge_index = 4;
   uint32 challenge_id = 8;
 }
 
+// CmdId: 25975
 message ChallengeDataNotify {
   uint32 param_index = 13;
   uint32 value = 11;
   uint32 challenge_index = 9;
 }
 
+// CmdId: 26670
 message DungeonCandidateTeamPlayerLeaveNotify {
   uint32 player_uid = 13;
   DungeonCandidateTeamPlayerLeaveReason reason = 6;
 }
 
+// CmdId: 8636
 message DungeonRestartRsp {
   uint32 point_id = 2;
   int32 retcode = 9;
@@ -105,6 +118,7 @@ message DungeonEntryInfo {
   uint32 dungeon_id = 10;
 }
 
+// CmdId: 23507
 message DungeonCandidateTeamKickRsp {
   int32 retcode = 12;
 }
@@ -116,6 +130,7 @@ message ChallengeRecord {
   uint32 challenge_id = 1;
 }
 
+// CmdId: 28647
 message PlayerEnterDungeonReq {
   DungeonEnterPosInfo enter_pos_info = 13;
   bool _is_continue = 4;
@@ -124,32 +139,39 @@ message PlayerEnterDungeonReq {
   uint32 point_id = 5;
 }
 
+// CmdId: 3902
 message DungeonCandidateTeamSetReadyReq {
   bool is_ready = 14;
 }
 
+// CmdId: 4841
 message DungeonCandidateTeamRefuseNotify {
   uint32 player_uid = 9;
 }
 
+// CmdId: 22802
 message DungeonCandidateTeamChangeAvatarReq {
   repeated uint64 avatar_guid_list = 11;
 }
 
+// CmdId: 24194
 message PlayerEnterDungeonRsp {
   uint32 point_id = 11;
   uint32 dungeon_id = 5;
   int32 retcode = 7;
 }
 
+// CmdId: 6831
 message ChallengeRecordNotify {
   repeated ChallengeRecord challenge_record_list = 14;
   uint32 group_id = 8;
 }
 
+// CmdId: 21201
 message DungeonRestartReq {
 }
 
+// CmdId: 1805
 message DungeonEntryInfoReq {
   repeated Uint32Pair scene_point_id_list = 5;
   uint32 scene_id = 10;
@@ -157,6 +179,7 @@ message DungeonEntryInfoReq {
   uint32 point_id = 13;
 }
 
+// CmdId: 9821
 message DungeonDieOptionRsp {
   PlayerDieOption die_option = 5;
   uint32 revive_count = 7;
@@ -168,11 +191,13 @@ message DungeonEnterPosInfo {
   uint32 quest_id = 14;
 }
 
+// CmdId: 21528
 message DungeonRestartInviteReplyNotify {
   uint32 player_uid = 5;
   bool is_accept = 10;
 }
 
+// CmdId: 8870
 message PlayerQuitDungeonRsp {
   uint32 point_id = 12;
   int32 retcode = 4;
@@ -189,6 +214,7 @@ message CustomDungeonResultInfo {
   uint64 dungeon_guid = 12;
 }
 
+// CmdId: 479
 message DungeonChallengeFinishNotify {
   map<uint32, StrengthenPointData> strengthen_point_data_map = 12;
   uint32 time_cost = 7;
@@ -216,34 +242,41 @@ message DailyDungeonEntryInfo {
   bool is_quick_open = 15;
 }
 
+// CmdId: 9095
 message DungeonCandidateTeamSetReadyRsp {
   int32 retcode = 6;
 }
 
+// CmdId: 23184
 message DungeonCandidateTeamCreateReq {
   uint32 dungeon_id = 13;
   uint32 point_id = 15;
 }
 
+// CmdId: 71
 message GetDailyDungeonEntryInfoReq {
   uint32 scene_id = 7;
 }
 
+// CmdId: 24468
 message MistTrialFloorLevelNotify {
   uint32 floor_level = 7;
   uint32 dungeon_scene_id = 5;
 }
 
+// CmdId: 24752
 message DungeonCandidateTeamLeaveRsp {
   int32 retcode = 10;
 }
 
+// CmdId: 23385
 message DungeonRestartInviteReplyRsp {
   int32 retcode = 10;
   bool is_trans_point = 15;
   bool is_accept = 13;
 }
 
+// CmdId: 29641
 message DungeonDataNotify {
   map<uint32, uint32> dungeon_data_map = 10;
   oneof detail {
@@ -257,11 +290,13 @@ message DungeonDataNotify {
   }
 }
 
+// CmdId: 6290
 message DungeonCandidateTeamInviteRsp {
   repeated uint32 invalid_player_uids = 1;
   int32 retcode = 3;
 }
 
+// CmdId: 23477
 message DungeonWayPointActivateRsp {
   int32 retcode = 8;
   uint32 way_point_id = 13;
@@ -276,6 +311,7 @@ message EffigyChallengeV2SettleInfo {
   uint32 PALOKEOIHME = 5;
 }
 
+// CmdId: 20990
 message DungeonPlayerDieNotify {
   AbilityString OFGJNKPNMIN = 7;
   map<uint32, StrengthenPointData> strengthen_point_data_map = 9;
@@ -291,6 +327,7 @@ message DungeonPlayerDieNotify {
   }
 }
 
+// CmdId: 27542
 message DungeonEntryInfoRsp {
   repeated DungeonEntryPointInfo dungeon_entry_point_list = 14;
   repeated DungeonEntryInfo dungeon_entry_list = 15;
@@ -301,10 +338,12 @@ message DungeonEntryInfoRsp {
   uint32 _first_pass_reward_status = 2;
 }
 
+// CmdId: 29977
 message DungeonCandidateTeamSetChangingAvatarReq {
   bool is_changing_avatar = 5;
 }
 
+// CmdId: 4958
 message DungeonPreloadMonsterNotify {
   repeated PlatformType platform_list = 3;
   repeated uint32 monster_id_list = 7;
@@ -335,10 +374,12 @@ message SummerTimeV2DungeonSettleInfo {
   uint32 APJNNFHHAJL = 3;
 }
 
+// CmdId: 28911
 message DungeonRestartInviteReplyReq {
   bool is_accept = 1;
 }
 
+// CmdId: 6036
 message DungeonShowReminderNotify {
   uint32 reminder_id = 14;
 }
@@ -351,9 +392,11 @@ message DungeonEntryPointInfo {
   uint32 recommend_dungeon_id = 8;
 }
 
+// CmdId: 791
 message InteractDailyDungeonInfoNotify {
 }
 
+// CmdId: 23929
 message DungeonCandidateTeamReplyInviteRsp {
   bool is_trans_point = 2;
   uint32 dungeon_id = 13;
@@ -365,16 +408,19 @@ message StrengthenPointData {
   uint32 JOFHNBJKJGB = 13;
 }
 
+// CmdId: 21583
 message DungeonReviseLevelNotify {
   uint32 revise_level = 5;
   uint32 dungeon_id = 12;
   uint32 scene_level = 13;
 }
 
+// CmdId: 9485
 message DungeonCandidateTeamCreateRsp {
   int32 retcode = 12;
 }
 
+// CmdId: 5846
 message DungeonCandidateTeamInfoNotify {
   repeated DungeonCandidateTeamAvatar avatar_list = 10;
   repeated uint32 ready_player_uid = 12;
@@ -386,6 +432,7 @@ message DungeonCandidateTeamInfoNotify {
   }
 }
 
+// CmdId: 2288
 message DungeonDieOptionReq {
   bool is_quit_immediately = 15;
   PlayerDieOption die_option = 3;
@@ -398,29 +445,35 @@ message ChallengeBrief {
   uint32 cur_progress = 3;
 }
 
+// CmdId: 452
 message DungeonCandidateTeamInviteNotify {
   uint32 vaild_deadline_time_sec = 10;
   uint32 player_uid = 7;
   uint32 dungeon_id = 1;
 }
 
+// CmdId: 9457
 message DungeonSlipRevivePointActivateRsp {
   int32 retcode = 13;
   uint32 slip_revive_point_id = 1;
 }
 
+// CmdId: 27128
 message DungeonCandidateTeamInviteReq {
   repeated uint32 player_uids = 11;
 }
 
+// CmdId: 7786
 message DungeonCandidateTeamChangeAvatarRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 1065
 message DungeonSlipRevivePointActivateReq {
   uint32 slip_revive_point_id = 12;
 }
 
+// CmdId: 23965
 message DungeonPlayerDieReq {
   PlayerDieType die_type = 5;
   uint32 dungeon_id = 11;
@@ -435,6 +488,7 @@ message InstableSprayDungeonSettleInfo {
   bool is_new_record = 4;
 }
 
+// CmdId: 8756
 message DungeonSettleNotify {
   map<uint32, StrengthenPointData> strengthen_point_data_map = 3;
   repeated uint32 fail_cond_list = 14;
@@ -519,6 +573,7 @@ message DungeonSettleNotify {
   }
 }
 
+// CmdId: 21922
 message DungeonInterruptChallengeRsp {
   int32 retcode = 4;
   uint32 group_id = 2;
@@ -526,15 +581,18 @@ message DungeonInterruptChallengeRsp {
   uint32 challenge_id = 5;
 }
 
+// CmdId: 20553
 message GetDailyDungeonEntryInfoRsp {
   repeated DailyDungeonEntryInfo daily_dungeon_info_list = 8;
   int32 retcode = 9;
 }
 
+// CmdId: 23375
 message DungeonCandidateTeamReplyInviteReq {
   bool is_accept = 6;
 }
 
+// CmdId: 23452
 message DungeonCandidateTeamDismissNotify {
   DungeonCandidateTeamDismissReason reason = 15;
   uint32 player_uid = 14;

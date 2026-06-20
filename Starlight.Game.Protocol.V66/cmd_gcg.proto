@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 1413
 message GCGInviteGuestBattleRsp {
   uint32 punish_end_time = 8;
   int32 retcode = 4;
@@ -14,16 +15,19 @@ message GCGInviteGuestBattleRsp {
   uint32 confirm_end_time = 2;
 }
 
+// CmdId: 20409
 message GCGDSChangeDeckNameReq {
   string name = 15;
   bool is_only_check = 7;
   uint32 deck_id = 6;
 }
 
+// CmdId: 22740
 message GCGHeartBeatNotify {
   uint32 server_seq = 15;
 }
 
+// CmdId: 26105
 message GCGDSDeckUpdateNotify {
   bool is_valid = 14;
   uint32 deck_id = 1;
@@ -86,6 +90,7 @@ message GCGArenaHistoryDeckDetailInfo {
   uint32 win_count = 15;
 }
 
+// CmdId: 29326
 message GCGBasicDataNotify {
   repeated uint32 level_reward_taken_list = 5;
   uint32 exp = 10;
@@ -123,6 +128,7 @@ message GCGSkillPreviewExtraInfo {
   repeated GCGSkillPreviewCardInfo FHBAJALBNOG = 15;
 }
 
+// CmdId: 1215
 message GCGMessagePackNotify {
   repeated GCGMessagePack msg_pack_list = 15;
   uint32 server_seq = 11;
@@ -141,6 +147,7 @@ message GCGOperationAttack {
   uint32 skill_id = 13;
 }
 
+// CmdId: 4644
 message GCGSettleNotify {
   repeated uint32 finished_challenge_id_list = 9;
   repeated uint32 forbid_finish_challenge_list = 14;
@@ -164,6 +171,7 @@ message GCGBossChallengeData {
   uint32 id = 14;
 }
 
+// CmdId: 28340
 message GCGWeekChallengeInfoNotify {
   repeated ItemParam PFJCMGKLBLG = 6;
   repeated GCGWeekChallengeInfo challenge_info_list = 11;
@@ -234,6 +242,7 @@ message GCGMessage {
   }
 }
 
+// CmdId: 8341
 message GCGApplyInviteBattleRsp {
   int32 retcode = 5;
   uint32 punish_end_time = 1;
@@ -255,6 +264,7 @@ message GCGSkillPreviewTokenChangeInfo {
   repeated GCGSkillPreviewTokenInfo token_change_list = 7;
 }
 
+// CmdId: 4297
 message GCGStartChallengeRsp {
   int32 retcode = 8;
   uint32 config_id = 2;
@@ -274,6 +284,7 @@ message GCGPlayCardTargetParam {
   repeated uint32 card_guid_list = 1;
 }
 
+// CmdId: 7649
 message GCGTCInviteRsp {
   uint32 character_id = 6;
   int32 retcode = 12;
@@ -328,6 +339,7 @@ message GCGPVEIntention {
   uint32 card_guid = 5;
 }
 
+// CmdId: 29666
 message GCGGrowthLevelRewardNotify {
   repeated uint32 level_reward_taken_list = 15;
 }
@@ -390,6 +402,7 @@ message GCGOpTimer {
   fixed64 time_stamp = 13;
 }
 
+// CmdId: 28674
 message GCGGrowthLevelNotify {
   uint32 exp = 11;
   uint32 level = 2;
@@ -429,6 +442,7 @@ message GCGMsgSkillResult {
   uint32 skill_id = 7;
 }
 
+// CmdId: 20628
 message GCGReplaySetFavoriteReq {
   bool is_favorite = 14;
   uint32 id = 2;
@@ -440,6 +454,7 @@ message GCGMsgDiceReroll {
   uint32 controller_id = 14;
 }
 
+// CmdId: 4402
 message GCGTavernNpcInfoNotify {
   repeated GCGTavernNpcInfo EGNFECIADPP = 1;
   repeated GCGTavernNpcInfo MBGGIGJIGJF = 5;
@@ -514,6 +529,7 @@ message GCGDamageDetail {
   uint32 skill_id = 11;
 }
 
+// CmdId: 28731
 message GCGSetArenaDeckReq {
   uint32 schedule_id = 6;
   uint32 deck_id = 8;
@@ -547,16 +563,19 @@ message GCGTavernNpcInfo {
 message GCGOperationDiscoverRefresh {
 }
 
+// CmdId: 29269
 message GCGTCTavernChallengeUpdateNotify {
   GCGTCTavernChallengeData tavern_challenge = 12;
 }
 
+// CmdId: 8952
 message GCGLevelChallengeNotify {
   repeated GCGLevelData level_list = 6;
   repeated uint32 unlock_world_challenge_list = 14;
   repeated GCGBossChallengeData unlock_boss_challenge_list = 2;
 }
 
+// CmdId: 25704
 message GCGDSCardProficiencyNotify {
   uint32 card_id = 15;
   uint32 proficiency = 10;
@@ -589,6 +608,7 @@ message GCGMessagePack {
   uint32 action_trans_id = 1;
 }
 
+// CmdId: 29630
 message GCGSkillPreviewNotify {
   repeated GCGChangeOnstageInfo change_onstage_preview_list = 7;
   repeated FPGJABFDIGL NIEKHPHDJHK = 13;
@@ -607,6 +627,7 @@ message GCGMsgPVEIntentionChange {
 message GCGOperationSurrender {
 }
 
+// CmdId: 24496
 message GCGStartChallengeByCheckRewardRsp {
   repeated uint32 IDEHDANIGGA = 7;
   repeated uint32 DEDLCNKHBNO = 6;
@@ -616,11 +637,13 @@ message GCGStartChallengeByCheckRewardRsp {
   uint32 level_id = 1;
 }
 
+// CmdId: 1547
 message GCGLevelChallengeFinishNotify {
   repeated uint32 finished_challenge_id_list = 1;
   uint32 level_id = 10;
 }
 
+// CmdId: 22780
 message GCGDeckHonorCharacterInfoNotify {
   repeated uint32 character_card_list = 7;
 }
@@ -641,6 +664,7 @@ message GCGSkillLimitsInfo {
   uint32 skill_id = 13;
 }
 
+// CmdId: 7458
 message GCGDSDeckSaveReq {
   repeated uint32 card_list = 3;
   string name = 14;
@@ -669,6 +693,7 @@ message GCGSkillPreviewReactionInfo {
   uint32 KEGDDGCJFLN = 9;
 }
 
+// CmdId: 8660
 message GCGSettleOptionRsp {
   int32 retcode = 2;
   GCGSettleOption option = 4;
@@ -692,6 +717,7 @@ message GCGMsgReactionEnd {
   uint32 skill_id = 2;
 }
 
+// CmdId: 9361
 message GCGAskDuelRsp {
   GCGDuel duel = 12;
   int32 retcode = 13;
@@ -707,6 +733,7 @@ message GCGWaitingCharacter {
   uint32 cond_count = 7;
 }
 
+// CmdId: 28289
 message GCGHintNotify {
   enum GCGHintType {
     GCGHintType_GCG_HINT_NONE = 0;
@@ -722,26 +749,31 @@ message GCGSkillPreviewHpInfo {
   bool is_revive = 7;
 }
 
+// CmdId: 25143
 message GCGOperationReq {
   GCGOperation op = 1;
   uint32 NGOMCAEDDAK = 5;
   uint32 BNOPJGCLBFL = 13;
 }
 
+// CmdId: 3844
 message GCGTCTavernChallengeDataNotify {
   repeated GCGTCTavernChallengeData tavern_challenge_list = 8;
 }
 
+// CmdId: 21594
 message GCGInviteBattleNotify {
   uint32 festival_mode_type = 7;
   uint32 confirm_end_time = 6;
 }
 
+// CmdId: 3903
 message GCGTCInviteReq {
   uint32 level_id = 5;
   uint32 character_id = 8;
 }
 
+// CmdId: 24969
 message GCGDSDeckSaveRsp {
   int32 retcode = 7;
   bool is_valid = 9;
@@ -749,6 +781,7 @@ message GCGDSDeckSaveRsp {
   uint32 deck_id = 4;
 }
 
+// CmdId: 6016
 message GCGDSDataNotify {
   repeated GCGDSCardData card_list = 8;
   repeated GCGDSDeckData deck_list = 6;
@@ -758,11 +791,13 @@ message GCGDSDataNotify {
   uint32 cur_deck_id = 9;
 }
 
+// CmdId: 711
 message GCGInviteGuestBattleReq {
   uint32 uid = 5;
   uint32 festival_mode_type = 10;
 }
 
+// CmdId: 23144
 message GCGReplaySetFavoriteRsp {
   bool is_favorite = 7;
   uint32 id = 2;
@@ -773,12 +808,14 @@ message GCGOperationReroll {
   repeated uint32 dice_index_list = 8;
 }
 
+// CmdId: 29189
 message GCGDuelCompareNotify {
   string KHLPMGEEGME = 2;
   string FBAECFIDIIB = 4;
   bool is_success = 1;
 }
 
+// CmdId: 21934
 message GCGDSChangeDeckNameRsp {
   string name = 13;
   bool is_only_check = 1;
@@ -801,6 +838,7 @@ message GCGCard {
   uint32 id = 11;
 }
 
+// CmdId: 23219
 message GCGDSCardNumChangeNotify {
   uint32 num = 8;
   uint32 card_id = 15;
@@ -817,6 +855,7 @@ message GCGMsgRemoveCards {
   GCGReason reason = 8;
 }
 
+// CmdId: 27137
 message GCGReplayAskDuelRsp {
   repeated GCGMessagePack msg_pack_list = 12;
   GCGDuel duel = 4;
@@ -879,15 +918,18 @@ message GCGMsgDiceRoll {
   uint32 controller_id = 4;
 }
 
+// CmdId: 28603
 message GCGDSBanCardNotify {
   repeated uint32 card_list = 11;
 }
 
+// CmdId: 27152
 message GCGChallengeUpdateNotify {
   GCGDuelChallenge challenge = 8;
   uint32 server_seq = 1;
 }
 
+// CmdId: 3933
 message GCGBossChallengeUpdateNotify {
   GCGBossChallengeData boss_challenge = 7;
 }
@@ -907,6 +949,7 @@ message GCGSelectOnStageCostInfo {
   uint32 card_guid = 12;
 }
 
+// CmdId: 5667
 message GCGTCTavernInfoNotify {
   uint32 character_id = 14;
   uint32 level_id = 13;
@@ -927,16 +970,19 @@ message GCGToken {
   uint32 key = 1;
 }
 
+// CmdId: 27743
 message GCGSettleOptionReq {
   GCGSettleOption option = 10;
 }
 
+// CmdId: 28172
 message GCGDSChangeCardFaceRsp {
   uint32 face_type = 9;
   int32 retcode = 2;
   uint32 card_id = 6;
 }
 
+// CmdId: 27894
 message GCGGameCreateFailReasonNotify {
   enum GCGGameCreateReason {
     GCGGameCreateReason_REASON_NONE = 0;

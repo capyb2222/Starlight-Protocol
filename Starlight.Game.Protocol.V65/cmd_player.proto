@@ -6,17 +6,20 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 22659
 message PlayerGameTimeByLuaNotify {
   uint32 sim_speed = 10;
   uint32 uid = 13;
   uint32 game_time = 7;
 }
 
+// CmdId: 25302
 message PlayerCompoundMaterialReq {
   uint32 count = 11;
   uint32 compound_id = 4;
 }
 
+// CmdId: 20386
 message PlayerCompoundMaterialRsp {
   CompoundQueueData compound_que_data = 12;
   int32 retcode = 14;
@@ -27,10 +30,12 @@ message GameplayRecommendationElementReliquaryRequest {
   uint32 element_type = 9;
 }
 
+// CmdId: 24358
 message PlayerNicknameNotify {
   string nickname = 5;
 }
 
+// CmdId: 2500
 message PlayerIpRegionNotify {
   string ip_code = 12;
 }
@@ -43,21 +48,25 @@ message GameplayRecommendationReliquaryRequest {
   uint32 equip_type = 12;
 }
 
+// CmdId: 25894
 message AdjustWorldLevelRsp {
   uint32 after_world_level = 9;
   int32 retcode = 2;
   uint32 cd_over_time = 3;
 }
 
+// CmdId: 22835
 message SetPlayerPropRsp {
   int32 retcode = 4;
 }
 
+// CmdId: 20934
 message SetOpenStateReq {
   uint32 value = 14;
   uint32 key = 9;
 }
 
+// CmdId: 4838
 message GetPlayerTokenRsp {
   string sign = 1842;
   string game_biz = 2042;
@@ -102,11 +111,13 @@ message GetPlayerTokenRsp {
   uint32 minors_reg_min_age = 1040;
 }
 
+// CmdId: 2686
 message PlayerCookArgsRsp {
   float qte_range_ratio = 7;
   int32 retcode = 10;
 }
 
+// CmdId: 9350
 message PlayerTimeNotify {
   bool is_paused = 11;
   uint64 player_time = 8;
@@ -120,21 +131,25 @@ message CompoundQueueData {
   uint32 compound_id = 8;
 }
 
+// CmdId: 24975
 message PlayerLevelRewardUpdateNotify {
   repeated uint32 level_list = 15;
 }
 
+// CmdId: 2486
 message SetOpenStateRsp {
   int32 retcode = 14;
   uint32 key = 13;
   uint32 value = 8;
 }
 
+// CmdId: 9491
 message TakeBackGivingItemRsp {
   uint32 giving_id = 15;
   int32 retcode = 2;
 }
 
+// CmdId: 1321
 message SetPlayerNameRsp {
   string nick_name = 1;
   int32 retcode = 11;
@@ -145,12 +160,14 @@ message CookRecipeData {
   uint32 recipe_id = 4;
 }
 
+// CmdId: 29099
 message TakeCompoundOutputRsp {
   repeated int32 PDKAPEJMHNC = 10;
   repeated ItemParam item_list = 11;
   int32 retcode = 5;
 }
 
+// CmdId: 5677
 message PlayerDataNotify {
   string nick_name = 1;
   map<uint32, PropValue> prop_map = 8;
@@ -159,6 +176,7 @@ message PlayerDataNotify {
   uint32 region_id = 14;
 }
 
+// CmdId: 3599
 message ChangeGameTimeReq {
   bool is_force_set = 15;
   uint32 extra_days = 10;
@@ -175,18 +193,22 @@ message GivingRecord {
   bool is_finished = 7;
 }
 
+// CmdId: 8453
 message TakePlayerLevelRewardReq {
   uint32 level = 13;
 }
 
+// CmdId: 796
 message PlayerForceExitReq {
 }
 
+// CmdId: 25460
 message CookDataNotify {
   repeated CookRecipeData recipe_data_list = 3;
   uint32 grade = 12;
 }
 
+// CmdId: 5382
 message GetGameplayRecommendationReq {
   uint32 avatar_id = 6;
   uint32 type = 15;
@@ -201,12 +223,14 @@ message GetGameplayRecommendationReq {
   }
 }
 
+// CmdId: 29433
 message ItemGivingReq {
   repeated ItemParam item_param_list = 11;
   map<uint64, uint32> item_guid_count_map = 7;
   uint32 giving_id = 9;
 }
 
+// CmdId: 21639
 message RemoveRandTaskInfoNotify {
   enum FinishReason {
     FinishReason_DEFAULT = 0;
@@ -220,31 +244,37 @@ message RemoveRandTaskInfoNotify {
   bool is_succ = 7;
 }
 
+// CmdId: 9620
 message AddRandTaskInfoNotify {
   Vector pos = 14;
   uint32 rand_task_id = 11;
 }
 
+// CmdId: 28699
 message TakePlayerLevelRewardRsp {
   uint32 level = 2;
   uint32 reward_id = 9;
   int32 retcode = 15;
 }
 
+// CmdId: 2905
 message DailyTaskUnlockedCitiesNotify {
   repeated uint32 unlocked_city_list = 11;
 }
 
+// CmdId: 5073
 message AntiAddictNotify {
   string level = 3;
   string msg = 11;
   int32 msg_type = 8;
 }
 
+// CmdId: 9100
 message DailyTaskScoreRewardNotify {
   uint32 reward_id = 2;
 }
 
+// CmdId: 24786
 message PlayerLuaShellNotify {
   bytes lua_shell = 8;
   LuaShellType shell_type = 12;
@@ -252,6 +282,7 @@ message PlayerLuaShellNotify {
   uint32 id = 1;
 }
 
+// CmdId: 21346
 message PlayerLoginRsp {
   map<uint32, BlockInfo> block_info_map = 184;
   string register_cps = 798;
@@ -298,6 +329,7 @@ message PlayerLoginRsp {
   double total_tick_time = 1366;
 }
 
+// CmdId: 29809
 message DailyTaskDataNotify {
   repeated Uint32Pair _finished_uid_daily_task_list = 14;
   bool is_taken_score_reward = 11;
@@ -305,6 +337,7 @@ message DailyTaskDataNotify {
   uint32 finished_num = 15;
 }
 
+// CmdId: 1624
 message DataResVersionNotify {
   enum DataResVersionOpType {
     DataResVersionOpType_OP_TYPE_NONE = 0;
@@ -326,6 +359,7 @@ message DataResVersionNotify {
   DataResVersionOpType op_type = 3;
 }
 
+// CmdId: 2182
 message DailyTaskProgressNotify {
   DailyTaskInfo info = 14;
 }
@@ -335,20 +369,24 @@ message GameplayRecommendationReliquaryMainPropData {
   uint32 permillage = 3;
 }
 
+// CmdId: 738
 message AdjustWorldLevelReq {
   uint32 cur_world_level = 7;
   uint32 expect_world_level = 10;
 }
 
+// CmdId: 1277
 message PlayerPropChangeNotify {
   uint32 prop_delta = 11;
   uint32 prop_type = 10;
 }
 
+// CmdId: 29980
 message PlayerSetPauseRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 8116
 message PlayerCookRsp {
   repeated ItemParam extral_item_list = 11;
   CookRecipeData recipe_data = 7;
@@ -358,6 +396,7 @@ message PlayerCookRsp {
   uint32 qte_quality = 5;
 }
 
+// CmdId: 3778
 message TakeCompoundOutputReq {
   bool _is_claim_all = 5;
   uint32 compound_id = 2;
@@ -369,6 +408,7 @@ message ShortAbilityHashPair {
   sfixed32 ability_config_hash = 6;
 }
 
+// CmdId: 25323
 message PlayerCookReq {
   uint32 assist_avatar = 10;
   uint32 qte_quality = 12;
@@ -378,22 +418,27 @@ message PlayerCookReq {
   uint32 _cooking_gadget_config_id = 11;
 }
 
+// CmdId: 20989
 message PlayerSetLanguageReq {
   uint32 language_type = 4;
 }
 
+// CmdId: 9818
 message CookGradeDataNotify {
   uint32 grade = 11;
 }
 
+// CmdId: 24154
 message OpenStateChangeNotify {
   map<uint32, uint32> open_state_map = 9;
 }
 
+// CmdId: 28026
 message CookRecipeDataNotify {
   CookRecipeData recipe_data = 4;
 }
 
+// CmdId: 9642
 message GivingRecordChangeNotify {
   GivingRecord giving_record = 6;
   bool is_deactive = 4;
@@ -404,25 +449,30 @@ message TaskVar {
   uint32 key = 14;
 }
 
+// CmdId: 23198
 message GivingRecordNotify {
   repeated GivingRecord giving_record_list = 13;
 }
 
+// CmdId: 9195
 message GetCompoundDataRsp {
   repeated uint32 unlock_compound_list = 9;
   repeated CompoundQueueData compound_que_data_list = 10;
   int32 retcode = 6;
 }
 
+// CmdId: 25738
 message PlayerRandomCookReq {
   repeated ItemParam material_list = 6;
 }
 
+// CmdId: 6964
 message PlayerCookArgsReq {
   uint32 recipe_id = 10;
   uint32 assist_avatar = 12;
 }
 
+// CmdId: 6253
 message CompoundUnlockNotify {
   uint32 compound_id = 13;
 }
@@ -433,6 +483,7 @@ message GameplayRecommendationReliquaryResponse {
   uint32 equip_type = 6;
 }
 
+// CmdId: 21773
 message PlayerCompoundMaterialBoostRsp {
   repeated ItemParam take_item_list = 15;
   repeated CompoundQueueData compound_que_data_list = 5;
@@ -440,22 +491,26 @@ message PlayerCompoundMaterialBoostRsp {
   int32 retcode = 2;
 }
 
+// CmdId: 21392
 message WorldOwnerDailyTaskNotify {
   repeated DailyTaskInfo task_list = 13;
   uint32 filter_city_id = 9;
   uint32 finished_daily_task_num = 15;
 }
 
+// CmdId: 26090
 message ItemGivingRsp {
   uint32 giving_id = 4;
   uint32 giving_group_id = 7;
   int32 retcode = 15;
 }
 
+// CmdId: 287
 message OpenStateUpdateNotify {
   map<uint32, uint32> open_state_map = 4;
 }
 
+// CmdId: 27020
 message PlayerSetPauseReq {
   bool is_paused = 5;
 }
@@ -475,41 +530,50 @@ message DailyTaskInfo {
   uint32 finish_progress = 4;
 }
 
+// CmdId: 9285
 message CompoundDataNotify {
   repeated CompoundQueueData compound_que_data_list = 1;
   repeated uint32 unlock_compound_list = 15;
 }
 
+// CmdId: 23571
 message PlayerInjectFixNotify {
   bytes inject_fix = 1;
   uint32 id = 9;
 }
 
+// CmdId: 27553
 message DailyTaskFilterCityRsp {
   int32 retcode = 10;
   uint32 city_id = 15;
 }
 
+// CmdId: 5293
 message ClientLockGameTimeNotify {
   bool is_lock = 9;
 }
 
+// CmdId: 28316
 message TaskVarNotify {
   repeated TaskVar task_var_list = 2;
 }
 
+// CmdId: 8228
 message PlayerNicknameAuditDataNotify {
   ContentAuditInfo info = 12;
 }
 
+// CmdId: 20084
 message PlayerSetLanguageRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 7172
 message TakeBackGivingItemReq {
   uint32 giving_id = 7;
 }
 
+// CmdId: 5899
 message PlayerPropNotify {
   map<uint32, PropValue> prop_map = 12;
 }
@@ -519,19 +583,23 @@ message GameplayRecommendationSkillResponse {
   uint32 skill_depot_id = 7;
 }
 
+// CmdId: 2232
 message ClientSetGameTimeReq {
   bool is_force_set = 8;
   uint32 game_time = 7;
   uint32 client_game_time = 11;
 }
 
+// CmdId: 2984
 message ServerDisconnectClientNotify {
   uint32 data = 3;
 }
 
+// CmdId: 22050
 message GetCompoundDataReq {
 }
 
+// CmdId: 2502
 message PlayerCompoundMaterialBoostReq {
   uint32 target_compound_group_id = 15;
   bool is_boost_all = 4;
@@ -539,6 +607,7 @@ message PlayerCompoundMaterialBoostReq {
   uint32 consume_material_count = 13;
 }
 
+// CmdId: 22738
 message GetPlayerTokenReq {
   string PEPFJDEKDCL = 14;
   string account_uid = 1;
@@ -570,21 +639,25 @@ message GetPlayerTokenReq {
   uint32 authkey_ver = 1824;
 }
 
+// CmdId: 6881
 message PlayerForceExitRsp {
   int32 retcode = 12;
 }
 
+// CmdId: 4118
 message ClientTriggerEventNotify {
   uint32 force_id = 4;
   EventTriggerType event_type = 7;
 }
 
+// CmdId: 4519
 message PlayerGameTimeNotify {
   uint32 game_time = 14;
   bool is_home = 10;
   uint32 uid = 6;
 }
 
+// CmdId: 21034
 message PlayerLoginReq {
   string device_name = 7;
   string device_info = 13;
@@ -642,6 +715,7 @@ message PlayerLoginReq {
   uint32 target_uid = 5;
 }
 
+// CmdId: 9429
 message ClientSetGameTimeRsp {
   repeated uint32 LCKCMFJPLDF = 12;
   int32 retcode = 15;
@@ -649,12 +723,14 @@ message ClientSetGameTimeRsp {
   uint32 game_time = 8;
 }
 
+// CmdId: 24435
 message GetNextResourceInfoRsp {
   ResVersionConfig next_res_version_config = 2;
   string next_resource_url = 3;
   int32 retcode = 1;
 }
 
+// CmdId: 29917
 message GetGameplayRecommendationRsp {
   uint32 avatar_id = 12;
   int32 retcode = 13;
@@ -670,10 +746,12 @@ message GetGameplayRecommendationRsp {
   }
 }
 
+// CmdId: 3145
 message SetPlayerNameReq {
   string nick_name = 12;
 }
 
+// CmdId: 9461
 message PlayerLogoutReq {
   enum Reason {
     Reason_DISCONNECT = 0;
@@ -690,16 +768,19 @@ message PlayerLogoutReq {
   Reason reason = 11;
 }
 
+// CmdId: 26900
 message SetPlayerPropReq {
   repeated PropValue prop_list = 4;
 }
 
+// CmdId: 23793
 message ChangeGameTimeRsp {
   uint32 extra_days = 12;
   int32 retcode = 10;
   uint32 cur_game_time = 11;
 }
 
+// CmdId: 6639
 message SetPlayerBornDataReq {
   string nick_name = 7;
   uint32 avatar_id = 13;

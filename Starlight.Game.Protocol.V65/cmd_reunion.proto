@@ -6,10 +6,12 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 8702
 message GetReunionPrivilegeInfoReq {
   uint32 privilege_id = 9;
 }
 
+// CmdId: 24287
 message TakeReunionWatcherRewardReq {
   uint32 mission_id = 9;
   uint32 watcher_id = 7;
@@ -23,6 +25,7 @@ message ReunionWatcherInfo {
   uint32 reward_unlock_time = 2;
 }
 
+// CmdId: 3099
 message TakeReunionWatcherRewardRsp {
   ReunionMissionInfo mission_info = 8;
   uint32 mission_id = 6;
@@ -30,6 +33,7 @@ message TakeReunionWatcherRewardRsp {
   uint32 watcher_id = 10;
 }
 
+// CmdId: 6059
 message ReunionActivateNotify {
   ReunionBriefInfo reunion_brief_info = 15;
   bool is_activate = 12;
@@ -43,6 +47,7 @@ message ReunionPrivilegeInfo {
   uint32 cur_day_count = 10;
 }
 
+// CmdId: 5953
 message TakeReunionSignInRewardReq {
   uint32 reward_day = 2;
   uint32 config_id = 13;
@@ -69,33 +74,40 @@ message ReunionBriefInfo {
   uint32 mission_id = 11;
 }
 
+// CmdId: 21731
 message GetReunionMissionInfoRsp {
   ReunionMissionInfo mission_info = 13;
   int32 retcode = 1;
 }
 
+// CmdId: 22321
 message ReunionDailyRefreshNotify {
   ReunionBriefInfo reunion_brief_info = 1;
 }
 
+// CmdId: 24090
 message GetReunionMissionInfoReq {
   uint32 mission_id = 5;
 }
 
+// CmdId: 9173
 message TakeReunionMissionRewardReq {
   uint32 reward_id = 1;
   uint32 mission_id = 13;
   uint32 reward_index = 9;
 }
 
+// CmdId: 25810
 message ReunionBriefInfoReq {
 }
 
+// CmdId: 1915
 message ReunionPrivilegeChangeNotify {
   ReunionPrivilegeInfo privilege_info = 12;
   uint32 GDPPOEFPPBL = 3;
 }
 
+// CmdId: 9646
 message TakeReunionFirstGiftRewardRsp {
   int32 retcode = 10;
   int32 reward_id = 13;
@@ -108,22 +120,26 @@ message ReunionSignInInfo {
   uint32 config_id = 9;
 }
 
+// CmdId: 7200
 message UpdateReunionWatcherNotify {
   ReunionWatcherInfo watcher_info = 4;
   uint32 mission_id = 1;
 }
 
+// CmdId: 23913
 message GetReunionPrivilegeInfoRsp {
   ReunionPrivilegeInfo privilege_info = 4;
   int32 retcode = 10;
 }
 
+// CmdId: 7884
 message ReunionBriefInfoRsp {
   ReunionBriefInfo reunion_brief_info = 11;
   bool is_activate = 1;
   int32 retcode = 2;
 }
 
+// CmdId: 21094
 message TakeReunionMissionRewardRsp {
   ReunionMissionInfo mission_info = 13;
   uint32 reward_index = 1;
@@ -131,6 +147,7 @@ message TakeReunionMissionRewardRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 22677
 message GetReunionSignInInfoRsp {
   ReunionSignInInfo sign_in_info = 14;
   int32 retcode = 5;
@@ -147,10 +164,12 @@ message ReunionMissionInfo {
   uint32 mission_id = 6;
 }
 
+// CmdId: 27387
 message GetReunionSignInInfoReq {
   uint32 sign_in_config_id = 5;
 }
 
+// CmdId: 1333
 message TakeReunionSignInRewardRsp {
   ReunionSignInInfo sign_in_info = 5;
   int32 retcode = 12;

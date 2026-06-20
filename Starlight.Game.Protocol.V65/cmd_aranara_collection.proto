@@ -6,10 +6,12 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 24191
 message AranaraCollectionDataNotify {
   repeated AranaraCollectionSuite collection_suite_list = 15;
 }
 
+// CmdId: 1269
 message AddAranaraCollectionNotify {
   AranaraCollectionState from_state = 10;
   uint32 collection_id = 4;

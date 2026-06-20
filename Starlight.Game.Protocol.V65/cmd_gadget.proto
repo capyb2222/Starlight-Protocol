@@ -6,6 +6,7 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 20449
 message FoundationRsp {
   uint32 point_config_id = 2;
   FoundationOpType op_type = 11;
@@ -14,6 +15,7 @@ message FoundationRsp {
   uint32 gadget_entity_id = 6;
 }
 
+// CmdId: 2145
 message GadgetPlayStopNotify {
   repeated GadgetPlayUidInfo uid_info_list = 5;
   uint32 score = 13;
@@ -23,34 +25,40 @@ message GadgetPlayStopNotify {
   bool is_win = 2;
 }
 
+// CmdId: 20015
 message ProjectorOptionReq {
   uint32 entity_id = 15;
   uint32 op_type = 1;
 }
 
+// CmdId: 23695
 message GadgetStateNotify {
   bool is_enable_interact = 3;
   uint32 gadget_state = 13;
   uint32 gadget_entity_id = 14;
 }
 
+// CmdId: 20861
 message ProjectorOptionRsp {
   uint32 entity_id = 5;
   uint32 op_type = 15;
   int32 retcode = 7;
 }
 
+// CmdId: 28042
 message SelectWorktopOptionReq {
   uint32 IPEOMJOHNME = 3;
   uint32 gadget_entity_id = 15;
   uint32 option_id = 4;
 }
 
+// CmdId: 4662
 message BlossomChestInfoNotify {
   BlossomChestInfo blossom_chest_info = 1;
   uint32 entity_id = 9;
 }
 
+// CmdId: 27508
 message GadgetInteractRsp {
   int32 retcode = 8;
   uint32 IPEOMJOHNME = 3;
@@ -60,6 +68,7 @@ message GadgetInteractRsp {
   uint32 gadget_id = 13;
 }
 
+// CmdId: 8937
 message GadgetPlayStartNotify {
   uint32 start_time = 2;
   uint32 entity_id = 9;
@@ -76,16 +85,19 @@ message GadgetPlayUidInfo {
   uint32 score = 2;
 }
 
+// CmdId: 27909
 message VehicleStaminaNotify {
   float cur_stamina = 13;
   uint32 entity_id = 11;
 }
 
+// CmdId: 3544
 message GadgetTalkChangeNotify {
   uint32 cur_gadget_talk_state = 9;
   uint32 gadget_entity_id = 6;
 }
 
+// CmdId: 4754
 message GadgetInteractReq {
   bool NLMCIPKFHJD = 5;
   bool IOBFGFIMPKM = 12;
@@ -102,28 +114,33 @@ message GadgetInteractReq {
   uint32 PGJPCJOFOOI = 7;
 }
 
+// CmdId: 20666
 message GadgetPlayDataNotify {
   uint32 entity_id = 6;
   uint32 play_type = 3;
   uint32 progress = 11;
 }
 
+// CmdId: 5935
 message GadgetCustomTreeInfoNotify {
   CustomGadgetTreeInfo custom_gadget_tree_info = 13;
   uint32 gadget_entity_id = 14;
 }
 
+// CmdId: 1169
 message FoundationNotify {
   FoundationInfo info = 11;
   uint32 gadget_entity_id = 4;
 }
 
+// CmdId: 282
 message GadgetChangeLevelTagReq {
   CustomGadgetTreeInfo combination_info = 14;
   uint32 level_tag_id = 5;
   uint32 gadget_entity_id = 3;
 }
 
+// CmdId: 6438
 message GadgetPlayUidOpNotify {
   string param_str = 14;
   repeated uint32 uid_list = 4;
@@ -133,6 +150,7 @@ message GadgetPlayUidOpNotify {
   uint32 op = 1;
 }
 
+// CmdId: 21080
 message VehicleInteractRsp {
   VehicleMember member = 4;
   Vector _vehicle_pos = 6;
@@ -145,25 +163,30 @@ message VehicleInteractRsp {
   VehicleInteractReason interact_reason = 9;
 }
 
+// CmdId: 23696
 message GadgetChainLevelUpdateNotify {
   map<uint32, uint32> gadget_chain_level_map = 9;
 }
 
+// CmdId: 28297
 message CreateVehicleRsp {
   uint32 entity_id = 6;
   int32 retcode = 2;
   uint32 vehicle_id = 9;
 }
 
+// CmdId: 28204
 message BossChestActivateNotify {
   repeated uint32 qualify_uid_list = 9;
   uint32 entity_id = 4;
 }
 
+// CmdId: 9150
 message DeshretObeliskChestInfoNotify {
   repeated DeshretObeliskChestInfo chest_info_list = 13;
 }
 
+// CmdId: 4891
 message UpdateAbilityCreatedMovingPlatformNotify {
   enum OpType {
     OpType_OP_NONE = 0;
@@ -175,6 +198,7 @@ message UpdateAbilityCreatedMovingPlatformNotify {
   uint32 entity_id = 10;
 }
 
+// CmdId: 21411
 message CreateVehicleReq {
   Vector rot = 5;
   Vector pos = 6;
@@ -182,6 +206,7 @@ message CreateVehicleReq {
   uint32 scene_point_id = 13;
 }
 
+// CmdId: 5376
 message FoundationReq {
   uint32 gadget_entity_id = 13;
   FoundationOpType op_type = 12;
@@ -189,6 +214,7 @@ message FoundationReq {
   uint32 point_config_id = 10;
 }
 
+// CmdId: 6861
 message RequestLiveInfoRsp {
   string JMCELJCCAPB = 10;
   string LKHIEBFJADJ = 13;
@@ -196,14 +222,17 @@ message RequestLiveInfoRsp {
   uint32 live_id = 15;
 }
 
+// CmdId: 22667
 message GadgetAutoPickDropInfoNotify {
   repeated Item item_list = 8;
 }
 
+// CmdId: 6003
 message GadgetChainLevelChangeNotify {
   map<uint32, uint32> gadget_chain_level_map = 13;
 }
 
+// CmdId: 23273
 message SelectWorktopOptionRsp {
   int32 retcode = 2;
   uint32 option_id = 11;
@@ -218,16 +247,19 @@ message DeshretObeliskChestInfo {
   uint32 _map_layer_id = 11;
 }
 
+// CmdId: 4038
 message NightCrowGadgetObservationMatchReq {
   uint32 target_gadget_state = 11;
   uint32 gadget_entity_id = 7;
 }
 
+// CmdId: 22936
 message GadgetGeneralRewardInfoNotify {
   GadgetGeneralRewardInfo general_reward_info = 6;
   uint32 entity_id = 10;
 }
 
+// CmdId: 24471
 message VehicleInteractReq {
   uint32 entity_id = 11;
   VehicleInteractType interact_type = 9;
@@ -235,6 +267,7 @@ message VehicleInteractReq {
   bool _is_need_destroy = 3;
 }
 
+// CmdId: 5396
 message WorktopOptionNotify {
   repeated uint32 option_list = 13;
   uint32 gadget_entity_id = 11;

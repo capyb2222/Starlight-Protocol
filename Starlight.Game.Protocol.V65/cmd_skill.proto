@@ -6,12 +6,14 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 22962
 message ProudSkillUpgradeRsp {
   uint64 avatar_guid = 6;
   uint32 proud_skill_id = 9;
   int32 retcode = 7;
 }
 
+// CmdId: 27440
 message AvatarSkillUpgradeRsp {
   uint32 old_level = 11;
   uint32 cur_level = 6;
@@ -20,11 +22,13 @@ message AvatarSkillUpgradeRsp {
   uint32 avatar_skill_id = 10;
 }
 
+// CmdId: 25639
 message AvatarSkillInfoNotify {
   map<uint32, AvatarSkillInfo> skill_map = 8;
   uint64 guid = 15;
 }
 
+// CmdId: 26732
 message AvatarSkillDepotChangeNotify {
   repeated uint32 proud_skill_list = 5;
   repeated uint32 _special_proud_skill_list = 11;
@@ -38,18 +42,21 @@ message AvatarSkillDepotChangeNotify {
   uint32 core_proud_skill_level = 10;
 }
 
+// CmdId: 7757
 message AvatarSkillUpgradeReq {
   uint32 avatar_skill_id = 14;
   uint32 old_level = 11;
   uint64 avatar_guid = 3;
 }
 
+// CmdId: 26015
 message ProudSkillUpgradeReq {
   uint32 proud_skill_id = 5;
   uint32 old_proud_skill_level = 14;
   uint64 avatar_guid = 11;
 }
 
+// CmdId: 3188
 message ProudSkillExtraLevelNotify {
   uint64 avatar_guid = 5;
   uint32 talent_index = 6;
@@ -57,12 +64,14 @@ message ProudSkillExtraLevelNotify {
   uint32 extra_level = 13;
 }
 
+// CmdId: 29971
 message UnlockAvatarTalentRsp {
   uint64 avatar_guid = 4;
   int32 retcode = 11;
   uint32 talent_id = 6;
 }
 
+// CmdId: 3207
 message AvatarSkillChangeNotify {
   uint32 old_level = 4;
   uint32 cur_level = 3;
@@ -72,21 +81,25 @@ message AvatarSkillChangeNotify {
   uint64 avatar_guid = 6;
 }
 
+// CmdId: 23981
 message UnlockAvatarTalentReq {
   uint32 talent_id = 13;
   uint64 avatar_guid = 12;
 }
 
+// CmdId: 26118
 message AvatarSkillMaxChargeCountNotify {
   uint32 max_charge_count = 14;
   uint32 skill_id = 15;
   uint64 avatar_guid = 4;
 }
 
+// CmdId: 24063
 message CanUseSkillNotify {
   bool is_can_use_skill = 3;
 }
 
+// CmdId: 3298
 message ProudSkillChangeNotify {
   repeated uint32 proud_skill_list = 4;
   uint32 entity_id = 7;
@@ -94,11 +107,13 @@ message ProudSkillChangeNotify {
   uint64 avatar_guid = 15;
 }
 
+// CmdId: 9153
 message BigTalentPointConvertReq {
   repeated uint64 item_guid_list = 15;
   uint64 avatar_guid = 2;
 }
 
+// CmdId: 25134
 message AvatarUnlockTalentNotify {
   uint32 skill_depot_id = 5;
   uint64 avatar_guid = 2;
@@ -113,6 +128,7 @@ message AvatarTeamResonanceInfo {
   uint32 entity_id = 8;
 }
 
+// CmdId: 23280
 message TeamResonanceChangeNotify {
   repeated AvatarTeamResonanceInfo info_list = 8;
 }

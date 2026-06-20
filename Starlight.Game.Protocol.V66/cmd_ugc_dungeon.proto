@@ -47,6 +47,7 @@ message UgcDungeonRoomDisplayData {
   bool HHLMJJBELAH = 14;
 }
 
+// CmdId: 8317
 message UgcDungeonOpStarredDungeonReq {
   uint64 dungeon_guid = 3;
   bool is_add = 8;
@@ -75,6 +76,7 @@ message UgcTriggerConditionGadgetStateChange {
   uint32 gadget_guid = 10;
 }
 
+// CmdId: 3562
 message UgcPlayerAssembleBuffRsp {
   repeated uint32 buff_id_list = 10;
   int32 retcode = 1;
@@ -101,6 +103,7 @@ message UgcSuite {
   repeated uint32 monster_group_guid_list = 15;
 }
 
+// CmdId: 27616
 message UgcTowerLevelUpNotify {
   uint32 entity = 12;
   uint32 level = 9;
@@ -123,6 +126,7 @@ message UgcTriggerAction {
   }
 }
 
+// CmdId: 3529
 message UgcDungeonOpStarredRoomReq {
   uint64 dungeon_guid = 12;
   bool is_add = 1;
@@ -144,6 +148,7 @@ message UgcDungeon {
   uint32 dungeon_id = 12;
 }
 
+// CmdId: 9372
 message UgcDungeonCandidateTeamCreateReq {
   uint64 dungeon_guid = 7;
   uint32 dungeon_id = 11;
@@ -154,6 +159,7 @@ message UgcTriggerActionActiveMonsterWave {
   uint32 monster_wave_guid = 15;
 }
 
+// CmdId: 3286
 message UgcDungeonScoreNotify {
   uint32 cur_score = 10;
 }
@@ -162,6 +168,7 @@ message UgcTriggerActionActiveMonsterGroup {
   uint32 monster_group_guid = 10;
 }
 
+// CmdId: 27143
 message UgcDungeonSettleNotify {
   repeated UgcDungeonPlayerPersonalScore personal_score_list = 5;
   uint32 LMBLIJIGEOE = 7;
@@ -198,24 +205,29 @@ message UgcDungeonRoom {
   bool is_add = 15;
 }
 
+// CmdId: 9294
 message UgcDungeonPlayRecordNotify {
   repeated UgcDungeonPlayRecord play_record_list = 13;
 }
 
+// CmdId: 25224
 message EditUgcDungeonBriefNotify {
   UgcDungeonBrief dungeon_brief = 12;
 }
 
+// CmdId: 9771
 message UgcDungeonOpStarredDungeonRsp {
   uint64 dungeon_guid = 5;
   int32 retcode = 8;
   bool is_add = 10;
 }
 
+// CmdId: 21973
 message UgcDungeonSwitchRoomInviteResultNotify {
   bool is_succ = 10;
 }
 
+// CmdId: 5379
 message UgcDungeonCandidateTeamCreateRsp {
   UgcDungeon ugc_dungeon = 9;
   int32 retcode = 14;
@@ -257,6 +269,7 @@ message UgcGadget {
   }
 }
 
+// CmdId: 8259
 message UgcDungeonOpStarredRoomRsp {
   int32 retcode = 2;
   bool is_add = 5;
@@ -277,6 +290,7 @@ message UgcChestGadget {
   repeated UgcGadgetItemInfo chest_drop_item_info_list = 2;
 }
 
+// CmdId: 1971
 message UgcDungeonSwitchRoomInviteReplyNotify {
   uint32 uid = 3;
   bool is_accept = 10;

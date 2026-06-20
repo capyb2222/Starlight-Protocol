@@ -7,10 +7,12 @@ option csharp_namespace = "Starlight.Game.Protocol";
 import "define.proto";
 import "cmd_gadget.proto";
 
+// CmdId: 9712
 message MiracleRingTakeRewardRsp {
   int32 retcode = 5;
 }
 
+// CmdId: 4829
 message MiracleRingDeliverItemReq {
   repeated uint64 food_weapon_guid_list = 14;
   repeated ItemParam item_param_list = 5;
@@ -19,11 +21,13 @@ message MiracleRingDeliverItemReq {
   InterOpType op_type = 6;
 }
 
+// CmdId: 24797
 message UseMiracleRingRsp {
   uint32 miracle_ring_op_type = 9;
   int32 retcode = 13;
 }
 
+// CmdId: 27656
 message MiracleRingDataNotify {
   uint32 last_take_reward_time = 15;
   uint32 gadget_entity_id = 13;
@@ -32,17 +36,20 @@ message MiracleRingDataNotify {
   bool is_gadget_created = 11;
 }
 
+// CmdId: 807
 message UseMiracleRingReq {
   Vector pos = 3;
   Vector rot = 2;
   uint32 miracle_ring_op_type = 9;
 }
 
+// CmdId: 29249
 message MiracleRingTakeRewardReq {
   uint32 gadget_entity_id = 13;
   uint32 gadget_id = 10;
 }
 
+// CmdId: 29615
 message MiracleRingDeliverItemRsp {
   uint32 gadget_entity_id = 2;
   InterOpType op_type = 3;
@@ -51,10 +58,12 @@ message MiracleRingDeliverItemRsp {
   InteractType interact_type = 1;
 }
 
+// CmdId: 4453
 message MiracleRingDestroyNotify {
   uint32 entity_id = 14;
 }
 
+// CmdId: 8724
 message MiracleRingDropResultNotify {
   uint32 last_take_reward_time = 9;
   int32 drop_result = 3;

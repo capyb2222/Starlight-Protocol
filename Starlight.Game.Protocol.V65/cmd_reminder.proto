@@ -4,6 +4,7 @@ syntax = "proto3";
 
 option csharp_namespace = "Starlight.Game.Protocol";
 
+// CmdId: 22293
 message NormalUidOpNotify {
   repeated uint32 param_list = 5;
   repeated uint32 param_uid_list = 7;

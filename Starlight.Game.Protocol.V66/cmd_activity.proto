@@ -15,6 +15,7 @@ message FleurFairChapterInfo {
   uint32 open_time = 10;
 }
 
+// CmdId: 5375
 message IrodoriMasterGalleryCgEndNotify {
   uint32 gallery_id = 12;
   uint32 level_id = 15;
@@ -36,6 +37,7 @@ message HideAndSeekMapInfo {
   uint32 id = 2;
 }
 
+// CmdId: 5081
 message SingleRestartBrickBreakerReq {
   bool is_dungeon = 14;
   uint32 level_id = 1;
@@ -53,17 +55,20 @@ message AsterActivityDetailInfo {
   uint32 NDFEIKBHGGB = 9;
 }
 
+// CmdId: 24355
 message LuminanceStoneChallengeSettleNotify {
   LuminanceStoneChallengeSettleInfo settle_info = 3;
   uint32 gallery_id = 11;
 }
 
+// CmdId: 3617
 message DoRoguelikeDungeonCardGachaRsp {
   repeated uint32 card_list = 6;
   int32 retcode = 2;
   bool is_can_refresh = 1;
 }
 
+// CmdId: 29087
 message SummerTimeV2BoatSettleNotify {
   SummerTimeV2BoatGallerySettleInfo settle_info = 5;
   bool is_new_record = 13;
@@ -78,6 +83,7 @@ message ParkourLevelInfo {
   uint32 open_time = 10;
 }
 
+// CmdId: 5061
 message WinterCampTriathlonSettleNotify {
   uint32 score = 14;
   uint32 EODHCOKPPCC = 11;
@@ -89,6 +95,7 @@ message WinterCampTriathlonSettleNotify {
   uint32 gallery_id = 4;
 }
 
+// CmdId: 4988
 message FleurFairMusicGameSettleRsp {
   bool is_new_record = 5;
   bool is_unlock_next_level = 10;
@@ -121,6 +128,7 @@ message SeaLampV3CampStageInfo {
   uint32 level_id = 3;
 }
 
+// CmdId: 6906
 message ExpeditionChallengeEnterRegionNotify {
   uint32 id = 2;
   bool is_puzzle_finished = 13;
@@ -132,6 +140,7 @@ message EffigyChallengeV4AvatarInfo {
   uint32 costume_id = 15;
 }
 
+// CmdId: 4544
 message ArenaChallengeFinishNotify {
   repeated ArenaChallengeChildChallengeInfo child_challenge_list = 7;
   bool is_success = 1;
@@ -141,6 +150,7 @@ message ArenaChallengeFinishNotify {
   uint32 NKPPPMMNIKP = 13;
 }
 
+// CmdId: 1302
 message GearActivityFinishPlayGearReq {
   repeated GearColumnInfo gear_column_info_list = 5;
   uint32 level_id = 2;
@@ -148,11 +158,13 @@ message GearActivityFinishPlayGearReq {
   bool use_clue = 12;
 }
 
+// CmdId: 3376
 message SelectRoguelikeDungeonCardRsp {
   int32 retcode = 14;
   uint32 card_id = 15;
 }
 
+// CmdId: 26120
 message FleurFairMusicGameSettleReq {
   uint32 combo = 15;
   uint32 score = 5;
@@ -203,21 +215,25 @@ message GravenInnocenceCampStageInfo {
   uint32 level_id = 10;
 }
 
+// CmdId: 4570
 message RogueDiaryReviveAvatarReq {
   RogueDiaryAvatar revive_avatar = 6;
 }
 
+// CmdId: 25961
 message AkaFesRhythmStartPlayRsp {
   string transaction = 2;
   int32 retcode = 12;
 }
 
+// CmdId: 6852
 message TeamChainEnterDungeonReq {
   repeated TeamChainChooseTeamInfo team_info_list = 2;
   uint32 difficulty = 13;
   uint32 stage_id = 15;
 }
 
+// CmdId: 26764
 message FleurFairFallSettleNotify {
   map<uint32, FleurFairFallSettleInfo> settle_info_map = 1;
   uint32 minigame_id = 10;
@@ -228,6 +244,7 @@ message TrialAvatarActivityDetailInfo {
   uint32 HKONPDGAINL = 14;
 }
 
+// CmdId: 6770
 message SceneGalleryVintageHuntingSettleNotify {
   uint32 stage_id = 10;
   uint32 CDMGBDHEHEI = 14;
@@ -259,6 +276,7 @@ message RogueEffectRecord {
   uint32 source_id = 6;
 }
 
+// CmdId: 21929
 message ActivitySelectAvatarCardReq {
   uint32 activity_id = 12;
   uint32 reward_id = 2;
@@ -275,11 +293,13 @@ message ActivityRecvGiftData {
   bool is_gift_received = 8;
 }
 
+// CmdId: 8152
 message RoguelikeCardGachaNotify {
   repeated uint32 card_list = 13;
   bool is_can_refresh = 9;
 }
 
+// CmdId: 24053
 message ClearRoguelikeCurseNotify {
   map<uint32, uint32> clear_curse_map = 12;
   bool is_clear_all = 13;
@@ -287,12 +307,14 @@ message ClearRoguelikeCurseNotify {
   uint32 card_id = 7;
 }
 
+// CmdId: 26004
 message ChannelerSlabLoopDungeonSelectConditionReq {
   repeated uint32 condition_id_list = 3;
   uint32 difficulty_id = 14;
   uint32 dungeon_index = 10;
 }
 
+// CmdId: 27572
 message LanternRiteDoFireworksReformReq {
   uint32 factor_id = 11;
   uint32 challenge_id = 13;
@@ -300,12 +322,14 @@ message LanternRiteDoFireworksReformReq {
   uint32 stage_id = 8;
 }
 
+// CmdId: 2668
 message ActivityPushTipsInfoNotify {
   repeated ActivityPushTipsData activity_push_tips_data_list = 9;
   uint32 activity_id = 1;
   uint32 schedule_id = 3;
 }
 
+// CmdId: 27896
 message InstableSprayEnterDungeonReq {
   repeated InstableSprayAvatarInfo avatar_info_list = 2;
   uint32 stage_id = 13;
@@ -321,6 +345,7 @@ message VintageCampChallengeStageData {
   uint32 stage_id = 7;
 }
 
+// CmdId: 25020
 message ActivityBannerClearReq {
   uint32 activity_id = 10;
   uint32 schedule_id = 4;
@@ -356,6 +381,7 @@ message RogueCellInfo {
   uint32 dungeon_id = 12;
 }
 
+// CmdId: 25230
 message MistTrialSettleNotify {
   MistTrialBestAvatar best_hit_avatar = 13;
   repeated MistTrialBestAvatar best_avatar_list = 7;
@@ -365,6 +391,7 @@ message MistTrialSettleNotify {
   uint32 dungeon_scene_id = 14;
 }
 
+// CmdId: 23773
 message SelectAsterMidDifficultyReq {
   uint32 gadget_entity_id = 9;
   uint32 difficulty_id = 14;
@@ -395,6 +422,7 @@ message VintageHuntingThirdStageSettleInfo {
   bool is_success = 3;
 }
 
+// CmdId: 21944
 message ActivitySetGiftWishReq {
   map<uint32, uint32> gift_num_map = 6;
   uint32 schedule_id = 2;
@@ -422,6 +450,7 @@ message WinterCampActivityDetailInfo {
   bool is_content_closed = 3;
 }
 
+// CmdId: 4574
 message JourneyDiceDungeonSettleNotify {
   bool is_success = 4;
   bool is_new_record = 10;
@@ -431,11 +460,13 @@ message JourneyDiceDungeonSettleNotify {
   uint32 kill_normal_monster_num = 9;
 }
 
+// CmdId: 4552
 message SeaLampTakePhaseRewardRsp {
   uint32 phase_id = 5;
   int32 retcode = 9;
 }
 
+// CmdId: 22312
 message BlessingAcceptGivePicReq {
   uint32 uid = 8;
   uint32 index = 14;
@@ -450,6 +481,7 @@ message EffigyChallengeV2LevelData {
   uint32 MKDBBLLALJC = 4;
 }
 
+// CmdId: 27607
 message RogueDungeonPlayerCellChangeNotify {
   uint32 cell_id = 5;
   uint32 old_cell_id = 4;
@@ -470,6 +502,7 @@ message ArenaChallengeMonsterLevel {
   uint32 IMIPANIMDKA = 2;
 }
 
+// CmdId: 23446
 message RoguelikeResourceBonusPropUpdateNotify {
   float bonus_resource_prop = 9;
 }
@@ -480,6 +513,7 @@ message ChannelerSlabAssistInfo {
   uint32 avatar_level = 3;
 }
 
+// CmdId: 94
 message ChannelerSlabLoopDungeonSelectConditionRsp {
   repeated uint32 condition_id_list = 5;
   uint32 dungeon_index = 14;
@@ -493,10 +527,12 @@ message GravenInnocenceCarveInfo {
   uint32 can_edit_count = 13;
 }
 
+// CmdId: 4384
 message AsterLargeInfoNotify {
   AsterLargeDetailInfo info = 13;
 }
 
+// CmdId: 22304
 message StartEffigyChallengeReq {
   repeated uint32 condition_id_list = 2;
   uint32 difficulty_id = 5;
@@ -509,6 +545,7 @@ message SandwormCannonLevelData {
   SandwormLevelStateType level_state = 1;
 }
 
+// CmdId: 2534
 message CommonPlayerTipsNotify {
   repeated string text_map_id_list = 7;
   uint32 notify_type = 10;
@@ -533,6 +570,7 @@ message InstableSprayTeamInfo {
   repeated InstableSprayAvatarInfo avatar_info_list = 1;
 }
 
+// CmdId: 25082
 message BartenderLevelProgressNotify {
   uint32 score = 2;
   uint32 level_id = 4;
@@ -579,6 +617,7 @@ message SalvageEscortSettleInfo {
   bool is_new_record = 11;
 }
 
+// CmdId: 22896
 message InstableSprayLevelFinishNotify {
   repeated uint32 score_list = 12;
   uint32 stage_id = 14;
@@ -589,6 +628,7 @@ message InstableSprayLevelFinishNotify {
   uint32 difficulty = 11;
 }
 
+// CmdId: 8057
 message EffigyChallengeV2DungeonInfoNotify {
   uint32 skill_no = 7;
   uint32 challenge_mode_difficulty = 3;
@@ -602,6 +642,7 @@ message RogueDiaryAvatar {
   uint32 level = 1;
 }
 
+// CmdId: 26753
 message BartenderCompleteOrderRsp {
   repeated uint32 affix_list = 5;
   uint32 finish_order_id = 7;
@@ -616,10 +657,12 @@ message MoonfinTrialActivityDetailInfo {
   uint32 special_fish_count = 8;
 }
 
+// CmdId: 1296
 message MistTrialDunegonFailNotify {
   int32 dungeon_id = 1;
 }
 
+// CmdId: 4042
 message ActivityCondStateChangeNotify {
   repeated uint32 meet_cond_list = 14;
   repeated Uint32Pair disable_transfer_point_interaction_list = 7;
@@ -629,6 +672,7 @@ message ActivityCondStateChangeNotify {
   uint32 activity_id = 12;
 }
 
+// CmdId: 7571
 message FungusFighterTrainingGallerySettleNotify {
   uint32 total_used_time = 2;
   uint32 DJLFGICNJKN = 3;
@@ -649,16 +693,19 @@ message SalvageBundleChallengeInfo {
   repeated uint32 finished_bundle_list = 4;
 }
 
+// CmdId: 24324
 message ActivityTakeWatcherRewardRsp {
   uint32 watcher_id = 8;
   uint32 activity_id = 5;
   int32 retcode = 10;
 }
 
+// CmdId: 229
 message FleurFairMusicGameStartReq {
   uint32 music_basic_id = 11;
 }
 
+// CmdId: 7255
 message CrystalLinkEnterDungeonReq {
   repeated CrystalLinkTeamInfo team_info_list = 15;
   uint32 level_id = 7;
@@ -673,6 +720,7 @@ message GearColumnInfo {
   bool OLMGDCNMOLM = 9;
 }
 
+// CmdId: 1154
 message PotionResetChallengeRsp {
   PotionStageData stage_data = 6;
   int32 retcode = 5;
@@ -702,6 +750,7 @@ message SumoDungeonAvatar {
   bool is_trial = 1;
 }
 
+// CmdId: 7165
 message SeaLampContributeItemReq {
   repeated ItemParam item_list = 4;
   uint32 activity_id = 5;
@@ -720,16 +769,19 @@ message ChannelerSlabBuffSchemeInfo {
   uint32 GAOJBPDEFME = 1;
 }
 
+// CmdId: 27775
 message FindHilichurlFinishSecondQuestNotify {
   uint32 day_index = 10;
 }
 
+// CmdId: 5024
 message JourneyDiceEnterDungeonReq {
   repeated uint64 avatar_guid_list = 14;
   uint32 level_id = 2;
   uint32 difficulty = 13;
 }
 
+// CmdId: 24220
 message VintageMarketStoreChooseStrategyReq {
   repeated VintageMarketStoreOpInfo store_op_list = 10;
   repeated uint32 strategy_list = 4;
@@ -744,6 +796,7 @@ message ChannelerSlabChallengeStage {
   bool is_open = 10;
 }
 
+// CmdId: 2556
 message JourneyFinishPlayGearRsp {
   uint32 cost_time = 8;
   bool is_success = 4;
@@ -756,15 +809,18 @@ message GravenInnocenceCarveStageInfo {
   uint32 stage_id = 9;
 }
 
+// CmdId: 27280
 message EffigyChallengeV4ReplyInviteRestartDungeonReq {
   bool is_agreed = 6;
 }
 
+// CmdId: 4421
 message ActivityBannerNotify {
   uint32 activity_id = 2;
   uint32 schedule_id = 14;
 }
 
+// CmdId: 4140
 message ExpeditionRecallRsp {
   uint32 path_id = 12;
   int32 retcode = 14;
@@ -778,12 +834,14 @@ message EffigyChallengeDungeonResultInfo {
   uint32 challenge_score = 8;
 }
 
+// CmdId: 6040
 message UpdateSalvageBundleMarkRsp {
   int32 retcode = 7;
   uint32 stage_id = 9;
   uint32 challenge_type = 8;
 }
 
+// CmdId: 23730
 message ExpeditionStartRsp {
   repeated uint32 avatar_id_list = 8;
   uint32 JFLAOMGECGA = 9;
@@ -792,11 +850,13 @@ message ExpeditionStartRsp {
   int32 retcode = 11;
 }
 
+// CmdId: 1089
 message FleurFairReplayMiniGameRsp {
   uint32 minigame_id = 5;
   int32 retcode = 13;
 }
 
+// CmdId: 26952
 message RoguelikeEffectDataNotify {
   repeated RogueEffectRecord card_list = 10;
   repeated RogueEffectRecord curse_list = 2;
@@ -826,33 +886,40 @@ message InstableSprayStageInfo {
   uint32 stage_id = 12;
 }
 
+// CmdId: 2749
 message ReceivedTrialAvatarActivityRewardReq {
   uint32 trial_avatar_index_id = 3;
 }
 
+// CmdId: 9614
 message ChannelerSlabSaveAssistInfoRsp {
   repeated ChannelerSlabAssistInfo assist_info_list = 6;
   int32 retcode = 9;
 }
 
+// CmdId: 27089
 message VintageMarketStartStorePlayReq {
   uint32 store_round = 11;
 }
 
+// CmdId: 474
 message CoinCollectChooseSkillReq {
   uint32 level_id = 8;
   uint32 choose_skill_no = 1;
 }
 
+// CmdId: 24983
 message VintageMarketStoreUnlockSlotReq {
   uint32 store_id = 8;
 }
 
+// CmdId: 29310
 message SalvagePreventSettleNotify {
   SalvagePreventSettleInfo settle_info = 14;
   uint32 gallery_id = 7;
 }
 
+// CmdId: 5794
 message BartenderCancelOrderRsp {
   int32 retcode = 14;
   uint32 quest_id = 12;
@@ -893,6 +960,7 @@ message FungusFighterDetailInfo {
   repeated uint32 BLMBBPABPKH = 10;
 }
 
+// CmdId: 6471
 message ActivityTakeScoreRewardRsp {
   uint32 activity_id = 13;
   int32 retcode = 4;
@@ -906,6 +974,7 @@ message PacmanStageData {
   uint32 best_score = 1;
 }
 
+// CmdId: 9868
 message GachaActivityPercentNotify {
   map<uint32, uint32> target_num_map = 1;
   uint32 LPFHBOGLIML = 2;
@@ -913,6 +982,7 @@ message GachaActivityPercentNotify {
   uint32 HJGEFGEEPIN = 5;
 }
 
+// CmdId: 29713
 message MusicGameSettleRsp {
   uint32 music_basic_id = 9;
   bool is_new_record = 14;
@@ -941,6 +1011,7 @@ message ChannelerSlabBuffInfo {
   ChannelerSlabBuffSchemeInfo NPDDCNDBLPA = 8;
 }
 
+// CmdId: 2263
 message SalesmanTakeRewardRsp {
   uint32 schedule_id = 11;
   uint32 position = 14;
@@ -948,6 +1019,7 @@ message SalesmanTakeRewardRsp {
   uint32 reward_id = 7;
 }
 
+// CmdId: 21769
 message StartEffigyChallengeRsp {
   repeated uint32 condition_id_list = 6;
   uint32 point_id = 1;
@@ -956,27 +1028,32 @@ message StartEffigyChallengeRsp {
   uint32 difficulty_id = 9;
 }
 
+// CmdId: 3421
 message SumoSwitchTeamReq {
   uint32 stage_id = 14;
   uint32 activity_id = 15;
 }
 
+// CmdId: 25924
 message BartenderGetFormulaReq {
   repeated ItemParam item_list = 13;
   uint32 quest_id = 3;
 }
 
+// CmdId: 24629
 message BlessingGetAllRecvPicRecordListRsp {
   repeated BlessingRecvPicRecord recv_pic_record_list = 8;
   int32 retcode = 2;
 }
 
+// CmdId: 1882
 message EnterTrialAvatarActivityDungeonRsp {
   uint32 trial_avatar_index_id = 7;
   uint32 activity_id = 5;
   int32 retcode = 10;
 }
 
+// CmdId: 27630
 message SelectEffigyChallengeConditionRsp {
   repeated uint32 condition_id_list = 5;
   int32 retcode = 7;
@@ -984,12 +1061,14 @@ message SelectEffigyChallengeConditionRsp {
   uint32 challenge_id = 8;
 }
 
+// CmdId: 28952
 message ActivityCoinInfoNotify {
   map<uint32, uint32> activity_coin_map = 11;
   uint32 activity_id = 2;
   uint32 schedule_id = 5;
 }
 
+// CmdId: 6055
 message GetActivityInfoRsp {
   repeated Uint32Pair disable_transfer_point_interaction_list = 13;
   repeated ActivityInfo activity_info_list = 1;
@@ -1007,6 +1086,7 @@ message IrodoriPoetryThemeData {
   uint32 IJOIKJHGDHD = 15;
 }
 
+// CmdId: 2719
 message EffigyChallengeInfoNotify {
   repeated uint32 condition_id_list = 13;
   uint32 challenge_id = 10;
@@ -1026,6 +1106,7 @@ message TreasureMapRegionInfo {
   bool AGDDFIPOKCI = 14;
 }
 
+// CmdId: 26445
 message FleurFairReplayMiniGameReq {
   uint32 minigame_id = 1;
 }
@@ -1232,6 +1313,7 @@ message ActivityInfo {
   }
 }
 
+// CmdId: 2507
 message ActivityBannerClearRsp {
   int32 retcode = 7;
   uint32 schedule_id = 3;
@@ -1256,29 +1338,34 @@ message RoguelikeDungeonSettleInfo {
   uint32 EAFBPDECINP = 11;
 }
 
+// CmdId: 3782
 message FinishDeliveryNotify {
   uint32 schedule_id = 12;
   uint32 finished_quest_index = 3;
   uint32 day_index = 11;
 }
 
+// CmdId: 7252
 message BlessingGetFriendPicListRsp {
   repeated BlessingFriendPicData friend_pic_data_list = 1;
   int32 retcode = 10;
 }
 
+// CmdId: 25476
 message FishingGallerySettleNotify {
   FishingGallerySettleInfo settle_info = 8;
   uint32 gallery_id = 13;
   uint32 level_id = 15;
 }
 
+// CmdId: 28568
 message ReceivedTrialAvatarActivityRewardRsp {
   uint32 trial_avatar_index_id = 10;
   uint32 activity_id = 8;
   int32 retcode = 3;
 }
 
+// CmdId: 20695
 message SumoSwitchTeamRsp {
   repeated SumoDungeonTeam dungeon_team_list = 2;
   uint32 DKAGGCPHBDD = 5;
@@ -1288,6 +1375,7 @@ message SumoSwitchTeamRsp {
   uint32 stage_id = 12;
 }
 
+// CmdId: 22904
 message CharAmusementSettleNotify {
   uint32 finish_time = 5;
   bool is_succ = 14;
@@ -1299,10 +1387,12 @@ message LuminanceStoneChallengeSettleInfo {
   bool is_new_record = 14;
 }
 
+// CmdId: 25841
 message ChannelerSlabSaveAssistInfoReq {
   repeated ChannelerSlabAssistInfo assist_info_list = 9;
 }
 
+// CmdId: 27994
 message EnterTrialAvatarActivityDungeonReq {
   uint32 enter_point_id = 3;
   uint32 trial_avatar_index_id = 2;
@@ -1310,6 +1400,7 @@ message EnterTrialAvatarActivityDungeonReq {
   uint32 enter_training_step = 14;
 }
 
+// CmdId: 6421
 message AkaFesPotionDungeonSettleNotify {
   uint32 level_id = 11;
   bool is_new_record = 10;
@@ -1324,11 +1415,13 @@ message MusicGameRecord {
   uint32 max_score = 8;
 }
 
+// CmdId: 29448
 message MichiaeMatsuriRemoveChallengeMarkNotify {
   uint32 group_id = 1;
   uint32 gadget_id = 3;
 }
 
+// CmdId: 24989
 message LunaRiteHintPointRsp {
   repeated LunaRiteHintPoint hint_point = 9;
   int32 retcode = 3;
@@ -1342,11 +1435,13 @@ message MuqadasPotionLevelData {
   uint32 level_id = 5;
 }
 
+// CmdId: 24459
 message UpgradeRoguelikeShikigamiReq {
   uint32 shikigami_group_id = 3;
   uint32 upgrade_level = 11;
 }
 
+// CmdId: 26619
 message SeaLampContributeItemRsp {
   int32 retcode = 9;
   uint32 add_progress = 1;
@@ -1354,11 +1449,13 @@ message SeaLampContributeItemRsp {
   uint32 MCOBLAIMOJK = 12;
 }
 
+// CmdId: 1468
 message WinterCampGetFriendWishListRsp {
   repeated WinterCampFriendWishData wish_data_list = 6;
   int32 retcode = 7;
 }
 
+// CmdId: 7007
 message SeaLampTakeContributionRewardReq {
   uint32 activity_id = 11;
   uint32 config_id = 14;
@@ -1375,6 +1472,7 @@ message IslandPartyDetailInfo {
   repeated IslandPartyStageData stage_data_list = 7;
 }
 
+// CmdId: 9867
 message WinterCampRecvItemNotify {
   WinterCampRecvItemData recv_item_data = 13;
 }
@@ -1385,6 +1483,7 @@ message ExpeditionChallengeInfo {
   uint32 id = 11;
 }
 
+// CmdId: 28921
 message BartenderStartLevelRsp {
   repeated uint32 order_list = 2;
   int32 retcode = 9;
@@ -1423,6 +1522,7 @@ message FleurFairV2PacmanInfo {
   uint32 map_rotate_type = 6;
 }
 
+// CmdId: 25688
 message SpiceActivityProcessFoodRsp {
   repeated ItemParam JCEIBGMFJBF = 5;
   repeated ItemParam FDPEDECMEEI = 6;
@@ -1435,6 +1535,7 @@ message WinterCampAcceptItemResultInfo {
   uint32 uid = 9;
 }
 
+// CmdId: 9507
 message AsterMidCampInfoNotify {
   repeated AsterMidCampInfo camp_list = 14;
 }
@@ -1447,15 +1548,18 @@ message SummerTimeSprintBoatRecord {
   uint32 group_id = 9;
 }
 
+// CmdId: 24394
 message AsterMidInfoNotify {
   AsterMidDetailInfo info = 10;
 }
 
+// CmdId: 21412
 message ActivityScheduleInfoNotify {
   repeated ActivityScheduleInfo activity_schedule_list = 14;
   uint32 remain_fly_sea_lamp_num = 1;
 }
 
+// CmdId: 5128
 message PhotoActivityFinishReq {
   uint32 check_root_id = 10;
   uint32 pos_id = 1;
@@ -1466,11 +1570,13 @@ message FleurFairMusicGameInfo {
   map<uint32, FleurFairMusicRecord> music_record_map = 3;
 }
 
+// CmdId: 6537
 message ChannelerSlabLoopDungeonTakeFirstPassRewardRsp {
   uint32 dungeon_index = 5;
   int32 retcode = 2;
 }
 
+// CmdId: 26724
 message EffigyChallengeResultNotify {
   uint32 challenge_id = 6;
   uint32 challenge_score = 12;
@@ -1530,6 +1636,7 @@ message CoinCollectTeamInfoData {
   uint32 choose_skill_no = 11;
 }
 
+// CmdId: 20744
 message SetLimitOptimizationNotify {
   bool is_active = 5;
 }
@@ -1559,6 +1666,7 @@ message IrodoriFlowerData {
   repeated uint32 finished_theme_list = 4;
 }
 
+// CmdId: 6602
 message LunaRiteTakeSacrificeRewardRsp {
   repeated uint32 sacrifice_reward_list = 2;
   uint32 area_id = 9;
@@ -1567,6 +1675,7 @@ message LunaRiteTakeSacrificeRewardRsp {
   uint32 sacrifice_reward_index = 13;
 }
 
+// CmdId: 3645
 message GearActivityFinishPlayPictureRsp {
   int32 retcode = 13;
   bool is_success = 2;
@@ -1593,6 +1702,7 @@ message LanternRiteFireworksInfo {
   repeated LanternRiteFireworksStageInfo stage_info_list = 6;
 }
 
+// CmdId: 8588
 message AsterProgressInfoNotify {
   AsterProgressDetailInfo info = 3;
 }
@@ -1609,6 +1719,7 @@ message LunaRiteHintPoint {
   uint32 area_id = 1;
 }
 
+// CmdId: 20690
 message ChannelerSlabLoopDungeonChallengeInfoNotify {
   repeated uint32 scheme_buff_id_list = 14;
   repeated uint32 condition_id_list = 11;
@@ -1655,6 +1766,7 @@ message JourneyPickInfo {
   repeated uint32 invited_id_list = 6;
 }
 
+// CmdId: 20668
 message LunaRiteSacrificeRsp {
   repeated uint32 sacrifice_list = 15;
   uint32 index = 6;
@@ -1667,6 +1779,7 @@ message CrystalLinkTeamInfo {
   repeated CrystalLinkBuffInfo buff_info_list = 14;
 }
 
+// CmdId: 5276
 message ActivityTakeScoreRewardReq {
   uint32 reward_config_id = 11;
   uint32 activity_id = 15;
@@ -1699,6 +1812,7 @@ message IrodoriActivityDetailInfo {
   IrodoriPoetryData poetry_data = 2;
 }
 
+// CmdId: 4678
 message PacmanSetMapRotateTypeReq {
   uint32 schedule_id = 10;
   uint32 map_rotate_type = 11;
@@ -1712,12 +1826,14 @@ message FungusDetail {
   bool is_cultivate = 11;
 }
 
+// CmdId: 1909
 message StartBuoyantCombatGalleryRsp {
   uint32 gallery_id = 15;
   int32 retcode = 5;
   uint32 gallery_level = 7;
 }
 
+// CmdId: 6598
 message RogueDiaryDungeonSettleNotify {
   uint32 explore_time = 4;
   bool is_finish = 5;
@@ -1741,6 +1857,7 @@ message EffigyChallengeV2DetailInfo {
   repeated EffigyChallengeV2LevelData level_data_list = 11;
 }
 
+// CmdId: 7618
 message AkaFesRhythmFinishPlayRsp {
   uint32 score = 15;
   int32 retcode = 5;
@@ -1748,11 +1865,13 @@ message AkaFesRhythmFinishPlayRsp {
   bool is_success = 7;
 }
 
+// CmdId: 21816
 message WinterCampGetRecvItemListRsp {
   repeated WinterCampRecvItemData recv_item_data_list = 7;
   int32 retcode = 15;
 }
 
+// CmdId: 5938
 message ActivityInfoNotify {
   ActivityInfo activity_info = 14;
 }
@@ -1764,6 +1883,7 @@ message JigsawPictureData {
   uint32 NNJFGINLFFN = 14;
 }
 
+// CmdId: 25349
 message AkaFesRhythmEnterDungeonReq {
   uint32 dungeon_id = 12;
   bool is_adjust = 10;
@@ -1776,6 +1896,7 @@ message LanternRiteFireworksReformSkillInfo {
   uint32 skill_id = 13;
 }
 
+// CmdId: 21004
 message WinterCampStageInfoChangeNotify {
   WinterCampStageInfo explore_info = 5;
   WinterCampStageInfo battle_info = 3;
@@ -1788,6 +1909,7 @@ message BlitzRushActivityDetailInfo {
   uint32 content_close_time = 2;
 }
 
+// CmdId: 27393
 message StartRogueEliteCellChallengeReq {
   RogueEliteCellDifficultyType difficulty = 11;
   uint32 dungeon_id = 6;
@@ -1824,17 +1946,20 @@ message TrialAvatarActivityRewardDetailInfo {
   uint32 reward_id = 11;
 }
 
+// CmdId: 7487
 message BlessingAcceptAllGivePicRsp {
   map<uint32, uint32> accept_pic_num_map = 2;
   repeated uint32 accept_index_list = 1;
   int32 retcode = 6;
 }
 
+// CmdId: 21607
 message EffigyChallengeV2ChooseSkillReq {
   uint32 level_id = 7;
   uint32 challenge_mode_skill_no = 15;
 }
 
+// CmdId: 21814
 message EffigyChallengeV2EnterDungeonRsp {
   uint32 challenge_mode_difficulty = 14;
   int32 retcode = 9;
@@ -1842,11 +1967,13 @@ message EffigyChallengeV2EnterDungeonRsp {
   uint32 level_id = 13;
 }
 
+// CmdId: 27958
 message EchoShellTakeRewardRsp {
   uint32 reward_id = 14;
   int32 retcode = 4;
 }
 
+// CmdId: 27456
 message WinterCampAcceptGiveItemRsp {
   WinterCampAcceptItemResultInfo accept_item_result_info = 2;
   int32 retcode = 4;
@@ -1860,6 +1987,7 @@ message ExpeditionAssistInfo {
   uint32 avatar_id = 14;
 }
 
+// CmdId: 4554
 message AkaFesRhythmFinishPlayReq {
   bool is_success = 12;
   uint32 score = 15;
@@ -1871,6 +1999,7 @@ message InstableSprayAvatarInfo {
   uint64 avatar_id = 4;
 }
 
+// CmdId: 25368
 message SalvageEscortSettleNotify {
   SalvageEscortSettleInfo settle_info = 10;
   uint32 gallery_id = 3;
@@ -1895,6 +2024,7 @@ message GravenInnocenceRaceLevelInfo {
   uint32 max_score = 14;
 }
 
+// CmdId: 8197
 message VintageMarketStoreUnlockSlotRsp {
   uint32 slot_count = 11;
   uint32 store_id = 4;
@@ -1907,6 +2037,7 @@ message FungusFighterV2LevelData {
   uint32 level_id = 13;
 }
 
+// CmdId: 3012
 message SpiceActivityFinishMakeSpiceReq {
   repeated uint32 left_material_id_list = 3;
   uint32 stage_id = 12;
@@ -1919,16 +2050,19 @@ message VintageMarketTraderInfo {
   uint32 trader_id = 12;
 }
 
+// CmdId: 22808
 message VintageMarketDeliverItemReq {
   repeated ItemParam deliver_item_list = 4;
   uint32 trader_id = 10;
 }
 
+// CmdId: 8061
 message GachaActivityTakeRewardRsp {
   map<uint32, uint32> robot_num_map = 13;
   int32 retcode = 9;
 }
 
+// CmdId: 20044
 message ElectroherculesBattleSelectDifficultyReq {
   uint32 stage_id = 6;
   uint32 diffculty = 13;
@@ -1953,6 +2087,7 @@ message CrystalLinkDungeonAvatarInfo {
   uint64 avatar_guid = 14;
 }
 
+// CmdId: 4702
 message ExpeditionStartReq {
   repeated uint32 avatar_id_list = 13;
   uint32 path_id = 3;
@@ -1970,6 +2105,7 @@ message BrickBreakerLevelInfo {
   uint32 max_score = 4;
 }
 
+// CmdId: 2980
 message MistTrialSelectAvatarAndEnterDungeonReq {
   message SelectAvatarIndex {
     oneof detail {
@@ -1984,38 +2120,45 @@ message MistTrialSelectAvatarAndEnterDungeonReq {
   uint32 enter_point_id = 5;
 }
 
+// CmdId: 20377
 message MichiaeMatsuriStartBossChallengeReq {
   uint32 difficulty = 15;
   uint32 gadget_entity_id = 3;
 }
 
+// CmdId: 29374
 message ActivityGetCanGiveFriendGiftRsp {
   map<uint32, uint32> gift_num_map = 7;
   int32 retcode = 14;
   uint32 schedule_id = 12;
 }
 
+// CmdId: 21337
 message VintageMarketStoreViewStrategyRsp {
   repeated uint32 strategy_list = 12;
   uint32 strategy_id = 11;
   int32 retcode = 1;
 }
 
+// CmdId: 24860
 message ActivityPlayOpenAnimNotify {
   uint32 activity_id = 3;
 }
 
+// CmdId: 8693
 message CoinCollectChooseSkillRsp {
   uint32 choose_skill_no = 12;
   uint32 level_id = 8;
   int32 retcode = 4;
 }
 
+// CmdId: 23295
 message BlessingRedeemRewardRsp {
   map<uint32, uint32> pic_num_map = 5;
   int32 retcode = 13;
 }
 
+// CmdId: 3656
 message DragonSpineCoinChangeNotify {
   uint32 KNAENOILADO = 2;
   uint32 schedule_id = 4;
@@ -2023,11 +2166,13 @@ message DragonSpineCoinChangeNotify {
   uint32 JMKCMNJCMME = 9;
 }
 
+// CmdId: 21882
 message WinterCampAcceptAllGiveItemRsp {
   repeated WinterCampAcceptItemResultInfo accept_item_result_info = 7;
   int32 retcode = 13;
 }
 
+// CmdId: 8380
 message GetExpeditionAssistInfoListRsp {
   repeated ExpeditionAssistInfo assist_info_list = 2;
   int32 retcode = 9;
@@ -2044,6 +2189,7 @@ message BlessingActivityDetailInfo {
   uint32 content_close_time = 8;
 }
 
+// CmdId: 2781
 message RoguelikeRuneRecordUpdateNotify {
   repeated RoguelikeRuneRecord rune_record_list = 7;
 }
@@ -2054,6 +2200,7 @@ message TeamChainStageData {
   uint32 stage_id = 8;
 }
 
+// CmdId: 27684
 message FungusRenameRsp {
   uint32 name_id = 5;
   int32 retcode = 2;
@@ -2066,16 +2213,19 @@ message TreasureSeelieActivityDetailInfo {
   uint32 treasure_close_time = 4;
 }
 
+// CmdId: 24011
 message ViewLanternProjectionTipsReq {
   ClientInputType input_type = 13;
   bool is_input_tips = 4;
 }
 
+// CmdId: 29701
 message VintageMarketDeliverItemRsp {
   int32 retcode = 10;
   uint32 trader_id = 9;
 }
 
+// CmdId: 29708
 message GCGPVEStartGameReq {
   repeated uint32 affix_list = 10;
   uint32 game_id = 4;
@@ -2093,19 +2243,23 @@ message FleurFairV2PhotoInfo {
   repeated FleurFairV2PhotoPosData photo_pos_data_list = 9;
 }
 
+// CmdId: 2451
 message ActivityReadPushTipsReq {
   repeated uint32 activity_push_tips_id_list = 1;
   uint32 activity_id = 8;
 }
 
+// CmdId: 20724
 message TreasureMapBonusChallengeNotify {
   TreasureMapBonusChallengeInfo info = 4;
 }
 
+// CmdId: 24176
 message ChannelerSlabLoopDungeonTakeFirstPassRewardReq {
   uint32 dungeon_index = 10;
 }
 
+// CmdId: 6917
 message IrodoriMasterGallerySettleNotify {
   IrodoriMasterGallerySettleInfo settle_info = 12;
   uint32 gallery_id = 10;
@@ -2125,6 +2279,7 @@ message LanternRiteActivityDetailInfo {
   bool is_content_closed = 8;
 }
 
+// CmdId: 27436
 message MichiaeMatsuriRemoveChestMarkNotify {
   uint32 group_id = 12;
   uint32 config_id = 6;
@@ -2134,6 +2289,7 @@ message FindHilichurlDayContentInfo {
   uint32 start_time = 11;
 }
 
+// CmdId: 9367
 message MuqadasPotionCaptureWeaknessReq {
   uint32 capture_weakness_count = 7;
   uint32 level_id = 6;
@@ -2149,10 +2305,12 @@ message DragonSpineActivityDetailInfo {
   uint32 content_finish_time = 7;
 }
 
+// CmdId: 3067
 message RogueDiaryCoinAddNotify {
   uint32 num = 4;
 }
 
+// CmdId: 23479
 message MuqadasPotionDungeonSettleNotify {
   uint32 final_score = 1;
   uint32 capture_weakness_count = 8;
@@ -2187,6 +2345,7 @@ message SumoAvatarInfo {
   uint64 avatar_id = 13;
 }
 
+// CmdId: 25902
 message UpgradeRoguelikeShikigamiRsp {
   uint32 shikigami_group_id = 12;
   uint32 cur_level = 10;
@@ -2199,6 +2358,7 @@ message DigActivityDetailInfo {
   uint32 stage_id = 7;
 }
 
+// CmdId: 23718
 message SandwormCannonActivitySettleNotify {
   int32 reason = 7;
   bool is_success = 5;
@@ -2223,6 +2383,7 @@ message LanternRiteFireworksChallengeInfo {
   uint32 best_score = 13;
 }
 
+// CmdId: 6236
 message GetActivityScheduleRsp {
   repeated ActivityScheduleInfo activity_schedule_list = 2;
   int32 retcode = 1;
@@ -2248,6 +2409,7 @@ message SeaLampActivityInfo {
   uint32 first_day_start_time = 12;
 }
 
+// CmdId: 28827
 message EnterChessDungeonReq {
   uint32 map_id = 6;
 }
@@ -2259,6 +2421,7 @@ message SummerTimeDetailInfo {
   uint32 content_close_time = 4;
 }
 
+// CmdId: 26590
 message BuoyantCombatSettleNotify {
   BuoyantCombatSettleInfo settle_info = 8;
   uint32 gallery_id = 7;
@@ -2270,6 +2433,7 @@ message SpiceActivityDetailInfo {
   uint32 PPACHGFMAHO = 11;
 }
 
+// CmdId: 8743
 message MichiaeMatsuriGainCrystalExpUpdateNotify {
   uint32 gain_crystal_exp = 1;
   uint32 activity_id = 6;
@@ -2287,26 +2451,31 @@ message FleurFairBalloonInfo {
   uint32 best_score = 6;
 }
 
+// CmdId: 28200
 message IrodoriFillPoetryRsp {
   IrodoriPoetryThemeData theme_data = 11;
   int32 retcode = 10;
 }
 
+// CmdId: 6691
 message UpdateSalvageBundleMarkReq {
   uint32 stage_id = 11;
   uint32 challenge_type = 1;
 }
 
+// CmdId: 1741
 message EchoShellTakeRewardReq {
   uint32 reward_id = 5;
 }
 
+// CmdId: 24538
 message RoguelikeSelectAvatarAndEnterDungeonReq {
   repeated uint64 onstage_avatar_guid_list = 12;
   repeated uint64 backstage_avatar_guid_list = 11;
   uint32 stage_id = 4;
 }
 
+// CmdId: 29073
 message ElectroherculesBattleSettleNotify {
   uint32 gallery_id = 9;
   uint32 finish_time = 4;
@@ -2317,15 +2486,18 @@ message ElectroherculesBattleSettleNotify {
   uint32 diffculty = 10;
 }
 
+// CmdId: 23924
 message WinterCampRaceScoreNotify {
   uint32 max_score = 15;
   uint32 id = 14;
 }
 
+// CmdId: 2520
 message TeamChainRestartDungeonReq {
   repeated TeamChainChooseTeamInfo team_info_list = 8;
 }
 
+// CmdId: 21178
 message GravenInnocenceRaceSettleNotify {
   uint32 NKPPPIPGPHM = 2;
   uint32 FDJLEAELJNH = 11;
@@ -2339,21 +2511,25 @@ message GravenInnocenceRaceSettleNotify {
   uint32 gallery_id = 15;
 }
 
+// CmdId: 2601
 message ChannelerSlabOneOffDungeonInfoNotify {
   repeated uint32 scheme_buff_id_list = 15;
 }
 
+// CmdId: 3550
 message StartRogueDiaryPlayReq {
   uint32 stage_id = 14;
   uint32 difficulty = 11;
 }
 
+// CmdId: 3407
 message SelectEffigyChallengeConditionReq {
   repeated uint32 condition_id_list = 1;
   uint32 difficulty_id = 2;
   uint32 challenge_id = 10;
 }
 
+// CmdId: 23460
 message PotionEnterDungeonReq {
   repeated uint32 buff_id_list = 14;
   repeated PotionAvatarInfo avatar_info_list = 11;
@@ -2362,18 +2538,21 @@ message PotionEnterDungeonReq {
   uint32 mode_id = 12;
 }
 
+// CmdId: 3779
 message MistTrialGetChallengeMissionRsp {
   repeated MistTrialMissionInfo mission_info_list = 8;
   int32 retcode = 15;
   uint32 trial_id = 6;
 }
 
+// CmdId: 22045
 message EnterFungusFighterPlotDungeonRsp {
   repeated uint32 fungus_id_list = 6;
   int32 retcode = 1;
   uint32 dungeon_id = 5;
 }
 
+// CmdId: 25094
 message PlantFlowerEditFlowerCombinationReq {
   CustomGadgetTreeInfo flower_combination_info = 4;
   uint32 schedule_id = 6;
@@ -2385,12 +2564,14 @@ message BlitzRushStage {
   uint32 open_time = 2;
 }
 
+// CmdId: 27687
 message SeaLampFlyLampRsp {
   uint32 item_id = 10;
   int32 retcode = 14;
   uint32 item_num = 8;
 }
 
+// CmdId: 1209
 message DragonSpineChapterOpenNotify {
   uint32 chapter_id = 10;
   uint32 schedule_id = 5;
@@ -2400,6 +2581,7 @@ message GCGFestivalDetailInfo {
   bool is_gcg_festival_mode_open = 10;
 }
 
+// CmdId: 3527
 message FleurFairMusicGameStartRsp {
   int32 retcode = 5;
   uint32 music_basic_id = 11;
@@ -2419,6 +2601,7 @@ message RogueAvatarInfo {
   uint32 avatar_id = 4;
 }
 
+// CmdId: 20763
 message ActivityGetRecvGiftListRsp {
   repeated ActivityRecvGiftData recv_gift_list = 15;
   repeated EADIFBJIJKN JDGMJMKLLGC = 11;
@@ -2426,6 +2609,7 @@ message ActivityGetRecvGiftListRsp {
   uint32 schedule_id = 6;
 }
 
+// CmdId: 26675
 message FleurFairV2MusicGameSettleRsp {
   uint64 ugc_guid = 8;
   uint32 music_basic_id = 7;
@@ -2443,6 +2627,7 @@ message MistTrialLevelData {
   bool is_open = 11;
 }
 
+// CmdId: 5444
 message BartenderGetFormulaRsp {
   repeated uint32 affix_list = 9;
   bool is_new = 12;
@@ -2459,10 +2644,12 @@ message BartenderActivityDetailInfo {
   bool is_develop_module_open = 6;
 }
 
+// CmdId: 29089
 message TakeEffigyFirstPassRewardReq {
   uint32 challenge_id = 9;
 }
 
+// CmdId: 3025
 message RogueDiaryRepairInfoNotify {
   repeated uint32 EJBKONNLGAM = 7;
   repeated RogueDiaryAvatar trial_avatar_list = 1;
@@ -2474,6 +2661,7 @@ message RogueDiaryRepairInfoNotify {
   uint32 stage_id = 12;
 }
 
+// CmdId: 8695
 message StartArenaChallengeLevelReq {
   uint32 NKPPPMMNIKP = 10;
   uint32 gadget_entity_id = 4;
@@ -2484,6 +2672,7 @@ message VintageMarketDealInfo {
   map<uint32, VintageMarketTraderInfo> trader_item_info_map = 11;
 }
 
+// CmdId: 613
 message ExpeditionTakeRewardRsp {
   int32 retcode = 10;
   uint32 path_id = 7;
@@ -2491,6 +2680,7 @@ message ExpeditionTakeRewardRsp {
   bool is_bonus = 12;
 }
 
+// CmdId: 3454
 message TrialAvatarInDungeonIndexNotify {
   uint32 trial_avatar_index_id = 2;
 }
@@ -2513,6 +2703,7 @@ message RockBoardExploreDetailInfo {
   repeated RockBoardExploreStageData stage_data_list = 1;
 }
 
+// CmdId: 3456
 message CrystalLinkEnterDungeonRsp {
   repeated CrystalLinkTeamInfo team_info_list = 10;
   int32 retcode = 15;
@@ -2547,6 +2738,7 @@ message BrickBreakerActivityStageInfo {
   bool CLCKCMGOLDI = 5;
 }
 
+// CmdId: 26570
 message GravenInnocencePhotoFinishReq {
   uint32 param = 2;
   uint32 object_id = 1;
@@ -2577,6 +2769,7 @@ message PotionActivityDetailInfo {
   repeated PotionStageData stage_list = 12;
 }
 
+// CmdId: 29802
 message ActivityUpdateWatcherNotify {
   ActivityWatcherInfo watcher_info = 14;
   uint32 activity_id = 3;
@@ -2590,6 +2783,7 @@ message CrucibleBattleUidInfo {
   uint32 uid = 15;
 }
 
+// CmdId: 21014
 message LanternRiteStartFireworksReformRsp {
   repeated LanternRiteFireworksReformFactorInfo factor_info_list = 13;
   repeated LanternRiteFireworksReformSkillInfo skill_info_list = 12;
@@ -2640,6 +2834,7 @@ message UgcV2OfficialLevelData {
   uint64 level_guid = 12;
 }
 
+// CmdId: 20956
 message EchoShellUpdateNotify {
   uint32 shell_id = 1;
 }
@@ -2650,6 +2845,7 @@ message TanukiTravelActivityDetailInfo {
   bool is_content_closed = 4;
 }
 
+// CmdId: 25947
 message FungusCultivateReq {
   uint32 time = 7;
   uint32 INCGMLNLLMC = 9;
@@ -2661,19 +2857,23 @@ message FungusCultivateReq {
   uint32 cultivate_id = 2;
 }
 
+// CmdId: 1780
 message MuqadasPotionSaveTeamReq {
   repeated uint32 trial_avatar_list = 13;
 }
 
+// CmdId: 27730
 message RogueCellUpdateNotify {
   RogueCellInfo cell_info = 15;
 }
 
+// CmdId: 27051
 message WinterCampGiveFriendItemReq {
   repeated ItemParam item_list = 5;
   uint32 uid = 11;
 }
 
+// CmdId: 9881
 message VintageMarketFinishStorePlayRsp {
   repeated uint32 NMJOLLLILAC = 15;
   map<uint32, uint32> store_income_map = 3;
@@ -2687,17 +2887,20 @@ message VintageMarketFinishStorePlayRsp {
   uint32 EKKFLBIBEHE = 5;
 }
 
+// CmdId: 22472
 message ChannelerSlabStageOneoffDungeonNotify {
   bool is_done = 13;
   uint32 stage_id = 4;
 }
 
+// CmdId: 672
 message DragonSpineChapterFinishNotify {
   uint32 schedule_id = 2;
   uint32 chapter_id = 11;
   uint32 weapon_enhance_level = 13;
 }
 
+// CmdId: 23311
 message IrodoriScanEntityRsp {
   IrodoriPoetryThemeData theme_data = 12;
   bool is_get_inspiration = 3;
@@ -2722,6 +2925,7 @@ message LunaRiteDetailInfo {
   repeated LunaRiteAreaInfo area_info_list = 12;
 }
 
+// CmdId: 20448
 message VintageMarketStoreViewStrategyReq {
   repeated uint32 strategy_list = 2;
   uint32 strategy_id = 13;
@@ -2733,6 +2937,7 @@ message ChannelerSlabOneoffDungeon {
   bool is_done = 10;
 }
 
+// CmdId: 2988
 message LanV3RaceSettleNotify {
   uint32 NKPPPIPGPHM = 9;
   bool is_new_record = 10;
@@ -2754,6 +2959,7 @@ message AsterMidCampInfo {
   uint32 camp_id = 9;
 }
 
+// CmdId: 6377
 message CrystalLinkDungeonInfoNotify {
   repeated CrystalLinkBuffInfo buff_info_list = 11;
   repeated CrystalLinkDungeonAvatarInfo dungeon_avatar_info_list = 12;
@@ -2779,6 +2985,7 @@ message EffigyDailyInfo {
   bool is_first_pass_reward_taken = 4;
 }
 
+// CmdId: 23408
 message FungusFighterRuntimeDataNotify {
   FungusTrainingProgressDetail progress_detail = 7;
 }
@@ -2787,6 +2994,7 @@ message GravenInnocenceRaceInfo {
   repeated GravenInnocenceRaceLevelInfo level_info_list = 9;
 }
 
+// CmdId: 25084
 message StartRogueDiaryPlayRsp {
   repeated RogueDiaryAvatar avatar_list = 5;
   repeated uint32 rand_card_list = 2;
@@ -2816,6 +3024,7 @@ message VintageMarketStoreOpInfo {
   uint32 help_uid = 3;
 }
 
+// CmdId: 6697
 message PotionEnterDungeonNotify {
   repeated PotionDungeonAvatar dungeon_avatar_list = 15;
   uint32 level_id = 7;
@@ -2824,6 +3033,7 @@ message PotionEnterDungeonNotify {
   uint32 mode_id = 11;
 }
 
+// CmdId: 2176
 message ChannelerSlabEnterLoopDungeonRsp {
   repeated uint32 condition_id_list = 3;
   uint32 point_id = 5;
@@ -2832,6 +3042,7 @@ message ChannelerSlabEnterLoopDungeonRsp {
   int32 retcode = 10;
 }
 
+// CmdId: 22016
 message SumoDungeonSettleNotify {
   uint32 kill_monster_num = 8;
   uint32 final_score = 13;
@@ -2856,6 +3067,7 @@ message FungusTrainingDungeonDetail {
   bool is_open = 15;
 }
 
+// CmdId: 20395
 message FungusRenameReq {
   uint32 fungus_id = 15;
   uint32 name_id = 7;
@@ -2884,11 +3096,13 @@ message EffigyChallengeV4DetailInfo {
   repeated EffigyChallengeV4LevelDataInfo level_data_info_list = 12;
 }
 
+// CmdId: 477
 message VintageMarketFinishStorePlayReq {
   repeated VintageMarketStoreOpInfo store_op_list = 2;
   uint32 store_round = 6;
 }
 
+// CmdId: 28480
 message AsterLittleInfoNotify {
   AsterLittleDetailInfo info = 9;
 }
@@ -2904,11 +3118,13 @@ message TeamChainDetailInfo {
   bool is_token_costume_reward = 15;
 }
 
+// CmdId: 25405
 message FleurFairBalloonSettleNotify {
   map<uint32, FleurFairBalloonSettleInfo> settle_info_map = 15;
   uint32 minigame_id = 9;
 }
 
+// CmdId: 9604
 message ChannelerSlabStageActiveChallengeIndexNotify {
   uint32 active_camp_index = 13;
   uint32 stage_id = 12;
@@ -2924,6 +3140,7 @@ message PlantFlowerActivityDetailInfo {
   uint32 day_index = 9;
 }
 
+// CmdId: 9981
 message IrodoriEditFlowerCombinationRsp {
   bool is_already_finished = 15;
   bool is_can_take_reward = 1;
@@ -2950,12 +3167,14 @@ message UgcActivityDetailInfo {
   bool PKMBHJPAAJN = 1;
 }
 
+// CmdId: 20337
 message ActivityGiveFriendGiftReq {
   map<uint32, uint32> gift_num_map = 5;
   uint32 uid = 4;
   uint32 schedule_id = 14;
 }
 
+// CmdId: 5362
 message RogueDiaryDungeonInfoNotify {
   repeated uint32 CCLPPJONLGC = 15;
   repeated RogueDiaryRoomInfo room_list = 7;
@@ -2990,6 +3209,7 @@ message CrystalLinkBuffInfo {
   uint32 DGFJDDFOCOD = 10;
 }
 
+// CmdId: 27722
 message EnterRoguelikeDungeonNotify {
   repeated uint64 onstage_avatar_guid_list = 9;
   repeated uint32 explored_cell_list = 12;
@@ -3013,18 +3233,21 @@ message CoinCollectDetailInfo {
   repeated CoinCollectLevelData level_data_list = 12;
 }
 
+// CmdId: 27725
 message EffigyChallengeV2EnterDungeonReq {
   uint32 level_id = 5;
   uint32 challenge_mode_skill_no = 13;
   uint32 challenge_mode_difficulty = 8;
 }
 
+// CmdId: 4372
 message DragonSpineChapterProgressChangeNotify {
   uint32 schedule_id = 3;
   uint32 chapter_id = 7;
   uint32 cur_progress = 15;
 }
 
+// CmdId: 755
 message StartArenaChallengeLevelRsp {
   uint32 NKPPPMMNIKP = 12;
   uint32 gadget_entity_id = 3;
@@ -3032,10 +3255,12 @@ message StartArenaChallengeLevelRsp {
   int32 retcode = 1;
 }
 
+// CmdId: 9965
 message BartenderCancelOrderReq {
   uint32 quest_id = 6;
 }
 
+// CmdId: 28008
 message BartenderCompleteOrderReq {
   repeated uint32 optional_order_list = 9;
   repeated ItemParam item_list = 10;
@@ -3079,6 +3304,7 @@ message AnnounceData {
   uint32 end_time = 3;
 }
 
+// CmdId: 7416
 message ActivityTakeAllScoreRewardRsp {
   repeated uint32 reward_config_list = 6;
   int32 retcode = 8;
@@ -3094,6 +3320,7 @@ message ChannelerSlabLoopDungeonInfo {
   uint32 score = 7;
 }
 
+// CmdId: 21152
 message RoguelikeGiveUpRsp {
   int32 retcode = 4;
   uint32 stage_id = 7;
@@ -3139,6 +3366,7 @@ message LanternRiteFireworksReformFactorInfo {
   uint32 factor_value = 4;
 }
 
+// CmdId: 2703
 message RogueSwitchAvatarRsp {
   repeated uint64 onstage_avatar_guid_list = 3;
   repeated uint64 backstage_avatar_guid_list = 9;
@@ -3148,27 +3376,32 @@ message RogueSwitchAvatarRsp {
   uint32 cell_id = 1;
 }
 
+// CmdId: 246
 message ServerAnnounceNotify {
   repeated AnnounceData announce_data_list = 15;
 }
 
+// CmdId: 5583
 message StartBuoyantCombatGalleryReq {
   uint32 gallery_level = 10;
   uint32 gallery_id = 12;
 }
 
+// CmdId: 8687
 message PlantFlowerGiveFriendFlowerReq {
   map<uint32, uint32> flower_num_map = 8;
   uint32 uid = 12;
   uint32 schedule_id = 9;
 }
 
+// CmdId: 23625
 message ActivitySelectAvatarCardRsp {
   uint32 activity_id = 10;
   int32 retcode = 11;
   uint32 reward_id = 8;
 }
 
+// CmdId: 7095
 message SorushTrialStartGalleryRsp {
   int32 gallery_id = 8;
   int32 retcode = 2;
@@ -3197,6 +3430,7 @@ message SeaLampActivityDetailInfo {
   uint32 days = 2;
 }
 
+// CmdId: 4754
 message RogueSwitchAvatarReq {
   repeated uint64 onstage_avatar_guid_list = 8;
   uint64 cur_avatar_guid = 7;
@@ -3204,6 +3438,7 @@ message RogueSwitchAvatarReq {
   uint32 dungeon_id = 15;
 }
 
+// CmdId: 29140
 message TakeEffigyFirstPassRewardRsp {
   int32 retcode = 2;
   uint32 challenge_id = 3;
@@ -3214,14 +3449,17 @@ message FleurFairFallSettleInfo {
   bool is_new_record = 14;
 }
 
+// CmdId: 5869
 message TriggerRoguelikeRuneReq {
   uint32 rune_id = 5;
 }
 
+// CmdId: 7179
 message GachaActivityTakeRewardReq {
   map<uint32, uint32> robot_num_map = 4;
 }
 
+// CmdId: 28367
 message VintageMarketStartStorePlayRsp {
   uint32 store_round = 13;
   int32 retcode = 6;
@@ -3233,6 +3471,7 @@ message SeaLampV3CampInfo {
   repeated SeaLampV3CampStageInfo stage_info_list = 4;
 }
 
+// CmdId: 26132
 message BlessingAcceptGivePicRsp {
   uint32 uid = 2;
   int32 retcode = 14;
@@ -3240,6 +3479,7 @@ message BlessingAcceptGivePicRsp {
   uint32 index = 15;
 }
 
+// CmdId: 22232
 message SelectAsterMidDifficultyRsp {
   uint32 gadget_entity_id = 11;
   int32 retcode = 14;
@@ -3247,6 +3487,7 @@ message SelectAsterMidDifficultyRsp {
   uint32 schedule_id = 5;
 }
 
+// CmdId: 2533
 message LanternRiteDoFireworksReformRsp {
   repeated LanternRiteFireworksReformFactorInfo factor_info_list = 5;
   int32 retcode = 13;
@@ -3259,6 +3500,7 @@ message LanternRiteDoFireworksReformRsp {
   uint32 IKKENJAHDAE = 10;
 }
 
+// CmdId: 554
 message IslandPartySettleNotify {
   repeated IslandPartyGallerySettleInfo settle_info_list = 15;
   repeated ExhibitionDisplayInfo score_list = 10;
@@ -3267,6 +3509,7 @@ message IslandPartySettleNotify {
   bool is_new_record = 7;
 }
 
+// CmdId: 7677
 message FungusCultivateRsp {
   uint32 cultivate_id = 4;
   int32 retcode = 2;
@@ -3278,6 +3521,7 @@ message IrodoriPoetryData {
   uint32 cur_theme_id = 6;
 }
 
+// CmdId: 7642
 message DuelHeartSettleNotify {
   bool is_succ = 15;
   bool is_new_record = 9;
@@ -3298,12 +3542,14 @@ message PotionDungeonResultInfo {
   uint32 left_time = 6;
 }
 
+// CmdId: 3580
 message ActivityGetFriendGiftWishListRsp {
   repeated ActivityFriendGiftWishData friend_gift_wish_list = 1;
   int32 retcode = 7;
   uint32 schedule_id = 10;
 }
 
+// CmdId: 27817
 message DigActivityMarkPointChangeNotify {
   repeated DigMarkPoint dig_mark_point_list = 14;
 }
@@ -3312,11 +3558,13 @@ message DuelHeartDetailInfo {
   repeated DuelHeartLevelInfo level_info_list = 15;
 }
 
+// CmdId: 24414
 message WinterCampSetWishListRsp {
   repeated uint32 item_id_list = 5;
   int32 retcode = 8;
 }
 
+// CmdId: 29576
 message BounceConjuringSettleNotify {
   map<uint32, BounceConjuringGallerySettleInfo> settle_info_map = 13;
   uint32 chapter_id = 8;
@@ -3348,6 +3596,7 @@ message GachaActivityDetailInfo {
   uint32 PGGCNDPMFDI = 2;
 }
 
+// CmdId: 22225
 message SeaLampTakePhaseRewardReq {
   uint32 phase_id = 4;
   uint32 activity_id = 7;
@@ -3369,17 +3618,20 @@ message VintageBoothUsedItemData {
   bool is_open = 2;
 }
 
+// CmdId: 2745
 message RefreshRogueDiaryCardRsp {
   repeated uint32 rand_card_list = 12;
   int32 retcode = 2;
 }
 
+// CmdId: 21419
 message EffigyChallengeV2ChooseSkillRsp {
   uint32 challenge_mode_skill_no = 10;
   int32 retcode = 8;
   uint32 level_id = 3;
 }
 
+// CmdId: 6800
 message BlessingGiveFriendPicRsp {
   int32 retcode = 1;
   uint32 uid = 7;
@@ -3403,6 +3655,7 @@ message MusicGameActivityDetailInfo {
   repeated UgcMusicBriefInfo EFHFLLCNHMM = 8;
 }
 
+// CmdId: 29784
 message ServerAnnounceRevokeNotify {
   repeated uint32 config_id_list = 13;
 }
@@ -3424,6 +3677,7 @@ message JourneySealInfo {
   repeated uint32 OGAEGMEBANA = 1;
 }
 
+// CmdId: 8944
 message VintageCampGroupBundleRegisterNotify {
   uint32 group_bundle_id = 10;
 }
@@ -3454,12 +3708,14 @@ message AsterProgressDetailInfo {
   uint32 count = 11;
 }
 
+// CmdId: 2034
 message TriggerRoguelikeRuneRsp {
   uint32 rune_id = 3;
   int32 retcode = 2;
   uint32 available_count = 1;
 }
 
+// CmdId: 22603
 message PotionSaveDungeonResultReq {
   uint32 level_id = 7;
   uint32 stage_id = 13;
@@ -3476,6 +3732,7 @@ message SumoDungeonTeam {
   repeated SumoDungeonAvatar dungeon_avatar_list = 14;
 }
 
+// CmdId: 2791
 message SalesmanTakeRewardReq {
   uint32 schedule_id = 12;
   uint32 position = 8;
@@ -3491,15 +3748,18 @@ message MistTrialActivityDetailInfo {
   repeated MistTrialLevelData trial_level_data_list = 2;
 }
 
+// CmdId: 23363
 message GetActivityInfoReq {
   repeated uint32 activity_id_list = 3;
 }
 
+// CmdId: 6721
 message SeaLampTakeContributionRewardRsp {
   int32 retcode = 14;
   uint32 config_id = 6;
 }
 
+// CmdId: 3496
 message BrickBreakerSettleNotify {
   enum SettleReason {
     SettleReason_TIME_OUT = 0;
@@ -3561,17 +3821,20 @@ message SummerTimeV2DungeonStageInfo {
   uint32 stage_id = 1;
 }
 
+// CmdId: 20396
 message SpiceActivityFinishMakeSpiceRsp {
   uint32 stage_id = 13;
   int32 retcode = 2;
   bool is_success = 6;
 }
 
+// CmdId: 9980
 message EnterChessDungeonRsp {
   int32 retcode = 6;
   uint32 map_id = 4;
 }
 
+// CmdId: 29057
 message ChannelerSlabOneOffDungeonInfoRsp {
   repeated uint32 scheme_buff_id_list = 13;
   int32 retcode = 3;
@@ -3582,6 +3845,7 @@ message IrodoriMasterLevelInfo {
   uint32 level_id = 6;
 }
 
+// CmdId: 22631
 message GravenInnocencePhotoFinishRsp {
   uint32 object_id = 1;
   int32 retcode = 12;
@@ -3612,6 +3876,7 @@ message RogueShowAvatarTeamInfo {
   repeated RogueAvatarInfo avatar_list = 1;
 }
 
+// CmdId: 27483
 message LanternRiteEndFireworksReformRsp {
   uint32 challenge_id = 2;
   bool is_full_score = 11;
@@ -3624,6 +3889,7 @@ message LanternRiteEndFireworksReformRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 20043
 message ChannelerSlabEnterLoopDungeonReq {
   repeated uint32 condition_id_list = 14;
   uint32 dungeon_index = 5;
@@ -3643,6 +3909,7 @@ message ChessActivityDetailInfo {
   uint32 content_close_time = 10;
 }
 
+// CmdId: 21416
 message TrialAvatarFirstPassDungeonNotify {
   uint32 trial_avatar_index_id = 14;
 }
@@ -3674,11 +3941,13 @@ message MistTrialBestAvatar {
   uint32 avatar_id = 14;
 }
 
+// CmdId: 8369
 message EffigyChallengeV4DungeonInfoNotify {
   EffigyChallengeV4LevelInfo level_info = 13;
   uint32 round = 6;
 }
 
+// CmdId: 22201
 message VintageMarketStoreChooseStrategyRsp {
   repeated uint32 strategy_list = 11;
   int32 retcode = 10;
@@ -3698,6 +3967,7 @@ message BounceConjuringChapterInfo {
   uint32 chapter_id = 9;
 }
 
+// CmdId: 5360
 message PlantFlowerGetCanGiveFriendFlowerRsp {
   map<uint32, uint32> flower_num_map = 13;
   int32 retcode = 4;
@@ -3726,11 +3996,13 @@ message SeaLampV3RaceLevelInfo {
   uint32 level_id = 13;
 }
 
+// CmdId: 5935
 message ActivityTakeWatcherRewardReq {
   uint32 activity_id = 12;
   uint32 watcher_id = 14;
 }
 
+// CmdId: 6658
 message ElectroherculesBattleSelectDifficultyRsp {
   uint32 stage_id = 4;
   uint32 diffculty = 1;
@@ -3738,6 +4010,7 @@ message ElectroherculesBattleSelectDifficultyRsp {
   int32 retcode = 9;
 }
 
+// CmdId: 22354
 message SpiceActivityGivingRecordNotify {
   uint32 AEGMOGCNDKK = 15;
   uint32 PPACHGFMAHO = 8;
@@ -3763,11 +4036,13 @@ message LunaRiteAreaInfo {
   uint32 area_id = 8;
 }
 
+// CmdId: 25146
 message PlantFlowerSetFlowerWishReq {
   map<uint32, uint32> flower_num_map = 7;
   uint32 schedule_id = 15;
 }
 
+// CmdId: 2074
 message TreasureMapRegionInfoNotify {
   TreasureMapRegionInfo region_info = 13;
 }
@@ -3786,6 +4061,7 @@ message WindFieldStageInfo {
   bool is_open = 9;
 }
 
+// CmdId: 25925
 message TeamChainDungeonInfoNotify {
   repeated uint32 skill_no_list = 8;
   uint32 stage_id = 13;
@@ -3822,6 +4098,7 @@ message EffigyChallengeV4LevelInfo {
   uint32 difficulty = 4;
 }
 
+// CmdId: 9309
 message SumoRestartDungeonRsp {
   int32 retcode = 1;
   uint32 dungeon_id = 14;

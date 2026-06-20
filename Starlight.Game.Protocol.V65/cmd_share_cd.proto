@@ -9,6 +9,7 @@ message ShareCDInfo {
   uint32 share_cd_id = 8;
 }
 
+// CmdId: 24105
 message AllShareCDDataNotify {
   map<uint32, ShareCDInfo> share_cd_info_map = 15;
   bool is_all = 12;

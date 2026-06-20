@@ -6,21 +6,25 @@ option csharp_namespace = "Starlight.Game.Protocol";
 
 import "define.proto";
 
+// CmdId: 29217
 message AchievementAllDataNotify {
   repeated Achievement achievement_list = 9;
   repeated uint32 reward_taken_goal_id_list = 5;
 }
 
+// CmdId: 25412
 message TakeAchievementRewardReq {
   repeated uint32 id_list = 8;
 }
 
+// CmdId: 9059
 message TakeAchievementGoalRewardRsp {
   repeated ItemParam item_list = 11;
   repeated uint32 id_list = 10;
   int32 retcode = 14;
 }
 
+// CmdId: 8881
 message TakeAchievementGoalRewardReq {
   repeated uint32 id_list = 8;
 }
@@ -40,10 +44,12 @@ message Achievement {
   uint32 total_progress = 2;
 }
 
+// CmdId: 27961
 message AchievementUpdateNotify {
   repeated Achievement achievement_list = 12;
 }
 
+// CmdId: 29123
 message TakeAchievementRewardRsp {
   repeated uint32 id_list = 4;
   repeated ItemParam item_list = 5;

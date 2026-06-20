@@ -7,14 +7,17 @@ option csharp_namespace = "Starlight.Game.Protocol";
 import "define.proto";
 import "cmd_widget.proto";
 
+// CmdId: 9048
 message GroupSuiteNotify {
   map<uint32, uint32> group_map = 6;
 }
 
+// CmdId: 25300
 message UnlockTransPointRsp {
   int32 retcode = 7;
 }
 
+// CmdId: 22662
 message ShowClientTutorialNotify {
   uint32 tutorial_id = 6;
 }
@@ -26,18 +29,22 @@ message PlayerLocationInfo {
   uint32 uid = 5;
 }
 
+// CmdId: 9713
 message WorldPlayerReviveReq {
 }
 
+// CmdId: 21206
 message SceneEntitiesMovesReq {
   repeated EntityMoveInfo entity_move_info_list = 13;
 }
 
+// CmdId: 25855
 message SceneEntityDrownRsp {
   int32 retcode = 14;
   uint32 entity_id = 10;
 }
 
+// CmdId: 8888
 message SceneAvatarStaminaStepReq {
   Vector rot = 6;
   bool use_client_rot = 5;
@@ -54,6 +61,7 @@ message AvatarEnterSceneInfo {
   uint64 avatar_guid = 10;
 }
 
+// CmdId: 8792
 message WorldPlayerDieNotify {
   AbilityString LICOPPFHGKK = 6;
   PlayerDieType die_type = 1;
@@ -65,6 +73,7 @@ message WorldPlayerDieNotify {
   }
 }
 
+// CmdId: 7732
 message SceneAudioNotify {
   repeated float param2 = 11;
   repeated string param3 = 13;
@@ -73,15 +82,18 @@ message SceneAudioNotify {
   int32 type = 14;
 }
 
+// CmdId: 8495
 message GetAreaExplorePointReq {
   repeated uint32 area_id_list = 2;
 }
 
+// CmdId: 788
 message UnfreezeGroupLimitNotify {
   uint32 point_id = 13;
   uint32 scene_id = 14;
 }
 
+// CmdId: 29747
 message PlatformChangeRouteNotify {
   PlatformInfo platform = 15;
   uint32 scene_time = 2;
@@ -94,11 +106,13 @@ message CityInfo {
   uint32 city_id = 1;
 }
 
+// CmdId: 1913
 message CheckGroupReplacedRsp {
   repeated uint32 replaced_group_id_list = 5;
   int32 retcode = 13;
 }
 
+// CmdId: 8642
 message ShowTemplateReminderNotify {
   repeated int32 param_list = 10;
   repeated uint32 param_uid_list = 3;
@@ -107,11 +121,13 @@ message ShowTemplateReminderNotify {
   bool NPEGPMOANIL = 15;
 }
 
+// CmdId: 4488
 message AreaPlayInfoNotify {
   uint32 detail_play_type = 13;
   AreaPlayType area_play_type = 9;
 }
 
+// CmdId: 21540
 message SceneEntityMoveRsp {
   MotionInfo fail_motion = 12;
   uint32 reliable_seq = 11;
@@ -120,11 +136,13 @@ message SceneEntityMoveRsp {
   uint32 scene_time = 2;
 }
 
+// CmdId: 29132
 message UnlockTransPointReq {
   uint32 scene_id = 2;
   uint32 point_id = 15;
 }
 
+// CmdId: 29025
 message PlayerEnterSceneInfoNotify {
   repeated AvatarEnterSceneInfo avatar_enter_info = 14;
   TeamEnterSceneInfo team_enter_info = 9;
@@ -133,22 +151,26 @@ message PlayerEnterSceneInfoNotify {
   uint32 cur_avatar_entity_id = 8;
 }
 
+// CmdId: 9324
 message EnterSceneDoneRsp {
   uint32 enter_scene_token = 11 [mask = "(value ^ 49009) - 34315"];
   int32 retcode = 14 [mask = "(value ^ 27936) - 48812"];
 }
 
+// CmdId: 8537
 message EntityTagChangeNotify {
   string tag = 11;
   uint32 entity_id = 9;
   bool is_add = 7;
 }
 
+// CmdId: 9452
 message HitClientTrivialNotify {
   Vector position = 15;
   uint32 owner_entity_id = 10;
 }
 
+// CmdId: 25212
 message EnterSceneReadyReq {
   uint32 enter_scene_token = 14 [mask = "(value ^ 59587) + 19457"];
 }
@@ -162,21 +184,25 @@ message TeamEnterSceneInfo {
   float EIIEAOHKGDC = 4;
 }
 
+// CmdId: 22921
 message PersonalSceneJumpReq {
   uint32 point_id = 1;
 }
 
+// CmdId: 29746
 message PlatformStartRouteNotify {
   PlatformInfo platform = 1;
   uint32 entity_id = 6;
   uint32 scene_time = 9;
 }
 
+// CmdId: 22166
 message SyncScenePlayTeamEntityNotify {
   repeated PlayTeamEntityInfo entity_info_list = 10;
   uint32 scene_id = 6;
 }
 
+// CmdId: 24476
 message BeginCameraSceneLookWithTemplateNotify {
   enum FollowType {
     FollowType_INIT_FOLLOW_POS = 0;
@@ -200,11 +226,13 @@ message BeginCameraSceneLookWithTemplateNotify {
   float duration = 14;
 }
 
+// CmdId: 9062
 message SceneEntitiesMoveCombineNotify {
   repeated EntityMoveInfo entity_move_info_list = 5;
   uint32 client_sequence_id = 6;
 }
 
+// CmdId: 7620
 message SceneTransToPointReq {
   uint32 scene_id = 12;
   uint32 point_id = 8;
@@ -215,26 +243,31 @@ message HitTreeInfo {
   uint32 tree_type = 1;
 }
 
+// CmdId: 25024
 message HitTreeNotify {
   Vector drop_pos = 11;
   Vector tree_pos = 6;
   uint32 tree_type = 4;
 }
 
+// CmdId: 8633
 message WorldPlayerReviveRsp {
   int32 retcode = 14;
 }
 
+// CmdId: 23586
 message PlayerChatReq {
   ChatInfo chat_info = 7;
   uint32 channel_id = 11;
 }
 
+// CmdId: 29521
 message EnterWorldAreaReq {
   uint32 area_type = 1;
   uint32 area_id = 9;
 }
 
+// CmdId: 4508
 message WorldDataNotify {
   map<uint32, PropValue> world_prop_map = 3;
 }
@@ -250,6 +283,7 @@ message VehicleLocationInfo {
   uint32 entity_id = 1;
 }
 
+// CmdId: 21810
 message CutSceneFinishNotify {
   uint32 cutscene_id = 4;
 }
@@ -261,11 +295,13 @@ message SceneRouteChangeInfo {
   bool is_forward = 7;
 }
 
+// CmdId: 6528
 message PostEnterSceneReq {
   double total_tick_time = 11;
   uint32 enter_scene_token = 4 [mask = "(value ^ 18690) - 46006"];
 }
 
+// CmdId: 26668
 message WorldPlayerInfoNotify {
   repeated uint32 player_uid_list = 5;
   repeated BeyondPlayerInfo beyond_player_info_list = 14;
@@ -273,6 +309,7 @@ message WorldPlayerInfoNotify {
   repeated PlayerWidgetInfo player_widget_info_list = 2;
 }
 
+// CmdId: 8196
 message ChatHistoryNotify {
   ChatChannelPlayerInfo channel_player_info = 13;
   ChatChannelInfo channel_info = 2;
@@ -281,33 +318,39 @@ message ChatHistoryNotify {
   bool is_create = 3;
 }
 
+// CmdId: 26954
 message ChangeWorldToSingleModeRsp {
   uint32 quit_mp_valid_time = 5;
   int32 retcode = 3;
 }
 
+// CmdId: 28916
 message GetDungeonEntryExploreConditionRsp {
   DungeonEntryCond dungeon_entry_cond = 2;
   int32 retcode = 1;
 }
 
+// CmdId: 3391
 message GetWorldMpInfoRsp {
   uint32 quit_mp_valid_time = 2;
   int32 retcode = 6;
   bool is_in_mp_mode = 1;
 }
 
+// CmdId: 2810
 message MonsterPointArrayRouteUpdateNotify {
   MonsterRoute monster_route = 3;
   uint32 entity_id = 11;
 }
 
+// CmdId: 5023
 message ScenePlayerLocationNotify {
   repeated VehicleLocationInfo vehicle_loc_list = 4;
   repeated PlayerLocationInfo player_loc_list = 13;
   uint32 scene_id = 10;
 }
 
+// CmdId: 26477
 message GetSceneAreaRsp {
   repeated uint32 area_id_list = 3;
   repeated CityInfo city_info_list = 9;
@@ -315,30 +358,36 @@ message GetSceneAreaRsp {
   uint32 scene_id = 13;
 }
 
+// CmdId: 22711
 message ShowCommonTipsNotify {
   string content = 2;
   string title = 12;
   uint32 close_time = 5;
 }
 
+// CmdId: 1890
 message SceneEntityAppearNotify {
   repeated SceneEntityInfo entity_list = 5;
   VisionType appear_type = 3;
   uint32 param = 7;
 }
 
+// CmdId: 2957
 message AllMarkPointNotify {
   repeated MapMarkPoint mark_list = 3;
 }
 
+// CmdId: 22856
 message WidgetQuickHitTreeReq {
   repeated HitTreeInfo hit_tree_info_list = 4;
 }
 
+// CmdId: 7919
 message SeeMonsterReq {
   uint32 monster_id = 12;
 }
 
+// CmdId: 21396
 message SceneCreateEntityRsp {
   CreateEntityInfo entity = 13;
   int32 retcode = 11;
@@ -354,14 +403,17 @@ message ScenePlayerInfo {
   uint32 peer_id = 3;
 }
 
+// CmdId: 1892
 message SceneInitFinishReq {
   uint32 enter_scene_token = 6 [mask = "(value ^ 22131) + 63693"];
 }
 
+// CmdId: 489
 message GroupUnloadNotify {
   repeated uint32 group_list = 13;
 }
 
+// CmdId: 28428
 message SealBattleProgressNotify {
   uint32 end_time = 6;
   uint32 max_progress = 3;
@@ -370,26 +422,31 @@ message SealBattleProgressNotify {
   uint32 seal_radius = 7;
 }
 
+// CmdId: 20067
 message SceneAreaUnlockNotify {
   repeated uint32 area_list = 11;
   uint32 scene_id = 4;
 }
 
+// CmdId: 3297
 message EnterSceneReadyRsp {
   uint32 enter_scene_token = 9 [mask = "(value + 57396) ^ 8638"];
   int32 retcode = 7 [mask = "(value ^ 33726) + 4215"];
 }
 
+// CmdId: 23706
 message ClientHashDebugNotify {
   uint32 job_id = 9;
 }
 
+// CmdId: 26754
 message SceneCreateEntityReq {
   CreateEntityInfo entity = 15;
   bool is_destroy_when_disconnect = 10;
   CreateReason reason = 1;
 }
 
+// CmdId: 23261
 message MarkMapRsp {
   repeated MapMarkPoint mark_list = 8;
   int32 retcode = 10;
@@ -400,11 +457,13 @@ message CylinderRegionSize {
   float radius = 13;
 }
 
+// CmdId: 26416
 message PlayerChatRsp {
   int32 retcode = 15;
   uint32 chat_forbidden_endtime = 9;
 }
 
+// CmdId: 24218
 message ExecuteGroupTriggerReq {
   string source_name = 6;
   uint32 target_entity_id = 9;
@@ -414,21 +473,25 @@ message ExecuteGroupTriggerReq {
   int32 param1 = 11;
 }
 
+// CmdId: 9095
 message ClientLoadingCostumeVerificationNotify {
   uint64 guid = 5;
   uint64 prefab_hash = 6;
   uint32 costume_id = 2;
 }
 
+// CmdId: 21194
 message MonsterAIConfigHashNotify {
   uint32 job_id = 4;
   uint32 entity_id = 1;
   int32 hash_value = 14;
 }
 
+// CmdId: 24135
 message GetMapMarkTipsReq {
 }
 
+// CmdId: 21583
 message LevelupCityRsp {
   CityInfo city_info = 9;
   uint32 area_id = 2;
@@ -436,10 +499,12 @@ message LevelupCityRsp {
   int32 retcode = 15;
 }
 
+// CmdId: 26444
 message SceneEntityDrownReq {
   uint32 entity_id = 9;
 }
 
+// CmdId: 26635
 message GetMapMarkTipsRsp {
   repeated MapMarkTipsInfo mark_tips_list = 10;
   int32 retcode = 9;
@@ -453,6 +518,7 @@ message PlayerWorldSceneInfo {
   bool is_locked = 3;
 }
 
+// CmdId: 7515
 message GetScenePointRsp {
   repeated uint32 HHBENIEMHGP = 5;
   repeated uint32 LDNELMPNPLG = 11;
@@ -469,12 +535,14 @@ message GetScenePointRsp {
   bool is_relogin = 4;
 }
 
+// CmdId: 748
 message SceneEntityDisappearNotify {
   repeated uint32 entity_list = 8;
   uint32 param = 7;
   VisionType disappear_type = 6;
 }
 
+// CmdId: 4792
 message ClientScriptEventNotify {
   repeated int32 param_list = 10;
   uint32 source_entity_id = 2;
@@ -482,27 +550,32 @@ message ClientScriptEventNotify {
   uint32 target_entity_id = 12;
 }
 
+// CmdId: 4603
 message WidgetQuickHitTreeRsp {
   int32 retcode = 2;
 }
 
+// CmdId: 22893
 message WorldChestOpenNotify {
   uint32 config_id = 10;
   uint32 scene_id = 5;
   uint32 group_id = 9;
 }
 
+// CmdId: 9380
 message DeathZoneObserveNotify {
   uint32 source_entity_id = 9;
   uint32 target_entity_id = 7;
 }
 
+// CmdId: 24341
 message SceneTimeNotify {
   uint64 scene_time = 6;
   bool is_paused = 9;
   uint32 scene_id = 1;
 }
 
+// CmdId: 9683
 message LuaEnvironmentEffectNotify {
   repeated float float_param_list = 13;
   string effect_alias = 4;
@@ -510,6 +583,7 @@ message LuaEnvironmentEffectNotify {
   uint32 type = 9;
 }
 
+// CmdId: 29102
 message MarkMapReq {
   enum Operation {
     Operation_ADD = 0;
@@ -523,12 +597,14 @@ message MarkMapReq {
   Operation op = 15;
 }
 
+// CmdId: 7341
 message EntityConfigHashNotify {
   repeated EntityConfigHashEntry NNIMMLGJDOH = 1;
   repeated EntityConfigHashEntry IIFMCCNNGPN = 2;
   repeated EntityConfigHashEntry BLDFJBMCAPN = 4;
 }
 
+// CmdId: 2727
 message EntityJumpNotify {
   enum Type {
     Type_NULL = 0;
@@ -555,17 +631,20 @@ message DisplayGroupRegionNotify {
   }
 }
 
+// CmdId: 7676
 message SetSceneWeatherAreaReq {
   map<uint32, string> weather_value_map = 13;
   uint32 weather_gadget_id = 10;
 }
 
+// CmdId: 721
 message SceneAvatarStaminaStepRsp {
   Vector rot = 4;
   int32 retcode = 9;
   bool use_client_rot = 3;
 }
 
+// CmdId: 624
 message AvatarFollowRouteNotify {
   Route route = 1;
   string client_params = 10;
@@ -574,12 +653,14 @@ message AvatarFollowRouteNotify {
   uint32 entity_id = 6;
 }
 
+// CmdId: 25725
 message GetScenePointReq {
   uint32 scene_id = 7;
   bool is_relogin = 10;
   uint32 belong_uid = 5;
 }
 
+// CmdId: 21582
 message PlayerEyePointStateNotify {
   Vector eye_point_pos = 1;
   uint32 region_group_id = 2;
@@ -597,11 +678,13 @@ message PlayerEyePointStateNotify {
   }
 }
 
+// CmdId: 21553
 message SetEntityClientDataNotify {
   EntityClientData entity_client_data = 13;
   uint32 entity_id = 1;
 }
 
+// CmdId: 2122
 message BeginCameraSceneLookNotify {
   enum KeepRotType {
     KeepRotType_KEEP_ROT_X = 0;
@@ -630,29 +713,34 @@ message BeginCameraSceneLookNotify {
   uint32 IOIIDHBEPFP = 335;
 }
 
+// CmdId: 2860
 message SceneWeatherForcastRsp {
   repeated uint32 forcast_climate_list = 11;
   uint64 next_climate_time = 10;
   int32 retcode = 2;
 }
 
+// CmdId: 7492
 message LevelupCityReq {
   uint32 area_id = 10;
   uint32 item_num = 7;
   uint32 scene_id = 4;
 }
 
+// CmdId: 28637
 message GetMapAreaRsp {
   repeated MapAreaInfo map_area_info_list = 3;
   int32 retcode = 12;
 }
 
+// CmdId: 27647
 message CutSceneBeginNotify {
   repeated CutSceneExtraParam extra_param_list = 14;
   uint32 cutscene_id = 6;
   bool is_wait_others = 8;
 }
 
+// CmdId: 684
 message PlayerEnterSceneNotify {
   IEHCJBPPCMD HJGLNPEOIDE = 785;
   MapLayerInfo map_layer_info = 724;
@@ -682,18 +770,21 @@ message PlayerEnterSceneNotify {
   uint32 world_type = 1146 [mask = "(value + 30022) ^ 64981"];
 }
 
+// CmdId: 29839
 message SceneRouteChangeNotify {
   repeated SceneRouteChangeInfo route_list = 4;
   uint32 scene_id = 6;
   uint32 scene_time = 5;
 }
 
+// CmdId: 22414
 message PersonalSceneJumpRsp {
   Vector dest_pos = 8;
   uint32 dest_scene_id = 6;
   int32 retcode = 10;
 }
 
+// CmdId: 546
 message ScenePointUnlockNotify {
   repeated uint32 locked_point_list = 11;
   repeated uint32 unhide_point_list = 14;
@@ -702,9 +793,11 @@ message ScenePointUnlockNotify {
   uint32 scene_id = 9;
 }
 
+// CmdId: 6396
 message GetMapAreaReq {
 }
 
+// CmdId: 7605
 message ExecuteGadgetLuaReq {
   uint32 source_entity_id = 15;
   int32 param2 = 5;
@@ -712,10 +805,12 @@ message ExecuteGadgetLuaReq {
   int32 param3 = 10;
 }
 
+// CmdId: 28765
 message EnterSceneDoneReq {
   uint32 enter_scene_token = 13 [mask = "(value ^ 8244) - 34313"];
 }
 
+// CmdId: 9121
 message SeeMonsterRsp {
   int32 retcode = 4;
 }
@@ -725,10 +820,12 @@ message PolygonRegionSize {
   float height = 12;
 }
 
+// CmdId: 22583
 message SceneWeatherForcastReq {
   uint32 weather_area_id = 7;
 }
 
+// CmdId: 20308
 message SceneEntitiesMovesRsp {
   repeated EntityMoveFailInfo entity_move_fail_info_list = 1;
 }
@@ -738,6 +835,7 @@ message DungeonEntryCond {
   uint32 param1 = 2;
 }
 
+// CmdId: 20610
 message ClientTransmitReq {
   Vector rot = 2;
   Vector pos = 7;
@@ -745,6 +843,7 @@ message ClientTransmitReq {
   TransmitReason reason = 15;
 }
 
+// CmdId: 7724
 message SceneAreaWeatherNotify {
   map<uint32, string> weather_value_map = 3;
   uint32 weather_area_id = 15;
@@ -753,6 +852,7 @@ message SceneAreaWeatherNotify {
   uint32 climate_type = 13;
 }
 
+// CmdId: 27846
 message GetScenePerformanceRsp {
   Vector pos = 10;
   uint32 MBEEKKGFJGP = 14;
@@ -765,6 +865,7 @@ message GetScenePerformanceRsp {
   int32 retcode = 11;
 }
 
+// CmdId: 25493
 message SceneEntityMoveReq {
   MotionInfo motion_info = 7;
   uint32 scene_time = 11;
@@ -776,6 +877,7 @@ message CutSceneExtraParam {
   repeated double detail_param_list = 6;
 }
 
+// CmdId: 8028
 message EnterScenePeerNotify {
   uint32 dest_scene_id = 4;
   uint32 peer_id = 3;
@@ -794,6 +896,7 @@ message PlayerWorldLocationInfo {
   uint32 scene_id = 7;
 }
 
+// CmdId: 7802
 message SceneEntityMoveNotify {
   ICFJCKPMDGJ AALLMDMBCCN = 15;
   MotionInfo motion_info = 13;
@@ -810,16 +913,19 @@ message EntityMoveFailInfo {
   int32 retcode = 9;
 }
 
+// CmdId: 26209
 message WorldPlayerLocationNotify {
   repeated PlayerWorldLocationInfo player_world_loc_list = 8;
   repeated PlayerLocationInfo player_loc_list = 5;
 }
 
+// CmdId: 6417
 message CutSceneEndNotify {
   uint32 cutscene_id = 2;
   int32 retcode = 3;
 }
 
+// CmdId: 22267
 message EntityForceSyncRsp {
   MotionInfo fail_motion = 11;
   uint32 scene_time = 12;
@@ -827,11 +933,13 @@ message EntityForceSyncRsp {
   uint32 entity_id = 13;
 }
 
+// CmdId: 21479
 message EnterTransPointRegionNotify {
   uint32 point_id = 8;
   uint32 scene_id = 6;
 }
 
+// CmdId: 4035
 message EntityForceSyncReq {
   MotionInfo motion_info = 12;
   uint32 room_id = 15;
@@ -840,16 +948,19 @@ message EntityForceSyncReq {
   uint32 entity_id = 9;
 }
 
+// CmdId: 4729
 message MapAreaChangeNotify {
   repeated MapAreaInfo map_area_info_list = 1;
 }
 
+// CmdId: 1809
 message GetAreaExplorePointRsp {
   repeated uint32 explore_point_list = 15;
   repeated uint32 area_id_list = 11;
   int32 retcode = 7;
 }
 
+// CmdId: 5761
 message CheckGroupReplacedReq {
   repeated uint32 group_id_list = 13;
 }
@@ -950,38 +1061,45 @@ message ChatInfo {
   }
 }
 
+// CmdId: 21746
 message SceneInitFinishRsp {
   int32 retcode = 5 [mask = "(value - 42120) ^ 30000"];
   uint32 enter_scene_token = 4 [mask = "(value - 18277) ^ 51147"];
 }
 
+// CmdId: 9161
 message PostEnterSceneRsp {
   int32 retcode = 5 [mask = "(value - 3964) ^ 29623"];
   uint32 enter_scene_token = 6 [mask = "(value ^ 59003) + 18565"];
 }
 
+// CmdId: 1317
 message PlatformStopRouteNotify {
   PlatformInfo platform = 4;
   uint32 scene_time = 3;
   uint32 entity_id = 10;
 }
 
+// CmdId: 24791
 message EnterWorldAreaRsp {
   uint32 area_type = 7;
   int32 retcode = 15;
   uint32 area_id = 9;
 }
 
+// CmdId: 23913
 message SealBattleEndNotify {
   bool is_win = 7;
   uint32 seal_entity_id = 9;
 }
 
+// CmdId: 20985
 message ClientTransmitRsp {
   TransmitReason reason = 13;
   int32 retcode = 1;
 }
 
+// CmdId: 8786
 message MarkEntityInMinMapNotify {
   Vector position = 13;
   uint32 entity_id = 8;
@@ -994,6 +1112,7 @@ message MPLevelEntityInfo {
   uint32 entity_id = 12;
 }
 
+// CmdId: 26382
 message GetSceneAreaReq {
   uint32 scene_id = 1;
   uint32 belong_uid = 5;
@@ -1005,17 +1124,20 @@ message EntityConfigHashEntry {
   uint32 job_id = 10;
 }
 
+// CmdId: 26486
 message ExitTransPointRegionNotify {
   uint32 point_id = 12;
   uint32 scene_id = 11;
 }
 
+// CmdId: 29357
 message SceneTransToPointRsp {
   int32 retcode = 6;
   uint32 point_id = 3;
   uint32 scene_id = 11;
 }
 
+// CmdId: 20588
 message ScenePlayerSoundNotify {
   enum PlaySoundType {
     PlaySoundType_PLAY_SOUND_NONE = 0;
@@ -1028,23 +1150,28 @@ message ScenePlayerSoundNotify {
   PlaySoundType play_type = 13;
 }
 
+// CmdId: 5005
 message ScenePlayerInfoNotify {
   repeated ScenePlayerInfo player_info_list = 10;
 }
 
+// CmdId: 2274
 message EntityMoveRoomNotify {
   uint32 entity_id = 12;
   uint32 dest_room_id = 9;
 }
 
+// CmdId: 23208
 message GetWorldMpInfoReq {
 }
 
+// CmdId: 527
 message PlayerChatNotify {
   ChatInfo chat_info = 14;
   uint32 channel_id = 2;
 }
 
+// CmdId: 5178
 message SealBattleBeginNotify {
   SealBattleType battle_type = 14;
   uint32 seal_entity_id = 4;
@@ -1052,6 +1179,7 @@ message SealBattleBeginNotify {
   uint32 seal_max_progress = 11;
 }
 
+// CmdId: 4115
 message SceneDataNotify {
   repeated uint32 scene_tag_id_list = 7;
   MapLayerInfo map_layer_info = 10;
@@ -1060,10 +1188,12 @@ message SceneDataNotify {
   uint32 scene_id = 3;
 }
 
+// CmdId: 23702
 message RefreshEntityAuthNotify {
   repeated uint32 entity_id_list = 5;
 }
 
+// CmdId: 25510
 message PlayerWorldSceneInfoListNotify {
   repeated uint32 EPMKMIKGLOE = 1129;
   repeated PlayerWorldSceneInfo info_list = 1;

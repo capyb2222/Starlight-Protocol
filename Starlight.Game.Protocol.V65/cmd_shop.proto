@@ -7,17 +7,20 @@ option csharp_namespace = "Starlight.Game.Protocol";
 import "define.proto";
 import "cmd_recharge.proto";
 
+// CmdId: 761
 message BuyGoodsReq {
   ShopGoods goods = 10;
   uint32 buy_count = 11;
   uint32 shop_type = 13;
 }
 
+// CmdId: 9873
 message GetShopRsp {
   Shop shop = 3;
   int32 retcode = 11;
 }
 
+// CmdId: 20709
 message BuyGoodsRsp {
   repeated ShopGoods goods_list = 7;
   ShopGoods goods = 9;
@@ -26,6 +29,7 @@ message BuyGoodsRsp {
   uint32 buy_count = 10;
 }
 
+// CmdId: 25252
 message GetShopmallDataRsp {
   repeated uint32 shop_type_list = 10;
   int32 retcode = 1;
@@ -46,6 +50,7 @@ message Shop {
   uint32 next_refresh_time = 5;
 }
 
+// CmdId: 7619
 message GetShopReq {
   uint32 shop_type = 15;
 }
@@ -55,20 +60,24 @@ message BuyGoodsParam {
   uint32 buy_count = 11;
 }
 
+// CmdId: 28237
 message GetActivityShopSheetInfoReq {
   uint32 shop_type = 2;
 }
 
+// CmdId: 1193
 message GetShopmallDataReq {
   uint32 param = 3;
 }
 
+// CmdId: 7332
 message GetActivityShopSheetInfoRsp {
   repeated ActivityShopSheetInfo sheet_info_list = 4;
   int32 retcode = 5;
   uint32 shop_type = 15;
 }
 
+// CmdId: 1583
 message BatchBuyGoodsReq {
   repeated BuyGoodsParam buy_goods_list = 9;
   uint32 shop_type = 3;
@@ -111,6 +120,7 @@ message ActivityShopSheetInfo {
   uint32 begin_time = 10;
 }
 
+// CmdId: 2745
 message BatchBuyGoodsRsp {
   repeated ShopGoods goods_list = 6;
   repeated BuyGoodsParam buy_goods_list = 5;

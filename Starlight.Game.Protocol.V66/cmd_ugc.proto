@@ -35,6 +35,7 @@ message UgcMusicBriefInfo {
   uint32 save_time = 6;
 }
 
+// CmdId: 9876
 message GetUgcBriefInfoRsp {
   JKHEKOMINDF JEMOAAHEPGD = 12;
   UgcType ugc_type = 8;
@@ -49,6 +50,7 @@ message UgcMusicTrack {
   repeated UgcMusicNote music_note_list = 6;
 }
 
+// CmdId: 21098
 message GetUgcReq {
   bool is_require_brief = 3;
   UgcType ugc_type = 12;
@@ -72,12 +74,14 @@ message LanV5CardBriefInfo {
   uint32 AMOFKJGNJAH = 12;
 }
 
+// CmdId: 9921
 message CheckUgcUpdateRsp {
   repeated uint64 update_ugc_guid_list = 12;
   UgcType ugc_type = 14;
   int32 retcode = 1;
 }
 
+// CmdId: 2191
 message GetUgcRsp {
   int32 retcode = 15;
   uint64 ugc_guid = 10;
@@ -95,6 +99,7 @@ message GetUgcRsp {
   }
 }
 
+// CmdId: 28375
 message SaveUgcReq {
   uint32 schedule_id = 15;
   DKFCFLLEHDF NAOAJNMEDDE = 8;
@@ -110,6 +115,7 @@ message SaveUgcReq {
   }
 }
 
+// CmdId: 2664
 message SaveUgcRsp {
   int32 retcode = 4;
   bool is_new_ugc = 12;
