@@ -28701,7 +28701,7 @@ message AbilityMixinRecoverInfo {
 	repeated MassivePropSyncInfo massive_prop_list = 6;
 	AAJONFDNNFH GPEOOIFFGBD = 9;
 	repeated float CMHDJBBAMKH = 11;
-	FilmfestBallGameSnapShot draw_play_info = 8;
+	FilmfestBallGameSnapShot EPDOKLHPMFI = 8;
 	uint32 local_id = 3;
 	KFEJHJCACKB CGFCNFDDCAI = 10;
 	oneof info {

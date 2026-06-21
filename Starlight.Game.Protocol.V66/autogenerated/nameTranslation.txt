@@ -6639,7 +6639,6 @@ KBMDFHOIOLC⇨trans_no
 HHBCOPHEAED⇨KMFLCEGIGCL
 JFHGGHCJKDI⇨taken_random_level_reward_map
 LJNNMKNNKKI⇨temp_var_map
-EPDOKLHPMFI⇨draw_play_info
 HAGOPEODANA⇨GetUgcBriefInfoRsp
 LNJHDIPCOKO⇨value
 EGHNCCIEEII⇨AbilityScalarValueEntry

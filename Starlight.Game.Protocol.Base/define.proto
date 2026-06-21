@@ -655,6 +655,11 @@ enum ReportReasonType {
   REPORT_REASON_TYPE_POLITICAL = 4;
   REPORT_REASON_TYPE_OTHER = 5;
   REPORT_REASON_TYPE_HOME = 6;
+  REPORT_REASON_TYPE_FLOOD = 7;
+  REPORT_REASON_TYPE_DLC_BUG = 8;
+  REPORT_REASON_TYPE_DLC_NOT_MATCH = 9;
+  REPORT_REASON_TYPE_TRICK_CONSUME = 10;
+  REPORT_REASON_TYPE_TRICK_THIRD_PARTY_TRANSACTION = 11;
 }
 
 enum ReportSubtype {
@@ -1138,7 +1143,7 @@ message AbilityMixinRecoverInfo {
     uint32 instanced_ability_id = 1;
     uint32 instanced_modifier_id = 2;
   }
-  MixinRecoverDrawPlayInfo draw_play_info = 8;
+  MixinRecoverDrawPlayInfo draw_play_info = 100;
 }
 
 message AbilitySyncStateInfo {
@@ -1599,7 +1604,7 @@ message SceneGadgetInfo {
     NightCrowGadgetInfo night_crow_gadget_info = 62;
     DeshretObeliskGadgetInfo deshret_obelisk_gadget_info = 63;
     CoinCollectOperatorInfo coin_collect_operator_info = 64;
-    TrifleGadget trifle_gadget = 104;
+    TrifleGadget trifle_gadget = 67;
   }
 }
 
@@ -1766,6 +1771,28 @@ message AvatarEquipAffixInfo {
 
 message MirrorAvatarInfo {
   uint32 copy_from_avatar_type = 1;
+  uint64 unknown_1 = 2;
+}
+
+message BeyondCostumeSetInfo {
+  optional uint32 costume_set_index = 1;
+  optional BeyondCostumeSetDetail costume_set = 2;
+  optional BeyondCostumeSetDetail makeup_set = 3;
+}
+
+message BeyondCostumePieceInfo {
+  optional uint32 costume_id = 1;
+  optional uint32 costume_slot_index = 2;
+}
+
+message BeyondCostumePieceAdjustment {
+  optional uint32 adjust_key = 1;
+  optional uint32 adjust_value = 2;
+}
+
+message BeyondCostumeSetDetail {
+  repeated BeyondCostumePieceInfo piece_info = 1;
+  repeated BeyondCostumePieceAdjustment piece_adjustment = 2;
 }
 
 message AvatarInfo {
@@ -1796,6 +1823,14 @@ message AvatarInfo {
   AvatarExcelInfo excel_info = 26;
   uint32 anim_hash = 27;
   MirrorAvatarInfo mirror_avatar_info = 28;
+  uint32 unknown_1 = 29;
+  uint32 unknown_2 = 30;
+  uint32 trace_effect_id = 31;
+  uint32 weapon_skin_id = 32;
+  BeyondCostumeSetInfo avatar_costume_set = 33;
+  uint32 voice_id = 34;
+  repeated uint32 special_proud_skill_list = 35;
+  repeated uint32 unlocked_skill_depot_id_list = 36;
 }
 
 message ShowEquip {
@@ -2110,9 +2145,8 @@ message UgcDungeonStarredRoomData {
 }
 
 message RenameCooldownInfo {
-  fixed32 cd_time = 1;
-
-  uint32 unknown_1 = 5000;
+  uint32 unknown_1 = 1;
+  fixed32 cd_time = 2;
 }
 
 message PlayerUidExtInfo {
@@ -2134,8 +2168,7 @@ message MixinRecoverDrawPlayInfo {
 
 message TrifleGadget {
   Item item = 1;
-
-  uint32 unknown_1 = 5000;
+  uint32 unknown_1 = 2;
 }
 
 message HashedString {
@@ -2149,15 +2182,15 @@ message HomeFurnitureArrangementMuipData {
 }
 
 message HomeBlockArrangementMuipData {
-  repeated HomeFurnitureArrangementMuipData furniture_data_list = 1;
-  uint32 block_id = 2;
+  uint32 block_id = 1;
+  repeated HomeFurnitureArrangementMuipData furniture_data_list = 2;
 }
 
 message HomeSceneArrangementMuipData {
-  repeated HomeBlockArrangementMuipData block_data_list = 1;
-  uint32 module_id = 2;
-  uint32 scene_id = 3;
-  bool is_room = 4;
+  uint32 module_id = 1;
+  uint32 scene_id = 2;
+  bool is_room = 3;
+  repeated HomeBlockArrangementMuipData block_data_list = 4;
 }
 
 message CustomDungeonBattleRecordMuipData {
@@ -2166,10 +2199,10 @@ message CustomDungeonBattleRecordMuipData {
 }
 
 message PlayerCustomDungeonMuipData {
-  repeated uint64 publish_dungeon_list = 1;
-  repeated uint64 store_dungeon_list = 2;
-  repeated CustomDungeonBattleRecordMuipData battle_record_list = 3;
-  uint32 uid = 4;
+  uint32 uid = 1;
+  repeated uint64 publish_dungeon_list = 2;
+  repeated uint64 store_dungeon_list = 3;
+  repeated CustomDungeonBattleRecordMuipData battle_record_list = 4;
 }
 
 message CustomDungeonSettingMuipData {
@@ -2181,9 +2214,9 @@ message CustomDungeonSettingMuipData {
 }
 
 message CustomDungeonAbstractMuipData {
-  map<uint32, uint32> brick_statistics_map = 1;
-  uint32 first_publish_time = 2;
-  uint32 last_publish_time = 3;
+  uint32 first_publish_time = 1;
+  uint32 last_publish_time = 2;
+  map<uint32, uint32> brick_statistics_map = 3;
 }
 
 message CustomDungeonSocialMuipData {
@@ -2194,10 +2227,10 @@ message CustomDungeonSocialMuipData {
 }
 
 message CustomDungeonBriefMuipData {
-  repeated uint32 tag_list = 1;
-  uint64 dungeon_guid = 2;
-  uint32 dungeon_id = 3;
-  string creator_nickname = 4;
+  uint64 dungeon_guid = 1;
+  uint32 dungeon_id = 2;
+  string creator_nickname = 3;
+  repeated uint32 tag_list = 4;
   CustomDungeonSettingMuipData setting = 5;
   CustomDungeonAbstractMuipData abstract = 6;
   CustomDungeonSocialMuipData social = 7;
@@ -2239,14 +2272,14 @@ message ContentAuditAuxiliaryField {
 }
 
 message NicknameSignatureAuditData {
-  repeated ContentAuditField audit_field_list = 1;
-  repeated ContentAuditAuxiliaryField aux_field_list = 2;
-  string aid = 3;
-  string entity_id = 4;
-  string lang = 5;
-  string queue_key = 6;
-  string region = 7;
-  uint32 uid = 8;
+  string aid = 1;
+  string entity_id = 2;
+  string lang = 3;
+  string queue_key = 4;
+  string region = 5;
+  uint32 uid = 6;
+  repeated ContentAuditField audit_field_list = 7;
+  repeated ContentAuditAuxiliaryField aux_field_list = 8;
 }
 
 message AvatarRenameAuditContent {
@@ -2261,34 +2294,34 @@ message AvatarRenameContentAuditField {
 }
 
 message AvatarRenameAuditData {
-  repeated AvatarRenameContentAuditField audit_field_list = 1;
-  repeated ContentAuditAuxiliaryField aux_field_list = 2;
-  string aid = 3;
-  string entity_id = 4;
-  string lang = 5;
-  string queue_key = 6;
-  string region = 7;
-  uint32 uid = 8;
+  string aid = 1;
+  string entity_id = 2;
+  string lang = 3;
+  string queue_key = 4;
+  string region = 5;
+  uint32 uid = 6;
+  repeated AvatarRenameContentAuditField audit_field_list = 7;
+  repeated ContentAuditAuxiliaryField aux_field_list = 8;
 }
 
 message GCGChallengeData {
-  repeated uint32 param_list = 1;
-  uint32 challenge_id = 2;
-  uint32 challenge_type = 3;
+  uint32 challenge_id = 1;
+  uint32 challenge_type = 2;
+  repeated uint32 param_list = 3;
   uint32 progress = 4;
 }
 
 message GCGDuelExtra {
   repeated uint32 card_id_list = 1;
-  map<uint32, uint32> card_face_map = 2;
-  repeated GCGChallengeData challenge_list = 3;
-  repeated uint32 forbid_finish_challenge_list = 4;
-  uint32 field_id = 5;
-  uint32 card_back_id = 6;
-  uint32 score = 7;
-  bool is_match_ai = 8;
-  uint32 ai_deck_id = 9;
-  bool is_internal = 10;
+  uint32 field_id = 2;
+  uint32 card_back_id = 3;
+  map<uint32, uint32> card_face_map = 4;
+  repeated GCGChallengeData challenge_list = 5;
+  uint32 score = 6;
+  bool is_match_ai = 7;
+  uint32 ai_deck_id = 8;
+  bool is_internal = 9;
+  repeated uint32 forbid_finish_challenge_list = 10;
   uint32 level = 11;
   uint32 client_version = 12;
 }
@@ -2592,6 +2625,16 @@ enum FeatureBlockType {
   FEATURE_BLOCK_TYPE_MP = 2;
   FEATURE_BLOCK_TYPE_CRC = 3;
   FEATURE_BLOCK_TYPE_HOME = 4;
+  FEATURE_BLOCK_TYPE_HALL_CUSTOM = 5;
+  FEATURE_BLOCK_TYPE_BEYOND = 6;
+  FEATURE_BLOCK_TYPE_BEYOND_MP = 7;
+  FEATURE_BLOCK_TYPE_BEYOND_DISPLAY_COSTUME = 8;
+  FEATURE_BLOCK_TYPE_BEYOND_UPDATE_COSTUME = 9;
+  FEATURE_BLOCK_TYPE_BEYOND_ARCHIVE = 10;
+  FEATURE_BLOCK_TYPE_BEYOND_ROOM = 11;
+  FEATURE_BLOCK_TYPE_BEYOND_GACHA_GIFT = 12;
+  FEATURE_BLOCK_TYPE_BEYOND_SHOP_GIFT = 13;
+  FEATURE_BLOCK_TYPE_BEYOND_VOICE_CHAT = 14;
 }
 
 enum EnterReason {
