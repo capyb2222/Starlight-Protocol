@@ -2,7 +2,7 @@
 # Triggered once per changed version by the parent pipeline. The version is passed
 # in via $PROTOCOL_DIR (e.g. Starlight.Game.Protocol.V66) and $VERSION (e.g. V66).
 
-image: ghcr.io/Magix-Archive/ys-comparer:latest
+image: ghcr.io/magix-archive/ys-comparer:latest
 
 stages:
     - compare
