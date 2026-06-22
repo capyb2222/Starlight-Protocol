@@ -3,6 +3,8 @@
 //
 // The remaining ones that we *do* use exist
 // only on the server, and so we leave them here.
+//
+// Other messages are exclusive to Starlight's server infrastructure.
 
 syntax = "proto3";
 
@@ -49,6 +51,12 @@ message PacketHead {
   // uint32 multi_thread_index = 37;
 }
 
-message Chunk {
-  bytes chunk = 1;
+// Sent as a POCO between the server & its tunnels (and back).
+// Encapsulates the packet data received from the client as decrypted payloads.
+//
+// This is a tunnel message.
+// Subject: <used on numerical IDs>
+message PlayerPacketNotify {
+  bytes metadata = 1;
+  bytes payload = 2;
 }
