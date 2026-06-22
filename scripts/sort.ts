@@ -9,7 +9,7 @@ import { join, resolve } from "node:path";
 const MAP_REGEX = /<(.*),( |)(.*)>/;
 
 /** The shared base directory and the file holding common (non-packet) types. */
-const BASE_DIR_NAME = "Starlight.Game.Protocol.Base";
+const BASE_DIR_NAME = "Starlight.Protocol.Base";
 const DEFINE_FILE = "define.proto";
 
 /** Upper bound on cycle-breaking relocation passes before giving up. */
@@ -528,7 +528,7 @@ class Sorter {
 
 syntax = "proto3";
 
-option csharp_namespace = "Starlight.Game.Protocol";
+option csharp_namespace = "Starlight.Protocol";
 
 `
             );

@@ -1,11 +1,11 @@
 import { readdirSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 
-// Matches a top-level protocol version directory, e.g. `Starlight.Game.Protocol.V66`.
+// Matches a top-level protocol version directory, e.g. `Starlight.Protocol.V66`.
 const VERSION_DIR = /^Starlight\.Game\.Protocol\.V\d+$/;
 
 // The shared base every version compares against. A change here affects all versions.
-const BASE_DIR = "Starlight.Game.Protocol.Base";
+const BASE_DIR = "Starlight.Protocol.Base";
 
 // `CI_COMMIT_BEFORE_SHA` is all-zeros for the first push to a new branch.
 const ZERO_SHA = "0000000000000000000000000000000000000000";

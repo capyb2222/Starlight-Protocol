@@ -1,6 +1,6 @@
 # Parent pipeline. Detects which protocol versions were touched by the push and
 # triggers one child pipeline per changed version (ci/version-pipeline.yml).
-# A change to the shared base (Starlight.Game.Protocol.Base) fans out to all versions.
+# A change to the shared base (Starlight.Protocol.Base) fans out to all versions.
 
 workflow:
     rules:

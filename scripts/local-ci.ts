@@ -40,11 +40,11 @@ import { join, resolve } from "node:path";
 // `image:` value implicitly; the Docker CLI does not).
 const IMAGE = (process.env.YS_COMPARER_IMAGE ?? "ghcr.io/Magix-Archive/ys-comparer:latest").toLowerCase();
 
-// Matches a top-level protocol version directory, e.g. `Starlight.Game.Protocol.V66`.
+// Matches a top-level protocol version directory, e.g. `Starlight.Protocol.V66`.
 const VERSION_DIR = /^Starlight\.Game\.Protocol\.V\d+$/;
 
 // The shared base every version compares against.
-const BASE_DIR = "Starlight.Game.Protocol.Base";
+const BASE_DIR = "Starlight.Protocol.Base";
 
 const INFO_FILE = "protocol.info.json";
 
@@ -94,7 +94,7 @@ function allVersions(): string[] {
 function resolveVersion(token: string): string {
     if (VERSION_DIR.test(token)) return token;
     const v = token.toUpperCase().startsWith("V") ? token.toUpperCase() : `V${token}`;
-    return `Starlight.Game.Protocol.${v}`;
+    return `Starlight.Protocol.${v}`;
 }
 
 /** Copies every `*.proto` (top-level only) from `srcDir` into `destDir`. */

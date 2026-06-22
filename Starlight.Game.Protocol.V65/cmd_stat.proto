@@ -2,7 +2,7 @@
 
 syntax = "proto3";
 
-option csharp_namespace = "Starlight.Game.Protocol";
+option csharp_namespace = "Starlight.Protocol";
 
 message AISnapshotInfo {
   repeated AISnapshotEntityData ai_snapshots = 5;

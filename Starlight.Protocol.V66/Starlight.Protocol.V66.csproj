@@ -1,0 +1,296 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <RootNamespace>Starlight.Protocol.V66</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\Libraries\Starlight.Protobuf\Starlight.Protobuf.csproj"/>
+        <ProjectReference Include="..\..\Libraries\Starlight.Protobuf.Compiler\Starlight.Protobuf.Compiler.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+        <ProjectReference Include="..\Starlight.Protocol.Base\Starlight.Protocol.Base.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_ability.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_ability.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_achievement.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_achievement.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_activity.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_activity.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_aranara_collection.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_aranara_collection.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_avatar.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_avatar.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_battle_pass.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_battle_pass.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_blossom.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_blossom.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_chat.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_chat.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_codex.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_codex.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_coop.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_coop.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_custom_dungeon.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_custom_dungeon.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_draft.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_draft.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_dungeon.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_dungeon.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_fight.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_fight.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_fish.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_fish.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_gacha.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_gacha.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_gadget.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_gadget.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_gallery.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_gallery.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_gcg.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_gcg.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_gcg_common.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_gcg_common.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_group_link.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_group_link.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_h5_activity.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_h5_activity.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_home.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_home.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_hunting.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_hunting.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_investigation.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_investigation.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_item.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_item.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_mail.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_mail.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_match.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_match.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_mechanicus.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_mechanicus.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_miracle_ring.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_miracle_ring.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_misc.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_misc.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_monster.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_monster.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_mp.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_mp.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_multistage_play.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_multistage_play.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_npc.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_npc.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_offering.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_offering.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_op_activity.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_op_activity.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_pathfinding.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_pathfinding.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_player.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_player.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_property.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_property.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_quest.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_quest.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_recharge.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_recharge.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_regional_play.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_regional_play.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_region_search.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_region_search.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_reminder.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_reminder.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_reputation.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_reputation.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_reunion.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_reunion.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_routine.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_routine.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_scene.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_scene.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_scene_play.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_scene_play.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_share_cd.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_share_cd.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_shop.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_shop.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_sign_in.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_sign_in.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_skill.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_skill.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_social.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_social.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_stat.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_stat.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_tothemoon.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_tothemoon.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_tower.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_tower.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_ugc.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_ugc.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_ugc_dungeon.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_ugc_dungeon.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_watcher.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_watcher.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_widget.proto">
+          <SLProtoRole>Reference</SLProtoRole>
+          <Link>Base\cmd_widget.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\define.proto">
+          <SLProtoRole>Import</SLProtoRole>
+          <Link>Base\define.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\extra.proto">
+          <SLProtoRole>Import</SLProtoRole>
+          <Link>Base\extra.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\retcode.proto">
+          <SLProtoRole>Import</SLProtoRole>
+          <Link>Base\retcode.proto</Link>
+        </AdditionalFiles>
+        <AdditionalFiles Include="_meta.proto" SLProtoRole="Version"/>
+        <AdditionalFiles Include="cmd_*.proto" SLProtoRole="Version">
+            <Link>Protos\%(Filename)%(Extension)</Link>
+        </AdditionalFiles>
+
+        <!-- Base protos: parsed for name/field correlation, no POCO emission.
+             The canonical POCOs are emitted once by Starlight.Protocol.Base. -->
+        <AdditionalFiles Include="..\Starlight.Protocol.Base\cmd_*.proto" SLProtoRole="Reference">
+            <Link>Base\%(Filename)%(Extension)</Link>
+        </AdditionalFiles>
+
+        <!-- Shared base imports: present only so version proto `import` statements resolve.
+             Not correlated, not emitted. -->
+    </ItemGroup>
+
+    <ItemGroup>
+        <CompilerVisibleItemMetadata Include="AdditionalFiles" MetadataName="SLProtoRole"/>
+    </ItemGroup>
+
+</Project>

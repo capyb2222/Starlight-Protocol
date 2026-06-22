@@ -2,7 +2,7 @@
 
 syntax = "proto3";
 
-option csharp_namespace = "Starlight.Game.Protocol";
+option csharp_namespace = "Starlight.Protocol";
 
 import "define.proto";
 import "cmd_gallery.proto";
