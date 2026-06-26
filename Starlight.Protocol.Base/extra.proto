@@ -60,3 +60,15 @@ message PlayerPacketNotify {
   bytes metadata = 1;
   bytes payload = 2;
 }
+
+// Sent by the game server over its gate tunnel to drop a client.
+// When `flush` is set, the gate waits until every queued packet has been
+// acknowledged by the client before tearing the connection down, so a
+// farewell packet published just before this one is guaranteed to arrive.
+//
+// This is a tunnel message.
+// Subject: `game.gate.disconnect`
+message DisconnectNotify {
+  uint32 reason = 1;
+  bool flush = 2;
+}
