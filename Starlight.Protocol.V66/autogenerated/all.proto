@@ -13498,7 +13498,7 @@ message FriendInfoChangeNotify {
 }
 
 // CmdID: 27996
-message HFKHCIGKIKK {
+message DoSetPlayerBornDataNotify {
 }
 
 // CmdID: 968
@@ -23417,7 +23417,7 @@ message OGLKHNEOICG {
 }
 
 // CmdID: 8477
-message OKCNLLPANAL {
+message SetPlayerBornDataRsp {
 	int32 retcode = 4;
 }
 

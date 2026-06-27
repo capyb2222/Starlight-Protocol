@@ -117,6 +117,10 @@ message TakeCompoundOutputReq {
   uint32 compound_group_id = 15;
 }
 
+// CmdId: 27996
+message DoSetPlayerBornDataNotify {
+}
+
 // CmdId: 6015
 message AntiAddictNotify {
   string msg = 4;
@@ -245,6 +249,11 @@ message PlayerDataNotify {
   uint64 server_time = 1;
   bool is_first_login_today = 7;
   uint32 region_id = 11;
+}
+
+// CmdId: 8477
+message SetPlayerBornDataRsp {
+  int32 retcode = 4;
 }
 
 // CmdId: 29044

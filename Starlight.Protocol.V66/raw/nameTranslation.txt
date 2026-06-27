@@ -6597,3 +6597,5 @@ PPPGIJJPCMA⇨GCGLevelChallengeFinishNotify
 PPPIIEHJCFA⇨GetShopReq
 PPPPGFPHPBG⇨cur_world_level
 GNEJLMJINJC⇨is_gcg_pve_mode_open
+HFKHCIGKIKK⇨DoSetPlayerBornDataNotify
+OKCNLLPANAL⇨SetPlayerBornDataRsp
