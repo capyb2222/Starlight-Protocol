@@ -262,7 +262,7 @@ message PBFOBPBHHNN {
   uint32 card_id = 5;
   bool OOLMHDILABF = 7;
   bool is_succ = 14;
-  bool KEJLNLFKEMA = 11;
+  bool is_from_match = 11;
 }
 
 message AquariumDivingCompassData {
@@ -1372,7 +1372,7 @@ message ReunionBriefInfo {
   repeated uint32 EKHCPBLCCHM = 4;
   repeated uint32 MAMKNACNKNE = 898;
   string version = 7;
-  repeated ReunionReportType reported_type_list = 11;
+  repeated ReunionReportedType reported_type_list = 11;
   ReunionVideoInfo video_info = 1517;
   ENMKHCKNKEL MHPLOKHLOIK = 1219;
   uint32 mission_id = 14;
@@ -2468,7 +2468,7 @@ message ClientTransmitReq {
 
 message GCGPveInfiniteDetailInfo {
   map<uint32, uint32> ELGGPGHLKIH = 2;
-  bool LFAFBLMLCKG = 6;
+  bool is_gcg_pve_mode_open = 6;
 }
 
 // CmdId: 27727
@@ -2525,7 +2525,7 @@ message GCGSettleNotify {
   bool is_win = 14;
   uint32 win_controller_id = 9;
   oneof detail {
-    GCGPveActivitySettle pve_activity_settle = 1134;
+    GCGPVEActivitySettle pve_activity_settle = 1134;
     GCGArenaSettle arena_settle = 198;
     GCGPveInfiniteActivitySettle pve_infinite_activity_settle = 1536;
     GCGAutoBattleCardActivitySettle auto_battle_card_activity_settle = 1183;
@@ -2925,7 +2925,7 @@ message LENFHEKFLNA {
 }
 
 message GameplayRecommendationElementWeaponResponse {
-  repeated GameplayRecommendationWeaponUseData weapon_list = 3;
+  repeated GameplayRecommendationWeaponData weapon_list = 3;
   uint32 element_type = 10;
 }
 
@@ -7302,7 +7302,7 @@ message IOAMNOKNGJB {
   int32 route_id = 1;
 }
 
-message ChannellerSlabBuffSchemeInfo {
+message ChannelerSlabBuffSchemeInfo {
   map<uint32, uint32> slot_map = 4;
   uint32 KIKHIHCADBE = 12;
   uint32 HMOJNKFILLP = 6;
@@ -7435,7 +7435,7 @@ message CEDEGOLDLLB {
   float LHAAHGDOONB = 8;
 }
 
-message UgcDungeonAvatarInfo {
+message UgcDungeonCandidateTeamAvatarInfo {
   uint32 costume_id = 9;
   DungeonCandidateAvatarType avatar_type = 15;
   uint32 ugc_avatar_id = 14;
@@ -8493,7 +8493,7 @@ message ActivityInfo {
     SorushTrialDetailInfo sorush_trial_info = 242;
     JourneyDetailInfo journey_info = 1568;
     EffigyChallengeV4DetailInfo effigy_challenge_v4_info = 1484;
-    GCGPveDetailInfo gcg_pve_info = 619;
+    GCGPVEDetailInfo gcg_pve_info = 619;
     UgcV2DetailInfo ugc_v2_info = 1972;
     PenumbraAdventureDetailInfo penumbra_adventure_info = 438;
     AnimalViewDetailInfo animal_view_info = 1587;
@@ -8800,7 +8800,7 @@ message SaveUgcRsp {
   bool PEGMIMCENMC = 4;
   oneof brief {
     UgcMusicBriefInfo music_brief_info = 7;
-    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 13;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 13;
   }
 }
 
@@ -9692,12 +9692,12 @@ message SaveUgcReq {
   KLALGJNDAFD HMODKDEMFDE = 10;
   oneof record {
     UgcMusicRecord music_record = 5;
-    UgcLanV5CardRecord lan_v5_card_record = 14;
+    LanV5CardRecord lan_v5_card_record = 14;
     UgcShortVideoRecord short_video_record = 15;
   }
   oneof brief {
     UgcMusicBriefInfo music_brief_info = 528;
-    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 1842;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 1842;
   }
 }
 
@@ -10016,7 +10016,7 @@ message BBPHJJFGICD {
 }
 
 message CPFKAONOKPD {
-  repeated LanV5CardEntry LCFBHOGGFHB = 13;
+  repeated LanV5CardEntry card_list = 13;
   uint32 AEDHGOEGIHF = 15;
 }
 
@@ -10945,7 +10945,7 @@ message NEPJPDHICIM {
   UgcType ugc_type = 3;
   oneof MOLDNGBLPFF {
     MusicBriefInfo music_brief_info = 13;
-    LanV5CardBriefInfo lan_v5_card_brief_info = 11;
+    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 11;
   }
 }
 
@@ -11158,7 +11158,7 @@ message EntityFightPropChangeReasonNotify {
   float paid_hp_debts = 10;
   ChangeHpDebtsReason change_hp_debts_reason = 12;
   ChangeEnergyReason change_energy_reson = 1;
-  ChangHpReason change_hp_reason = 4;
+  ChangeHpReason change_hp_reason = 4;
   float prop_delta = 9;
   PropChangeReason reason = 15;
   uint32 prop_type = 13;
@@ -11437,9 +11437,9 @@ message KBNBELPCBCA {
 }
 
 // CmdId: 3906
-message EEHFADLMMCI {
+message PacmanSetMapRotateTypeReq {
   uint32 schedule_id = 3;
-  uint32 GAFMIEILEPD = 11;
+  uint32 map_rotate_type = 11;
 }
 
 // CmdId: 8858
@@ -11780,7 +11780,7 @@ message HEENKABNGHE {
   uint64 ugc_guid = 2;
   oneof brief {
     UgcMusicBriefInfo music_brief_info = 769;
-    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 837;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 837;
   }
 }
 
@@ -12795,7 +12795,7 @@ message DMKDPFILCGC {
   uint64 ugc_guid = 15;
   int32 retcode = 10;
   oneof brief {
-    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 508;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 508;
   }
 }
 
@@ -12845,7 +12845,7 @@ message LHOBLEHEMLB {
 }
 
 message InferencePageInfo {
-  repeated InfernceWordInfo unlock_word_list = 7;
+  repeated InferenceWordInfo unlock_word_list = 7;
   uint32 page_id = 6;
 }
 
@@ -12965,7 +12965,7 @@ message PBBFHOIJOLJ {
 }
 
 message DGCIIEPCGEA {
-  repeated LanV5CardBriefInfo brief_info_list = 13;
+  repeated UgcLanV5CardBriefInfo brief_info_list = 13;
 }
 
 message FNBIPFCKDOO {
@@ -15609,7 +15609,7 @@ message HJAIMALGPBE {
   uint32 MPEJPDLNNLI = 3;
 }
 
-message MaterilaInfo {
+message MaterialInfo {
   uint64 guid = 14;
   uint32 count = 2;
 }
@@ -16258,7 +16258,7 @@ message CreateVehicleRsp {
   uint32 vehicle_id = 10;
 }
 
-message GameplayRecommendationWeaponUseData {
+message GameplayRecommendationWeaponData {
   GameplayRecommendationWeaponUsageRate usage_rate = 8;
   GameplayRecommendationWeaponSourceType source = 4;
   uint32 use_weapon_id = 6;
@@ -17064,7 +17064,7 @@ message SceneGalleryInfo {
     SceneGallerySummerTimeV2BoatInfo summer_time_v2_boat_info = 510;
     SceneGalleryIslandPartyRaftInfo island_party_raft_info = 951;
     SceneGalleryIslandPartySailInfo island_party_sail_info = 256;
-    SceneGalleryInstaleSprayInfo instable_spray_info = 1159;
+    SceneGalleryInstableSprayInfo instable_spray_info = 1159;
     SceneGalleryMuqadasPotionInfo muqadas_potion_info = 511;
     SceneGalleryTreasureSeelieInfo treasure_seelie_info = 860;
     SceneGalleryVintageHuntingInfo vintage_hunting_info = 1193;
@@ -22515,11 +22515,11 @@ message NewConfig {
   bool NAJODBMGBLO = 12;
 }
 
-message ChannellerSlabBuffInfo {
+message ChannelerSlabBuffInfo {
   repeated uint32 buff_id_list = 2;
-  ChannellerSlabBuffSchemeInfo EBICDMABNFJ = 12;
+  ChannelerSlabBuffSchemeInfo EBICDMABNFJ = 12;
   repeated ChannellerSlabAssistInfo assist_info_list = 6;
-  ChannellerSlabBuffSchemeInfo AKKLDFFAGMI = 3;
+  ChannelerSlabBuffSchemeInfo AKKLDFFAGMI = 3;
 }
 
 // CmdId: 24849
@@ -23705,7 +23705,7 @@ message CancelCityReputationRequestRsp {
 
 // CmdId: 6731
 message JLPIHENCHNE {
-  repeated UgcDungeonAvatarInfo avatar_info_list = 2;
+  repeated UgcDungeonCandidateTeamAvatarInfo avatar_info_list = 2;
 }
 
 message MKCOECBPMFP {
@@ -25059,9 +25059,9 @@ message QuestMutualShowNotify {
   uint32 quest_id = 1;
 }
 
-message KGIPKNLNOMN {
+message FleurFairV2PacmanInfo {
   repeated PacmanStageData stage_data_list = 13;
-  uint32 GAFMIEILEPD = 12;
+  uint32 map_rotate_type = 12;
 }
 
 message BreakoutSyncSnapShot {
@@ -28488,7 +28488,7 @@ message PlayerApplyEnterMpResultRsp {
 
 // CmdId: 24567
 message UgcEnterDungeonReq {
-  repeated UgcDungeonAvatarInfo avatar_info_list = 1;
+  repeated UgcDungeonCandidateTeamAvatarInfo avatar_info_list = 1;
   uint64 dungeon_guid = 12;
   EnterUgcDungeonType enter_type = 4;
   uint32 room_id = 9;
@@ -30576,7 +30576,7 @@ message SocialDetail {
   bool is_in_blacklist = 15;
   bool is_show_avatar = 21;
   uint32 friendship_max_count = 34;
-  DetailVersionType data_version = 36;
+  Version data_version = 36;
   uint32 OMGDPJCAAAI = 44;
   uint32 EBHKKOIGCAO = 41;
   uint32 ley_line_challenge_last_best_time = 38;
@@ -30750,7 +30750,7 @@ message PlayerMatchSuccNotify {
 // CmdId: 22481
 message StoreItemChangeNotify {
   repeated Item item_list = 1;
-  ChangeReason reason = 14;
+  StoreItemChangeReason reason = 14;
   StoreType store_type = 10;
 }
 
@@ -31520,7 +31520,7 @@ message DungeonCandidateTeamAvatar {
   AvatarInfo avatar_info = 4;
   uint32 player_uid = 12;
   oneof detail {
-    UgcDungeonAvatarInfo ugc_avatar_info = 241;
+    UgcDungeonCandidateTeamAvatarInfo ugc_avatar_info = 241;
   }
 }
 
@@ -31613,9 +31613,9 @@ message MEJAPKCKCLM {
 }
 
 message ChannelerSlabActivityDetailInfo {
-  ChannellerSlabLoopDungeonStageInfo loop_dungeon_stage_info = 7;
+  ChannelerSlabLoopDungeonStageInfo loop_dungeon_stage_info = 7;
   repeated ChannelerSlabChallengeStage stage_list = 2;
-  ChannellerSlabBuffInfo buff_info = 14;
+  ChannelerSlabBuffInfo buff_info = 14;
   uint32 play_end_time = 4;
 }
 
@@ -35271,7 +35271,7 @@ message DKNBEIDMMIM {
 }
 
 message KJKLIEJBIHC {
-  repeated LanV5CardBriefInfo brief_info_list = 4;
+  repeated UgcLanV5CardBriefInfo brief_info_list = 4;
 }
 
 message AvatarEnterFocus {
@@ -36143,7 +36143,7 @@ message BargainTerminateNotify {
   uint32 bargain_id = 13;
 }
 
-message GCGPveActivitySettle {
+message GCGPVEActivitySettle {
   repeated uint32 score_list = 1;
   bool is_new_record = 12;
   uint32 level_id = 4;
@@ -36512,7 +36512,7 @@ message JPFIHNHMICM {
 message PNOLOFBODAM {
   repeated AFKIKOELKNE player_info_list = 4;
   uint64 OKANALGLHHJ = 3;
-  bool KEJLNLFKEMA = 1;
+  bool is_from_match = 1;
   bool is_pause = 9;
   uint64 MCCNPEAJDIO = 2;
   uint64 JLCHCMKCBCM = 8;
@@ -38026,10 +38026,10 @@ message SceneMpUnlockNotify {
 }
 
 message OAGHOIOOLHB {
-  repeated UgcLanV5CardBriefInfo brief_info_list = 7;
+  repeated LanV5CardBriefInfo brief_info_list = 7;
 }
 
-message UgcLanV5CardBriefInfo {
+message LanV5CardBriefInfo {
   string creator_nickname = 15;
   LanV5CardSocial social = 11;
   string FOGGDOBPMJO = 14;
@@ -38292,7 +38292,7 @@ message CMPFBABLCJN {
 }
 
 message GameplayRecommendationWeaponResponse {
-  repeated GameplayRecommendationWeaponUseData weapon_list = 15;
+  repeated GameplayRecommendationWeaponData weapon_list = 15;
 }
 
 message NHAEBHOJNGN {
@@ -42932,7 +42932,7 @@ message MultistagePlayInfo {
     BrickBreakerStageInfo brick_breaker_info = 1035;
     CoinCollectStageInfo coin_collect_info = 1143;
     LanV3BoatStageInfo lan_v3_boat_info = 758;
-    FleurFairV2PacmanInfo fleur_fair_v2_pacman_info = 568;
+    FleurFairV2PacmanStageInfo fleur_fair_v2_pacman_info = 568;
     TargetShootingInfo target_shooting_info = 1260;
     PitchPotInfo pitch_pot_info = 1367;
     BallGameInfo ball_game_info = 322;
@@ -46444,7 +46444,7 @@ message OMJIBGPFANI {
 
 message GCGPvePuzzleDetailInfo {
   repeated uint32 LIPNPNHELML = 6;
-  bool LFAFBLMLCKG = 9;
+  bool is_gcg_pve_mode_open = 9;
 }
 
 // CmdId: 23597
@@ -48687,7 +48687,7 @@ message JNFJBECFAEP {
   repeated uint64 avatar_id_list = 8;
 }
 
-message ChannellerSlabLoopDungeonStageInfo {
+message ChannelerSlabLoopDungeonStageInfo {
   repeated ChannellerSlabLoopDungeonInfo dungeon_info_list = 3;
   repeated uint32 taken_reward_index_list = 8;
   uint32 open_time = 11;
@@ -50156,7 +50156,7 @@ message WeaponAwakenReq {
 
 // CmdId: 7138
 message DestroyMaterialReq {
-  repeated MaterilaInfo material_list = 11;
+  repeated MaterialInfo material_list = 11;
 }
 
 message RefKvPair {
@@ -51535,8 +51535,8 @@ message GetBeyondPlayerInfoReq {
   uint32 reason = 8;
 }
 
-message FleurFairV2PacmanInfo {
-  bool KEJLNLFKEMA = 10;
+message FleurFairV2PacmanStageInfo {
+  bool is_from_match = 10;
 }
 
 message LEHPBFHHAID {
@@ -52230,7 +52230,7 @@ message SkillCdInfo {
   int32 id = 1;
 }
 
-message InfernceWordInfo {
+message InferenceWordInfo {
   bool is_interpret = 11;
   bool is_submit = 13;
   bool is_associate = 14;
@@ -53905,7 +53905,7 @@ message ObstacleComp {
 
 message FNMMKAMBICN {
   string name = 9;
-  repeated LanV5CardEntry LCFBHOGGFHB = 1;
+  repeated LanV5CardEntry card_list = 1;
   uint32 audit_state = 13;
   uint32 slot_id = 2;
 }
@@ -56216,9 +56216,9 @@ message GCGMsgGameOver {
   uint32 win_controller_id = 13;
 }
 
-message GCGPveDetailInfo {
+message GCGPVEDetailInfo {
   repeated GCGPVELevelDataInfo level_data_list = 7;
-  bool LFAFBLMLCKG = 14;
+  bool is_gcg_pve_mode_open = 14;
 }
 
 message Uint32Pair {
@@ -56740,7 +56740,7 @@ message WorldPlayerRTTNotify {
 
 message FleurFairV2DetailInfo {
   FleurFairV2PhotoInfo photo_info = 10;
-  KGIPKNLNOMN pacman_info = 7;
+  FleurFairV2PacmanInfo pacman_info = 7;
   FleurFairV2MusicGameInfo music_game_info = 6;
 }
 
@@ -57052,8 +57052,8 @@ message NFDOGCLNGDP {
   string msg = 14;
 }
 
-message UgcLanV5CardRecord {
-  repeated LanV5CardEntry LCFBHOGGFHB = 1;
+message LanV5CardRecord {
+  repeated LanV5CardEntry card_list = 1;
 }
 
 message JourneyGearLevelData {
@@ -57439,8 +57439,8 @@ message FungusDetail {
 }
 
 // CmdId: 26104
-message PGFCPAACMLD {
-  ReunionReportType MKECAIDFNBP = 2;
+message AddReunionReportedTypeReq {
+  ReunionReportedType reported_type = 2;
 }
 
 // CmdId: 8294
@@ -59876,7 +59876,7 @@ message KBLKCNGHGKD {
   uint32 reward_config_id = 5;
 }
 
-message SceneGalleryInstaleSprayInfo {
+message SceneGalleryInstableSprayInfo {
   repeated SceneGalleryInstableSprayBuffInfo buff_info_list = 14;
   uint32 score = 13;
 }
@@ -60448,7 +60448,7 @@ message GCDNCDJBDAF {
   int32 KLCHKFNGFLI = 1;
 }
 
-message LanV5CardBriefInfo {
+message UgcLanV5CardBriefInfo {
   LanV5CardSocial social = 6;
   string xbox_gamertag = 2;
   string creator_online_id = 12;
@@ -63306,12 +63306,12 @@ message GetUgcRsp {
   UgcType ugc_type = 13;
   oneof brief {
     UgcMusicBriefInfo music_brief_info = 819;
-    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 671;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 671;
     UgcShortVideoBriefInfo short_video_brief_info = 448;
   }
   oneof record {
     UgcMusicRecord music_record = 7;
-    UgcLanV5CardRecord lan_v5_card_record = 1;
+    LanV5CardRecord lan_v5_card_record = 1;
     UgcShortVideoRecord short_video_record = 4;
   }
 }
@@ -65191,10 +65191,10 @@ enum KAAEKMCHCJA {
   KAAEKMCHCJA_Web = 5;
 }
 
-enum ReunionReportType {
-  ReunionReportType_ReunionReportTypeNone = 0;
-  ReunionReportType_ReunionReportTypeStart = 1;
-  ReunionReportType_ReunionReportTypeDouble = 2;
+enum ReunionReportedType {
+  ReunionReportedType_ReunionReportTypeNone = 0;
+  ReunionReportedType_ReunionReportTypeStart = 1;
+  ReunionReportedType_ReunionReportTypeDouble = 2;
 }
 
 enum FBPJIAJLHFF {
@@ -67217,47 +67217,47 @@ enum ChangeEnergyReason {
   ChangeEnergyReason_ChangeEnergyBeyondBlueprint = 7;
 }
 
-enum ChangHpReason {
-  ChangHpReason_ChangeHpNone = 0;
-  ChangHpReason_ChangeHpSubAvatar = 1;
-  ChangHpReason_ChangeHpSubMonster = 2;
-  ChangHpReason_ChangeHpSubGear = 3;
-  ChangHpReason_ChangeHpSubEnvir = 4;
-  ChangHpReason_ChangeHpSubFall = 5;
-  ChangHpReason_ChangeHpSubDrawn = 6;
-  ChangHpReason_ChangeHpSubAbyss = 7;
-  ChangHpReason_ChangeHpSubAbility = 8;
-  ChangHpReason_ChangeHpSubSummon = 9;
-  ChangHpReason_ChangeHpSubScript = 10;
-  ChangHpReason_ChangeHpSubGm = 11;
-  ChangHpReason_ChangeHpSubKillSelf = 12;
-  ChangHpReason_ChangeHpSubClimateCold = 13;
-  ChangHpReason_ChangeHpSubStormLightning = 14;
-  ChangHpReason_ChangeHpSubKillServerGadget = 15;
-  ChangHpReason_ChangeHpSubReplace = 16;
-  ChangHpReason_ChangeHpSubPlayerLeave = 17;
-  ChangHpReason_ChangeHpAttackByEnergy = 18;
-  ChangHpReason_ChangeHpAttackByRecycle = 19;
-  ChangHpReason_ChangeHpSubPlayerBack = 20;
-  ChangHpReason_ChangeHpSubUgc = 21;
-  ChangHpReason_ChangeHpSubDirtyWaterErosion = 22;
-  ChangHpReason_ChangeHpSubDestroySelf = 23;
-  ChangHpReason_ChangeHpSubLiquidPhlogiston = 24;
-  ChangHpReason_ChangeHpSubLevelForceDie = 25;
-  ChangHpReason_ChangeHpSubHeartBloodUsedOut = 26;
-  ChangHpReason_ChangeHpSubBeyondBlUeprint = 27;
-  ChangHpReason_ChangeHpByLua = 51;
-  ChangHpReason_ChangeHpAddAbility = 101;
-  ChangHpReason_ChangeHpAddItem = 102;
-  ChangHpReason_ChangeHpAddRevive = 103;
-  ChangHpReason_ChangeHpAddUpgrade = 104;
-  ChangHpReason_ChangeHpAddStatue = 105;
-  ChangHpReason_ChangeHpAddBackground = 106;
-  ChangHpReason_ChangeHpAddGm = 107;
-  ChangHpReason_ChangeHpAddTrialAvatarActivity = 108;
-  ChangHpReason_ChangeHpAddRouguelikeSpring = 109;
-  ChangHpReason_ChangeHpAddEffigyChallengeV5 = 110;
-  ChangHpReason_ChangeHpAddBeyondBlueprint = 111;
+enum ChangeHpReason {
+  ChangeHpReason_ChangeHpNone = 0;
+  ChangeHpReason_ChangeHpSubAvatar = 1;
+  ChangeHpReason_ChangeHpSubMonster = 2;
+  ChangeHpReason_ChangeHpSubGear = 3;
+  ChangeHpReason_ChangeHpSubEnvir = 4;
+  ChangeHpReason_ChangeHpSubFall = 5;
+  ChangeHpReason_ChangeHpSubDrawn = 6;
+  ChangeHpReason_ChangeHpSubAbyss = 7;
+  ChangeHpReason_ChangeHpSubAbility = 8;
+  ChangeHpReason_ChangeHpSubSummon = 9;
+  ChangeHpReason_ChangeHpSubScript = 10;
+  ChangeHpReason_ChangeHpSubGm = 11;
+  ChangeHpReason_ChangeHpSubKillSelf = 12;
+  ChangeHpReason_ChangeHpSubClimateCold = 13;
+  ChangeHpReason_ChangeHpSubStormLightning = 14;
+  ChangeHpReason_ChangeHpSubKillServerGadget = 15;
+  ChangeHpReason_ChangeHpSubReplace = 16;
+  ChangeHpReason_ChangeHpSubPlayerLeave = 17;
+  ChangeHpReason_ChangeHpAttackByEnergy = 18;
+  ChangeHpReason_ChangeHpAttackByRecycle = 19;
+  ChangeHpReason_ChangeHpSubPlayerBack = 20;
+  ChangeHpReason_ChangeHpSubUgc = 21;
+  ChangeHpReason_ChangeHpSubDirtyWaterErosion = 22;
+  ChangeHpReason_ChangeHpSubDestroySelf = 23;
+  ChangeHpReason_ChangeHpSubLiquidPhlogiston = 24;
+  ChangeHpReason_ChangeHpSubLevelForceDie = 25;
+  ChangeHpReason_ChangeHpSubHeartBloodUsedOut = 26;
+  ChangeHpReason_ChangeHpSubBeyondBlUeprint = 27;
+  ChangeHpReason_ChangeHpByLua = 51;
+  ChangeHpReason_ChangeHpAddAbility = 101;
+  ChangeHpReason_ChangeHpAddItem = 102;
+  ChangeHpReason_ChangeHpAddRevive = 103;
+  ChangeHpReason_ChangeHpAddUpgrade = 104;
+  ChangeHpReason_ChangeHpAddStatue = 105;
+  ChangeHpReason_ChangeHpAddBackground = 106;
+  ChangeHpReason_ChangeHpAddGm = 107;
+  ChangeHpReason_ChangeHpAddTrialAvatarActivity = 108;
+  ChangeHpReason_ChangeHpAddRouguelikeSpring = 109;
+  ChangeHpReason_ChangeHpAddEffigyChallengeV5 = 110;
+  ChangeHpReason_ChangeHpAddBeyondBlueprint = 111;
 }
 
 enum EHOAJBDABLH {
@@ -69369,15 +69369,15 @@ enum MapMarkTipsType {
   MapMarkTipsType_MarkTipsDungeonElementTrial = 0;
 }
 
-enum DetailVersionType {
-  DetailVersionType_VersionNone = 0;
-  DetailVersionType_V50 = 1;
-  DetailVersionType_V57 = 2;
+enum Version {
+  Version_VersionNone = 0;
+  Version_V50 = 1;
+  Version_V57 = 2;
 }
 
-enum ChangeReason {
-  ChangeReason_Others = 0;
-  ChangeReason_LockOrStar = 1;
+enum StoreItemChangeReason {
+  StoreItemChangeReason_Others = 0;
+  StoreItemChangeReason_LockOrStar = 1;
 }
 
 enum JMMEOBOGJKH {

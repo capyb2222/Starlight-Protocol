@@ -12,7 +12,7 @@ message ReunionBriefInfo {
   repeated uint32 EKHCPBLCCHM = 4;
   repeated uint32 MAMKNACNKNE = 898;
   string version = 7;
-  repeated ReunionReportType reported_type_list = 11;
+  repeated ReunionReportedType reported_type_list = 11;
   ReunionVideoInfo video_info = 1517;
   ENMKHCKNKEL MHPLOKHLOIK = 1219;
   uint32 mission_id = 14;
@@ -158,6 +158,11 @@ message TakeReunionWatcherRewardReq {
   uint32 watcher_id = 13;
 }
 
+// CmdId: 26104
+message AddReunionReportedTypeReq {
+  ReunionReportedType reported_type = 2;
+}
+
 // CmdId: 325
 message UpdateReunionWatcherNotify {
   ReunionWatcherInfo watcher_info = 12;
@@ -181,10 +186,10 @@ message JMALPNBMBBH {
   fixed32 begin_time = 2;
 }
 
-enum ReunionReportType {
-  ReunionReportType_ReunionReportTypeNone = 0;
-  ReunionReportType_ReunionReportTypeStart = 1;
-  ReunionReportType_ReunionReportTypeDouble = 2;
+enum ReunionReportedType {
+  ReunionReportedType_ReunionReportTypeNone = 0;
+  ReunionReportedType_ReunionReportTypeStart = 1;
+  ReunionReportedType_ReunionReportTypeDouble = 2;
 }
 
 message ReunionVideoInfo {

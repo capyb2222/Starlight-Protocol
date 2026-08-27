@@ -259,7 +259,7 @@ message DungeonCandidateTeamAvatar {
   AvatarInfo avatar_info = 4;
   uint32 player_uid = 12;
   oneof detail {
-    UgcDungeonAvatarInfo ugc_avatar_info = 241;
+    UgcDungeonCandidateTeamAvatarInfo ugc_avatar_info = 241;
   }
 }
 
@@ -749,12 +749,6 @@ enum WindFieldDungeonFailReason {
   WindFieldDungeonFailReason_WindFieldDungeonFailTimeout = 2;
   WindFieldDungeonFailReason_WindFieldDungeonFailAllAvatarDie = 3;
   WindFieldDungeonFailReason_WindFieldDungeonFailLuaInterrupt = 4;
-}
-
-message UgcDungeonAvatarInfo {
-  uint32 costume_id = 9;
-  DungeonCandidateAvatarType avatar_type = 15;
-  uint32 ugc_avatar_id = 14;
 }
 
 enum DungeonCandidateTeamPlayerLeaveReason {
@@ -1324,12 +1318,6 @@ enum PacmanDungeonStopReason {
   PacmanDungeonStopReason_PacmanDungeonStopCancel = 4;
   PacmanDungeonStopReason_PacmanDungeonStopActivityClosed = 5;
   PacmanDungeonStopReason_PacmanDungeonStopFail = 6;
-}
-
-enum DungeonCandidateAvatarType {
-  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeNone = 0;
-  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeFormal = 1;
-  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeUgc = 2;
 }
 
 message HJHAAMGJLKJ {

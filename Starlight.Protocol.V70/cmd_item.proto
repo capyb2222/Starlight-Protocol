@@ -98,7 +98,7 @@ message TakeMaterialDeleteReturnRsp {
   int32 retcode = 5;
 }
 
-message MaterilaInfo {
+message MaterialInfo {
   uint64 guid = 14;
   uint32 count = 2;
 }
@@ -222,7 +222,7 @@ message WeaponUpgradeRsp {
 // CmdId: 22481
 message StoreItemChangeNotify {
   repeated Item item_list = 1;
-  ChangeReason reason = 14;
+  StoreItemChangeReason reason = 14;
   StoreType store_type = 10;
 }
 
@@ -327,7 +327,7 @@ message WeaponAwakenReq {
 
 // CmdId: 7138
 message DestroyMaterialReq {
-  repeated MaterilaInfo material_list = 11;
+  repeated MaterialInfo material_list = 11;
 }
 
 // CmdId: 1730
@@ -469,9 +469,9 @@ message OBLGMFAIFCM {
   uint32 item_id = 1;
 }
 
-enum ChangeReason {
-  ChangeReason_Others = 0;
-  ChangeReason_LockOrStar = 1;
+enum StoreItemChangeReason {
+  StoreItemChangeReason_Others = 0;
+  StoreItemChangeReason_LockOrStar = 1;
 }
 
 enum ItemExceedLimitMsgType {

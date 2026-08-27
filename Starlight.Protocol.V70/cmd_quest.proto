@@ -76,7 +76,7 @@ message GetBargainDataRsp {
 }
 
 message InferencePageInfo {
-  repeated InfernceWordInfo unlock_word_list = 7;
+  repeated InferenceWordInfo unlock_word_list = 7;
   uint32 page_id = 6;
 }
 
@@ -313,7 +313,7 @@ message QuestUpdateQuestVarReq {
   uint32 parent_quest_id = 12;
 }
 
-message InfernceWordInfo {
+message InferenceWordInfo {
   bool is_interpret = 11;
   bool is_submit = 13;
   bool is_associate = 14;

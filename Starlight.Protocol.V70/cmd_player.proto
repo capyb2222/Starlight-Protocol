@@ -57,7 +57,7 @@ message DailyTaskScoreRewardNotify {
 }
 
 message GameplayRecommendationElementWeaponResponse {
-  repeated GameplayRecommendationWeaponUseData weapon_list = 3;
+  repeated GameplayRecommendationWeaponData weapon_list = 3;
   uint32 element_type = 10;
 }
 
@@ -164,6 +164,12 @@ message DailyTaskFilterCityRsp {
 // CmdId: 21046
 message SetPlayerBornDataRsp {
   int32 retcode = 10;
+}
+
+message GameplayRecommendationWeaponData {
+  GameplayRecommendationWeaponUsageRate usage_rate = 8;
+  GameplayRecommendationWeaponSourceType source = 4;
+  uint32 use_weapon_id = 6;
 }
 
 // CmdId: 1921
@@ -510,7 +516,7 @@ message PlayerCompoundMaterialRsp {
 }
 
 message GameplayRecommendationWeaponResponse {
-  repeated GameplayRecommendationWeaponUseData weapon_list = 15;
+  repeated GameplayRecommendationWeaponData weapon_list = 15;
 }
 
 // CmdId: 21223
@@ -828,17 +834,24 @@ message GameplayRecommendationElementWeaponRequest {
   uint32 element_type = 4;
 }
 
-message GameplayRecommendationWeaponUseData {
-  GameplayRecommendationWeaponUsageRate usage_rate = 8;
-  GameplayRecommendationWeaponSourceType source = 4;
-  uint32 use_weapon_id = 6;
-}
-
 enum CompoundBoostTakeStatusType {
   CompoundBoostTakeStatusType_CompoundBoostTakeStatusNone = 0;
   CompoundBoostTakeStatusType_CompoundBoostTakeStatusBoostOnly = 1;
   CompoundBoostTakeStatusType_CompoundBoostTakeStatusBoostAndTake = 2;
   CompoundBoostTakeStatusType_CompoundBoostTakeStatusBagFull = 3;
+}
+
+enum GameplayRecommendationWeaponUsageRate {
+  GameplayRecommendationWeaponUsageRate_None = 0;
+  GameplayRecommendationWeaponUsageRate_Low = 1;
+  GameplayRecommendationWeaponUsageRate_Mid = 2;
+  GameplayRecommendationWeaponUsageRate_High = 3;
+}
+
+enum GameplayRecommendationWeaponSourceType {
+  GameplayRecommendationWeaponSourceType_None = 0;
+  GameplayRecommendationWeaponSourceType_InBag = 1;
+  GameplayRecommendationWeaponSourceType_CanForge = 2;
 }
 
 enum Reason {
@@ -915,19 +928,6 @@ message MPGPEKAFHJG {
 message PBICNMHHEKN {
   uint32 GHEDPAEMNHJ = 15;
   uint32 IINGPLOBLPG = 10;
-}
-
-enum GameplayRecommendationWeaponUsageRate {
-  GameplayRecommendationWeaponUsageRate_None = 0;
-  GameplayRecommendationWeaponUsageRate_Low = 1;
-  GameplayRecommendationWeaponUsageRate_Mid = 2;
-  GameplayRecommendationWeaponUsageRate_High = 3;
-}
-
-enum GameplayRecommendationWeaponSourceType {
-  GameplayRecommendationWeaponSourceType_None = 0;
-  GameplayRecommendationWeaponSourceType_InBag = 1;
-  GameplayRecommendationWeaponSourceType_CanForge = 2;
 }
 
 message GMLLBPCNLCC {

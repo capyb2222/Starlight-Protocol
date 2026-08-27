@@ -544,7 +544,7 @@ BFCOCJCBAOL⇨VintageCampChallengeStageData
 BFDJJHFCNFO⇨born_time
 BFDOFNJHPOA⇨snapshot
 BFEADBFIMOA⇨GCGControllerShowInfo
-BFEDMBMIDJB⇨InfernceWordInfo
+BFEDMBMIDJB⇨InferenceWordInfo
 BFEOCGOMEIL⇨SalvageEscortSettleNotify
 BFFPJLDDBDH⇨liked_npc_id_list
 BFGBCCEKIPD⇨SceneInitFinishRsp
@@ -977,7 +977,7 @@ CEEMMFIEMML⇨day_index
 CEFDLIDHDAH⇨ShapeType
 CEFHAKKDHPB⇨SetPlayerHeadFrameRsp
 CEFIELGODJJ⇨DailyAttendanceTakeRewardReq
-CEGCDNCAMFH⇨UgcLanV5CardBriefInfo
+CEGCDNCAMFH⇨LanV5CardBriefInfo
 CEGGKBIFLKO⇨AcceptCityReputationRequestRsp
 CEGGMMJEIDH⇨OpActivityTagBriefInfo
 CEGIDFONJNE⇨CylinderRegionSize
@@ -1090,7 +1090,7 @@ CHPFKMKNACO⇨ArenaChallengeChildChallengeInfo
 CHPGEAODOKB⇨TowerDailyRewardProgressChangeNotify
 CIBKJCDHHIM⇨HomeAvatarTalkFinishInfo
 CIBMDNBKAFJ⇨pending_list
-CICMNHOABNM⇨ChannellerSlabLoopDungeonStageInfo
+CICMNHOABNM⇨ChannelerSlabLoopDungeonStageInfo
 CIDMOFJJIDA⇨SeaLampContributeItemReq
 CIDOMJEKJEK⇨ActivityClientPlayGetFriendRecordListRsp
 CIEEPNPNDNL⇨launch_param_list
@@ -1141,7 +1141,7 @@ CJHPIEECEFC⇨GalleryPreStartNotify
 CJIFKEKBPCL⇨carve_info
 CJJANFLFPMI⇨is_taken_score_reward
 CJJEEADPPDJ⇨version
-CJJIKIGEAMN⇨ChangHpReason
+CJJIKIGEAMN⇨ChangeHpReason
 CJKKMHINKLM⇨MonsterChessV2BattleData
 CJLMGKHPMAP⇨TreasureMapRegionInfoNotify
 CJLOFLFJPAG⇨OtherPlayerEnterHomeNotify
@@ -1400,7 +1400,7 @@ DCODDLGBDHL⇨BeyondChatRsp
 DCOEPCFKCBP⇨GCGSkillPreviewNotify
 DDACKLBMIKL⇨cooking_gadget_group_id
 DDAFNBDNIMO⇨MapMarkSettleInfo
-DDBPHCBDNBM⇨DetailVersionType
+DDBPHCBDNBM⇨Version
 DDCFBMAFAHN⇨BreakoutSyncPing
 DDDMJNGBDEF⇨SetUpLunchBoxWidgetRsp
 DDEHJJEKMGF⇨max_charge_count
@@ -1754,7 +1754,7 @@ EAEEEKJFLNL⇨VintageBoothUsedItemData
 EAEILPDFAII⇨CutSceneExtraParam
 EAEPJMDCIFI⇨TradeShowDetailInfo
 EAGABHLLEAE⇨progress_stage_list
-EAGHDPLHFJH⇨ChangeReason
+EAGHDPLHFJH⇨StoreItemChangeReason
 EAGMOMGIKOI⇨BeyondRushMoveMpActionConfig
 EAHFHAFPKCO⇨center
 EAHMCPHFOPE⇨flag_id
@@ -1983,7 +1983,7 @@ EJAGOPKDNHB⇨WindFieldDungeonSettleInfo
 EJCGHHNDAPB⇨dungeon_entry_scene_point_id
 EJCOGJAAGPK⇨HomeMarkPointNPCData
 EJDGABIDINN⇨WorldOwnerBlossomBriefInfoNotify
-EJDIHBHICAH⇨FleurFairV2PacmanInfo
+EJDIHBHICAH⇨FleurFairV2PacmanStageInfo
 EJDLODIALBB⇨GetAreaExplorePointReq
 EJDNFGODAIC⇨RegionalPlayVar
 EJEFGKBCGOJ⇨energy
@@ -2400,7 +2400,7 @@ FIEKCNBPHLL⇨BeyondKillSelfMpActionConfig
 FIFDLPKEEPL⇨achievement_list
 FIFFHENENON⇨cur_schedule
 FIGHBLIFOFN⇨cur_week_capture_num
-FIGJMIAEADL⇨MaterilaInfo
+FIGJMIAEADL⇨MaterialInfo
 FIHKBFBGIEL⇨EvtSetAttackTargetInfo
 FIHKDPDHAFM⇨progress_info_list
 FIIGCCKIMKJ⇨flycloak_id
@@ -2451,7 +2451,7 @@ FKFABDGAPDJ⇨GravenInnocenceCarveInfo
 FKFMAFIGFGI⇨is_succ
 FKGHBKPLLDI⇨capture_weakness_count
 FKHCMGCKDGC⇨talent_level
-FKHKLPPPGOK⇨LanV5CardBriefInfo
+FKHKLPPPGOK⇨UgcLanV5CardBriefInfo
 FKIFKLPICDE⇨ClientDetectorResult
 FKIPHNPIEKD⇨is_create_effect
 FKJECCLHFNM⇨FilmfestBallGameSyncAction
@@ -4172,7 +4172,7 @@ JEGEFKPLAGG⇨BackMyWorldReq
 JEGJJMKEIJJ⇨GetOpActivityInfoRsp
 JEGNKFIJOCE⇨platform
 JEGONPCCLBJ⇨LanV6LanternGiftFriendInfoRsp
-JEHNLOAMJAB⇨ReunionReportType
+JEHNLOAMJAB⇨ReunionReportedType
 JEIHABHJMHI⇨point
 JEJACKNCDNE⇨WinterCampStageInfoChangeNotify
 JEKBBCPHJPB⇨legendary_key_count
@@ -4462,7 +4462,7 @@ JOGMLNFHPOD⇨ForgeQueueData
 JOHEFINNFHM⇨HomePictureFrameInfo
 JOHFKCGEIMP⇨face_dir
 JOHJBFLENLM⇨region_id
-JOHNEAGKJAE⇨UgcDungeonAvatarInfo
+JOHNEAGKJAE⇨UgcDungeonCandidateTeamAvatarInfo
 JOJKNGHGACF⇨reg_platform
 JOJPJAPHNEB⇨GetPushTipsRewardRsp
 JOKJODPCNCL⇨ugc_v2_special_gadget_info
@@ -4707,6 +4707,7 @@ KGGGGFDFPED⇨EvtSyncSkillAnchorPosition
 KGGHBIJFPLP⇨round_num
 KGHJMPLCMIN⇨UpdateType
 KGIEMFBAPDK⇨local_entity_id
+KGIPKNLNOMN⇨FleurFairV2PacmanInfo
 KGJDLCFHCNK⇨brief
 KGJGLMEFMBF⇨AnimatorParameterValueInfoPair
 KGJIBFGOLCG⇨EffigyChallengeV2ChooseSkillRsp
@@ -4790,7 +4791,7 @@ KJLNEJKAHNG⇨max_scans
 KJOANPPAEIP⇨assist_info_list
 KJOEHHKOEMO⇨AbilityMixinFilmfestBallGame
 KJOGGNACFAC⇨challenge_list
-KJOIDHDJBPB⇨GameplayRecommendationWeaponUseData
+KJOIDHDJBPB⇨GameplayRecommendationWeaponData
 KJPJMODPFJH⇨SelectionInfo
 KKAGFHLKPMI⇨recv_pic_record_list
 KKBLHFHLNJK⇨MonsterSteer
@@ -5022,7 +5023,7 @@ LCDDJLJCKCG⇨PlayerSetLanguageReq
 LCDJLEPNGGN⇨is_taken_costume_reward
 LCDNJMLKMEB⇨HomeAvatarRewardEventInfo
 LCEENOCKAIA⇨EnterFishingReq
-LCEHEOBKDMJ⇨GCGPveActivitySettle
+LCEHEOBKDMJ⇨GCGPVEActivitySettle
 LCEOICBFFDH⇨modifier_durability
 LCHBGICLCIM⇨EntityConfigHashNotify
 LCHKOICHABM⇨GalleryStageType
@@ -5083,7 +5084,7 @@ LEFLBGMMHHA⇨StartRogueDiaryPlayRsp
 LEFODEGDNGO⇨SetOpenStateReq
 LEHAKMFMJFO⇨PlayerRoutineDataNotify
 LEHNLPEHAFH⇨is_drop
-LEIJBMEFDGJ⇨ChannellerSlabBuffInfo
+LEIJBMEFDGJ⇨ChannelerSlabBuffInfo
 LEKKHLHAHLO⇨AskAddFriendRsp
 LELOCMCKMFB⇨costume_slot_index
 LEMKHJKFNCJ⇨GearActivityFinishPlayPictureReq
@@ -5904,7 +5905,7 @@ NBLBFJBOOAH⇨DailyTaskScoreRewardNotify
 NBLKMNKIOLB⇨InBattleChessInfo
 NBLPKKGKPCM⇨flight_gear_level_info_list
 NBMJIJIAODG⇨AchievementAllDataNotify
-NBNJNNLGAMK⇨SceneGalleryInstaleSprayInfo
+NBNJNNLGAMK⇨SceneGalleryInstableSprayInfo
 NBOKCIENINN⇨PlayerApplyHomeCreateBlueprintNotify
 NBOMAKHAMKL⇨WidgetSorushInfo
 NBOOPEFPNKG⇨normal_product_id
@@ -6098,7 +6099,7 @@ NIJIPGDNMKN⇨AbilityMixinRecordElementReactionInfo
 NIJPJGOIIFG⇨SnowRaceHideStageInfo
 NIKFHCPNOHO⇨next_add_timestamp
 NIKKGAAPLGM⇨mark_new_type
-NILLAGGHAEK⇨GCGPveDetailInfo
+NILLAGGHAEK⇨GCGPVEDetailInfo
 NINOBHMOIBA⇨RoguelikeGadgetInfo
 NIOJNAKHDKN⇨player_info_map
 NIPDLNDJPCA⇨WorldRoutineTypeRefreshNotify
@@ -6830,7 +6831,7 @@ PCNECNHANKA⇨ValueBool
 PCNMEIEHEJE⇨IrodoriMasterGalleryCgEndNotify
 PCNPBIMIBJK⇨effect_alias
 PCOLCKBBEJF⇨HuntingOfferState
-PCOPEGENKFG⇨UgcLanV5CardRecord
+PCOPEGENKFG⇨LanV5CardRecord
 PCPDMJIKEEH⇨InstableSprayStageInfo
 PCPMBPGEOBD⇨stop_server
 PCPNPPHHBPM⇨seed_id

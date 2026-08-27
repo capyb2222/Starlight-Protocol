@@ -202,7 +202,7 @@ message SocialDetail {
   bool is_in_blacklist = 15;
   bool is_show_avatar = 21;
   uint32 friendship_max_count = 34;
-  DetailVersionType data_version = 36;
+  Version data_version = 36;
   uint32 OMGDPJCAAAI = 44;
   uint32 EBHKKOIGCAO = 41;
   uint32 ley_line_challenge_last_best_time = 38;
@@ -448,9 +448,9 @@ enum DealAddFriendResultType {
   DealAddFriendResultType_DealAddFriendAccept = 1;
 }
 
-enum DetailVersionType {
-  DetailVersionType_VersionNone = 0;
-  DetailVersionType_V50 = 1;
-  DetailVersionType_V57 = 2;
+enum Version {
+  Version_VersionNone = 0;
+  Version_V50 = 1;
+  Version_V57 = 2;
 }
 

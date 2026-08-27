@@ -53,6 +53,12 @@ message UgcDungeonRoom {
   uint32 ANCBIGLIIDL = 3;
 }
 
+message UgcDungeonCandidateTeamAvatarInfo {
+  uint32 costume_id = 9;
+  DungeonCandidateAvatarType avatar_type = 15;
+  uint32 ugc_avatar_id = 14;
+}
+
 // CmdId: 24816
 message UgcDungeonOpStarredDungeonReq {
   uint64 dungeon_guid = 2;
@@ -416,6 +422,12 @@ message UgcDungeonRoomDeployment {
   repeated UgcMonsterGroup monster_group_list = 13;
   repeated UgcGadget gadget_list = 15;
   repeated UgcTrigger trigger_list = 12;
+}
+
+enum DungeonCandidateAvatarType {
+  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeNone = 0;
+  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeFormal = 1;
+  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeUgc = 2;
 }
 
 message UgcDungeonSocial {

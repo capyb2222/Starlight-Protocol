@@ -60,7 +60,7 @@ message GCGSettleNotify {
   bool is_win = 14;
   uint32 win_controller_id = 9;
   oneof detail {
-    GCGPveActivitySettle pve_activity_settle = 1134;
+    GCGPVEActivitySettle pve_activity_settle = 1134;
     GCGArenaSettle arena_settle = 198;
     GCGPveInfiniteActivitySettle pve_infinite_activity_settle = 1536;
     GCGAutoBattleCardActivitySettle auto_battle_card_activity_settle = 1183;
@@ -602,6 +602,12 @@ message GCGSkillPreviewTokenInfo {
   uint32 token_type = 13;
 }
 
+message GCGPVEActivitySettle {
+  repeated uint32 score_list = 1;
+  bool is_new_record = 12;
+  uint32 level_id = 4;
+}
+
 message GCGOperationReroll {
   repeated uint32 dice_index_list = 11;
 }
@@ -1128,12 +1134,6 @@ enum GCGGameBusinessType {
   GCGGameBusinessType_GcgGameActivityPveInfinite = 16;
   GCGGameBusinessType_GcgGameActivityPvePuzzle = 17;
   GCGGameBusinessType_GcgGameActivityPveAutoBattleCard = 18;
-}
-
-message GCGPveActivitySettle {
-  repeated uint32 score_list = 1;
-  bool is_new_record = 12;
-  uint32 level_id = 4;
 }
 
 message GCGPveInfiniteActivitySettle {

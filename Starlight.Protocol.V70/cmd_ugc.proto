@@ -21,7 +21,7 @@ message SaveUgcRsp {
   bool PEGMIMCENMC = 4;
   oneof brief {
     UgcMusicBriefInfo music_brief_info = 7;
-    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 13;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 13;
   }
 }
 
@@ -32,12 +32,12 @@ message SaveUgcReq {
   KLALGJNDAFD HMODKDEMFDE = 10;
   oneof record {
     UgcMusicRecord music_record = 5;
-    UgcLanV5CardRecord lan_v5_card_record = 14;
+    LanV5CardRecord lan_v5_card_record = 14;
     UgcShortVideoRecord short_video_record = 15;
   }
   oneof brief {
     UgcMusicBriefInfo music_brief_info = 528;
-    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 1842;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 1842;
   }
 }
 
@@ -72,6 +72,22 @@ message UgcMusicTrack {
   repeated UgcMusicNote music_note_list = 13;
 }
 
+message LanV5CardBriefInfo {
+  string creator_nickname = 15;
+  LanV5CardSocial social = 11;
+  string FOGGDOBPMJO = 14;
+  uint64 ugc_guid = 9;
+  uint32 PNLPELDJLFL = 3;
+  bool is_liked = 5;
+  bool is_published = 7;
+  bool is_stored = 12;
+  bool KPEEGKCFFBA = 1;
+  uint32 audit_state = 6;
+  uint32 BHBJOKCFMPN = 10;
+  uint32 save_time = 13;
+  uint32 slot_id = 8;
+}
+
 // CmdId: 70
 message GetUgcReq {
   RecordUsage ugc_record_usage = 9;
@@ -97,6 +113,10 @@ message CheckUgcUpdateRsp {
   repeated uint64 update_ugc_guid_list = 10;
   int32 retcode = 9;
   UgcType ugc_type = 1;
+}
+
+message LanV5CardRecord {
+  repeated LanV5CardEntry card_list = 1;
 }
 
 message UgcMusicBriefInfo {
@@ -127,20 +147,6 @@ message UgcMusicBriefInfo {
   uint32 save_time = 7;
 }
 
-message LanV5CardBriefInfo {
-  LanV5CardSocial social = 6;
-  string xbox_gamertag = 2;
-  string creator_online_id = 12;
-  string creator_nickname = 11;
-  uint32 BHBJOKCFMPN = 10;
-  uint32 DMNMKHNMHIJ = 5;
-  uint32 PNLPELDJLFL = 7;
-  bool is_psn_platform = 15;
-  bool is_stored = 14;
-  bool is_liked = 9;
-  uint64 ugc_guid = 4;
-}
-
 // CmdId: 22593
 message GetUgcRsp {
   uint64 ugc_guid = 6;
@@ -149,12 +155,12 @@ message GetUgcRsp {
   UgcType ugc_type = 13;
   oneof brief {
     UgcMusicBriefInfo music_brief_info = 819;
-    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 671;
+    LanV5CardBriefInfo lan_v5_card_brief_info = 671;
     UgcShortVideoBriefInfo short_video_brief_info = 448;
   }
   oneof record {
     UgcMusicRecord music_record = 7;
-    UgcLanV5CardRecord lan_v5_card_record = 1;
+    LanV5CardRecord lan_v5_card_record = 1;
     UgcShortVideoRecord short_video_record = 4;
   }
 }
@@ -172,26 +178,6 @@ enum UgcType {
   UgcType_ShortVideo = 3;
 }
 
-message UgcLanV5CardBriefInfo {
-  string creator_nickname = 15;
-  LanV5CardSocial social = 11;
-  string FOGGDOBPMJO = 14;
-  uint64 ugc_guid = 9;
-  uint32 PNLPELDJLFL = 3;
-  bool is_liked = 5;
-  bool is_published = 7;
-  bool is_stored = 12;
-  bool KPEEGKCFFBA = 1;
-  uint32 audit_state = 6;
-  uint32 BHBJOKCFMPN = 10;
-  uint32 save_time = 13;
-  uint32 slot_id = 8;
-}
-
-message UgcLanV5CardRecord {
-  repeated LanV5CardEntry LCFBHOGGFHB = 1;
-}
-
 message UgcShortVideoRecord {
   repeated string replay_config_name_list = 5;
   Vector FKEJGKDKMNF = 1;
@@ -201,6 +187,10 @@ message UgcShortVideoRecord {
   uint32 camera_config_id = 3;
   float KKHKIILOLLN = 15;
   float COKFPGMKCHI = 2;
+}
+
+message LanV5CardSocial {
+  uint32 like_num = 2;
 }
 
 enum RecordUsage {
@@ -224,10 +214,6 @@ message MusicGameSocial {
   uint32 play_num = 15;
   uint32 vote_positive_num = 4;
   uint32 like_num = 9;
-}
-
-message LanV5CardSocial {
-  uint32 like_num = 2;
 }
 
 message UgcShortVideoBriefInfo {

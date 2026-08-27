@@ -24,7 +24,7 @@ message EntityFightPropChangeReasonNotify {
   float paid_hp_debts = 10;
   ChangeHpDebtsReason change_hp_debts_reason = 12;
   ChangeEnergyReason change_energy_reson = 1;
-  ChangHpReason change_hp_reason = 4;
+  ChangeHpReason change_hp_reason = 4;
   float prop_delta = 9;
   PropChangeReason reason = 15;
   uint32 prop_type = 13;
@@ -154,49 +154,6 @@ enum ChangeEnergyReason {
   ChangeEnergyReason_ChangeEnergyDie = 5;
   ChangeEnergyReason_ChangeEnergySkillDepot = 6;
   ChangeEnergyReason_ChangeEnergyBeyondBlueprint = 7;
-}
-
-enum ChangHpReason {
-  ChangHpReason_ChangeHpNone = 0;
-  ChangHpReason_ChangeHpSubAvatar = 1;
-  ChangHpReason_ChangeHpSubMonster = 2;
-  ChangHpReason_ChangeHpSubGear = 3;
-  ChangHpReason_ChangeHpSubEnvir = 4;
-  ChangHpReason_ChangeHpSubFall = 5;
-  ChangHpReason_ChangeHpSubDrawn = 6;
-  ChangHpReason_ChangeHpSubAbyss = 7;
-  ChangHpReason_ChangeHpSubAbility = 8;
-  ChangHpReason_ChangeHpSubSummon = 9;
-  ChangHpReason_ChangeHpSubScript = 10;
-  ChangHpReason_ChangeHpSubGm = 11;
-  ChangHpReason_ChangeHpSubKillSelf = 12;
-  ChangHpReason_ChangeHpSubClimateCold = 13;
-  ChangHpReason_ChangeHpSubStormLightning = 14;
-  ChangHpReason_ChangeHpSubKillServerGadget = 15;
-  ChangHpReason_ChangeHpSubReplace = 16;
-  ChangHpReason_ChangeHpSubPlayerLeave = 17;
-  ChangHpReason_ChangeHpAttackByEnergy = 18;
-  ChangHpReason_ChangeHpAttackByRecycle = 19;
-  ChangHpReason_ChangeHpSubPlayerBack = 20;
-  ChangHpReason_ChangeHpSubUgc = 21;
-  ChangHpReason_ChangeHpSubDirtyWaterErosion = 22;
-  ChangHpReason_ChangeHpSubDestroySelf = 23;
-  ChangHpReason_ChangeHpSubLiquidPhlogiston = 24;
-  ChangHpReason_ChangeHpSubLevelForceDie = 25;
-  ChangHpReason_ChangeHpSubHeartBloodUsedOut = 26;
-  ChangHpReason_ChangeHpSubBeyondBlUeprint = 27;
-  ChangHpReason_ChangeHpByLua = 51;
-  ChangHpReason_ChangeHpAddAbility = 101;
-  ChangHpReason_ChangeHpAddItem = 102;
-  ChangHpReason_ChangeHpAddRevive = 103;
-  ChangHpReason_ChangeHpAddUpgrade = 104;
-  ChangHpReason_ChangeHpAddStatue = 105;
-  ChangHpReason_ChangeHpAddBackground = 106;
-  ChangHpReason_ChangeHpAddGm = 107;
-  ChangHpReason_ChangeHpAddTrialAvatarActivity = 108;
-  ChangHpReason_ChangeHpAddRouguelikeSpring = 109;
-  ChangHpReason_ChangeHpAddEffigyChallengeV5 = 110;
-  ChangHpReason_ChangeHpAddBeyondBlueprint = 111;
 }
 
 message DetailAbilityInfo {

@@ -453,7 +453,7 @@ message ActivityTakeWatcherRewardBatchRsp {
   uint32 activity_id = 6;
 }
 
-message ChannellerSlabBuffSchemeInfo {
+message ChannelerSlabBuffSchemeInfo {
   map<uint32, uint32> slot_map = 4;
   uint32 KIKHIHCADBE = 12;
   uint32 HMOJNKFILLP = 6;
@@ -605,7 +605,7 @@ message ActivityInfo {
     SorushTrialDetailInfo sorush_trial_info = 242;
     JourneyDetailInfo journey_info = 1568;
     EffigyChallengeV4DetailInfo effigy_challenge_v4_info = 1484;
-    GCGPveDetailInfo gcg_pve_info = 619;
+    GCGPVEDetailInfo gcg_pve_info = 619;
     UgcV2DetailInfo ugc_v2_info = 1972;
     PenumbraAdventureDetailInfo penumbra_adventure_info = 438;
     AnimalViewDetailInfo animal_view_info = 1587;
@@ -854,6 +854,12 @@ message ActivityUpdateWatcherNotify {
 message TeamChainDungeonInfoNotify {
   repeated uint32 skill_no_list = 14;
   uint32 stage_id = 13;
+}
+
+// CmdId: 3906
+message PacmanSetMapRotateTypeReq {
+  uint32 schedule_id = 3;
+  uint32 map_rotate_type = 11;
 }
 
 // CmdId: 2848
@@ -1501,11 +1507,11 @@ message SumoSwitchTeamReq {
   uint32 activity_id = 7;
 }
 
-message ChannellerSlabBuffInfo {
+message ChannelerSlabBuffInfo {
   repeated uint32 buff_id_list = 2;
-  ChannellerSlabBuffSchemeInfo EBICDMABNFJ = 12;
+  ChannelerSlabBuffSchemeInfo EBICDMABNFJ = 12;
   repeated ChannellerSlabAssistInfo assist_info_list = 6;
-  ChannellerSlabBuffSchemeInfo AKKLDFFAGMI = 3;
+  ChannelerSlabBuffSchemeInfo AKKLDFFAGMI = 3;
 }
 
 // CmdId: 27077
@@ -1679,6 +1685,11 @@ message ActivityCondStateChangeNotify {
 message StartBuoyantCombatGalleryReq {
   uint32 gallery_id = 7;
   uint32 gallery_level = 6;
+}
+
+message FleurFairV2PacmanInfo {
+  repeated PacmanStageData stage_data_list = 13;
+  uint32 map_rotate_type = 12;
 }
 
 // CmdId: 27950
@@ -2119,9 +2130,9 @@ message FungusFighterV2LevelData {
 }
 
 message ChannelerSlabActivityDetailInfo {
-  ChannellerSlabLoopDungeonStageInfo loop_dungeon_stage_info = 7;
+  ChannelerSlabLoopDungeonStageInfo loop_dungeon_stage_info = 7;
   repeated ChannelerSlabChallengeStage stage_list = 2;
-  ChannellerSlabBuffInfo buff_info = 14;
+  ChannelerSlabBuffInfo buff_info = 14;
   uint32 play_end_time = 4;
 }
 
@@ -3120,7 +3131,7 @@ message LanternRiteFireworksReformFactorInfo {
   uint32 factor_id = 14;
 }
 
-message ChannellerSlabLoopDungeonStageInfo {
+message ChannelerSlabLoopDungeonStageInfo {
   repeated ChannellerSlabLoopDungeonInfo dungeon_info_list = 3;
   repeated uint32 taken_reward_index_list = 8;
   uint32 open_time = 11;
@@ -3693,6 +3704,11 @@ message FungusTrainingPoolPreviewDetail {
   uint32 pool_id = 9;
 }
 
+message GCGPVEDetailInfo {
+  repeated GCGPVELevelDataInfo level_data_list = 7;
+  bool is_gcg_pve_mode_open = 14;
+}
+
 message BlessingActivityDetailInfo {
   bool is_activated = 11;
   bool is_content_closed = 5;
@@ -3716,7 +3732,7 @@ message EffigyChallengeV2EnterDungeonRsp {
 
 message FleurFairV2DetailInfo {
   FleurFairV2PhotoInfo photo_info = 10;
-  KGIPKNLNOMN pacman_info = 7;
+  FleurFairV2PacmanInfo pacman_info = 7;
   FleurFairV2MusicGameInfo music_game_info = 6;
 }
 
@@ -4155,11 +4171,6 @@ message ClientPlayData {
   repeated ClientPlayInfo play_info_list = 11;
 }
 
-message GCGPveDetailInfo {
-  repeated GCGPVELevelDataInfo level_data_list = 7;
-  bool LFAFBLMLCKG = 14;
-}
-
 message PenumbraAdventureDetailInfo {
   PenumbraAdventureFlightGearInfo flight_gear_info = 3;
   PenumbraAdventureTargetShootingInfo target_shooting_info = 7;
@@ -4178,7 +4189,7 @@ message ActivityMultiCharacterDetailInfo {
 
 message GCGPveInfiniteDetailInfo {
   map<uint32, uint32> ELGGPGHLKIH = 2;
-  bool LFAFBLMLCKG = 6;
+  bool is_gcg_pve_mode_open = 6;
 }
 
 message ToyBattleDetailInfo {
@@ -4198,7 +4209,7 @@ message FontaineGatherDetailInfo {
 
 message GCGPvePuzzleDetailInfo {
   repeated uint32 LIPNPNHELML = 6;
-  bool LFAFBLMLCKG = 9;
+  bool is_gcg_pve_mode_open = 9;
 }
 
 message CollectUnderwaterDetailInfo {
@@ -4640,11 +4651,6 @@ enum ActivityPushTipsState {
   ActivityPushTipsState_None = 0;
   ActivityPushTipsState_Start = 1;
   ActivityPushTipsState_Read = 2;
-}
-
-message KGIPKNLNOMN {
-  repeated PacmanStageData stage_data_list = 13;
-  uint32 GAFMIEILEPD = 12;
 }
 
 message GHEKEDLIEDP {
@@ -5830,7 +5836,7 @@ message JPGDPIOHKOL {
 
 message FNMMKAMBICN {
   string name = 9;
-  repeated LanV5CardEntry LCFBHOGGFHB = 1;
+  repeated LanV5CardEntry card_list = 1;
   uint32 audit_state = 13;
   uint32 slot_id = 2;
 }

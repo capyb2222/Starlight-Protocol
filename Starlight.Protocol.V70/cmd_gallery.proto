@@ -290,7 +290,7 @@ message SceneGalleryInfo {
     SceneGallerySummerTimeV2BoatInfo summer_time_v2_boat_info = 510;
     SceneGalleryIslandPartyRaftInfo island_party_raft_info = 951;
     SceneGalleryIslandPartySailInfo island_party_sail_info = 256;
-    SceneGalleryInstaleSprayInfo instable_spray_info = 1159;
+    SceneGalleryInstableSprayInfo instable_spray_info = 1159;
     SceneGalleryMuqadasPotionInfo muqadas_potion_info = 511;
     SceneGalleryTreasureSeelieInfo treasure_seelie_info = 860;
     SceneGalleryVintageHuntingInfo vintage_hunting_info = 1193;
@@ -778,7 +778,7 @@ message SceneGalleryVintageHuntingInfo {
   }
 }
 
-message SceneGalleryInstaleSprayInfo {
+message SceneGalleryInstableSprayInfo {
   repeated SceneGalleryInstableSprayBuffInfo buff_info_list = 14;
   uint32 score = 13;
 }

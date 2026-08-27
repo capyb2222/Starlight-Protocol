@@ -368,7 +368,7 @@ message MultistagePlayInfo {
     BrickBreakerStageInfo brick_breaker_info = 1035;
     CoinCollectStageInfo coin_collect_info = 1143;
     LanV3BoatStageInfo lan_v3_boat_info = 758;
-    FleurFairV2PacmanInfo fleur_fair_v2_pacman_info = 568;
+    FleurFairV2PacmanStageInfo fleur_fair_v2_pacman_info = 568;
     TargetShootingInfo target_shooting_info = 1260;
     PitchPotInfo pitch_pot_info = 1367;
     BallGameInfo ball_game_info = 322;
@@ -434,6 +434,10 @@ message CoinCollectTeamAvatarInfo {
 // CmdId: 24311
 message ChessPlayerInfoNotify {
   ChessPlayerInfo player_info = 2;
+}
+
+message FleurFairV2PacmanStageInfo {
+  bool is_from_match = 10;
 }
 
 // CmdId: 1614
@@ -865,9 +869,5 @@ message OLNDJCHOPMC {
   Vector pos = 12;
   uint32 point_id = 8;
   uint32 card_id = 3;
-}
-
-message FleurFairV2PacmanInfo {
-  bool KEJLNLFKEMA = 10;
 }
 
