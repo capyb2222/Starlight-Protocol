@@ -1468,7 +1468,7 @@ message SandwormCannonActivitySettleNotify {
   int32 reason = 11;
 }
 
-message ChannellerSlabAssistInfo {
+message ChannelerSlabAssistInfo {
   uint32 uid = 15;
   uint32 avatar_id = 11;
   uint32 avatar_level = 5;
@@ -1510,7 +1510,7 @@ message SumoSwitchTeamReq {
 message ChannelerSlabBuffInfo {
   repeated uint32 buff_id_list = 2;
   ChannelerSlabBuffSchemeInfo EBICDMABNFJ = 12;
-  repeated ChannellerSlabAssistInfo assist_info_list = 6;
+  repeated ChannelerSlabAssistInfo assist_info_list = 6;
   ChannelerSlabBuffSchemeInfo AKKLDFFAGMI = 3;
 }
 
@@ -2822,7 +2822,7 @@ message MoonfinTrialActivityDetailInfo {
   map<uint32, MoonfinTrialLevelInfo> level_info_map = 15;
 }
 
-message ChannellerSlabLoopDungeonInfo {
+message ChannelerSlabLoopDungeonInfo {
   repeated uint32 last_condition_id_list = 12;
   bool is_first_pass_reward_taken = 13;
   bool is_open = 10;
@@ -3082,8 +3082,8 @@ message GearColumnInfo {
 }
 
 // CmdId: 2750
-message ChannellerSlabSaveAssistInfoRsp {
-  repeated ChannellerSlabAssistInfo assist_info_list = 7;
+message ChannelerSlabSaveAssistInfoRsp {
+  repeated ChannelerSlabAssistInfo assist_info_list = 7;
   int32 retcode = 9;
 }
 
@@ -3132,7 +3132,7 @@ message LanternRiteFireworksReformFactorInfo {
 }
 
 message ChannelerSlabLoopDungeonStageInfo {
-  repeated ChannellerSlabLoopDungeonInfo dungeon_info_list = 3;
+  repeated ChannelerSlabLoopDungeonInfo dungeon_info_list = 3;
   repeated uint32 taken_reward_index_list = 8;
   uint32 open_time = 11;
   bool is_open = 15;
@@ -3649,8 +3649,8 @@ message ChannelerSlabLoopDungeonChallengeInfoNotify {
 }
 
 // CmdId: 29123
-message ChannellerSlabSaveAssistInfoReq {
-  repeated ChannellerSlabAssistInfo assist_info_list = 15;
+message ChannelerSlabSaveAssistInfoReq {
+  repeated ChannelerSlabAssistInfo assist_info_list = 15;
 }
 
 // CmdId: 21129

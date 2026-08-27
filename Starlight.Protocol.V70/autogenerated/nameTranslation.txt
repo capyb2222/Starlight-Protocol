@@ -407,7 +407,7 @@ APMDOENHBPM⇨equip_id_list
 APMFNENPPOE⇨locked_point_list
 APNFFIPCCIE⇨TakeReunionVideoRewardReq
 APNHHFJPBPO⇨cur_guid
-APNPANEIBMM⇨ChannellerSlabSaveAssistInfoRsp
+APNPANEIBMM⇨ChannelerSlabSaveAssistInfoRsp
 APPKBDPILDI⇨TakeAchievementGoalRewardReq
 BAAECOGOPPG⇨LuaSetOptionNotify
 BABHEPAPFNB⇨is_focus_mode
@@ -1075,7 +1075,7 @@ CHIGGFDHGGG⇨DoGachaRsp
 CHIGIIBAGJO⇨cur_vehicle_info
 CHJDIOAEPBO⇨VehicleInteractRsp
 CHJFGGFPHDN⇨BeyondForeachFrogprintTargetsMpActionConfig
-CHJKABBGCFI⇨ChannellerSlabAssistInfo
+CHJKABBGCFI⇨ChannelerSlabAssistInfo
 CHJKHDBBGMO⇨EnterSceneDoneRsp
 CHJOBHPKDOJ⇨cur_week_finish_num
 CHJPCJLKDFF⇨costume_set
@@ -1083,7 +1083,7 @@ CHKAILBNFDE⇨AvatarFetterInfo
 CHKJACMJIKA⇨pos_offset
 CHKPPIEKMDP⇨GetActivityPreviewAvatarInfoRsp
 CHMCKBAEMCI⇨total_used_time
-CHNGNCOCNKC⇨DungeonCandidateAvatarType
+CHNGNCOCNKC⇨UgcDungeonCandidateAvatarType
 CHNIBPAAEGP⇨profile_picture_id
 CHNJNENLDFF⇨AbilityAppliedModifier
 CHOCGMIIOEG⇨BeyondMonsterTemplate
@@ -4988,7 +4988,6 @@ LBALPOODLMF⇨born_type
 LBBEONGHIMA⇨TradeShowBattleEnterInfo
 LBBKHPGFMAN⇨AquariumDivingCompassInfo
 LBCBMDKIIOM⇨AvatarChangeCostumeRsp
-LBCCLJHGCNH⇨GetUgcBriefInfoRsp
 LBCFAEICNIA⇨is_played
 LBCFMJMOFNC⇨ReunionActivateNotify
 LBDKFMFOMEG⇨discount_end_time
@@ -5056,7 +5055,7 @@ LDENGNAOKCM⇨leader_card_star_up_info
 LDFEOJJJNAJ⇨QuestSceneryInfoUpdateNotify
 LDFKEEPNICI⇨GalleryCrystalLinkKillMonsterNotify
 LDFLFDFPCEH⇨BeyondCostumePieceAdjustment
-LDFPMLCANKD⇨ChannellerSlabSaveAssistInfoReq
+LDFPMLCANKD⇨ChannelerSlabSaveAssistInfoReq
 LDGABICPODE⇨BeyondPlayerInfo
 LDHEIECJGDD⇨trader_id
 LDHFKFEEPAE⇨sacrifice_reward_index
@@ -5327,7 +5326,7 @@ LNEDDLCCEJD⇨event
 LNEDFJNMCPI⇨ConfigSignalEvent
 LNFDEDNMAIG⇨BeyondTriggerAiSkillGroupCdMpActionConfig
 LNFFPGAHPHG⇨is_attachment_got
-LNFGEOMGOGP⇨ChannellerSlabLoopDungeonInfo
+LNFGEOMGOGP⇨ChannelerSlabLoopDungeonInfo
 LNFNNLEKGJE⇨GCGOperationVehicle
 LNHFACICHOO⇨DungeonCandidateTeamPlayerState
 LNHFCBJOBNI⇨JoinPlayerSceneRsp
@@ -6002,6 +6001,7 @@ NENAHGNGNFO⇨AvatarPromoteRsp
 NENDGEKKEGK⇨route_list
 NEODHKPCCGI⇨next_guest_open_time
 NEOIIJMGMGC⇨BeyondForceExitFocusStateMpActionConfig
+NEPJPDHICIM⇨GetUgcBriefInfoRsp
 NEPOCECFJPD⇨ReliquaryUpgradeReq
 NFAHBFCAEMA⇨zone_id_list
 NFBLMAILDGB⇨InstableSprayLevelFinishNotify

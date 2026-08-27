@@ -41,6 +41,17 @@ message SaveUgcReq {
   }
 }
 
+// CmdId: 1992
+message GetUgcBriefInfoRsp {
+  GJJDBACAIMG DBGPMLHNJAD = 1;
+  int32 retcode = 6;
+  UgcType ugc_type = 3;
+  oneof MOLDNGBLPFF {
+    MusicBriefInfo music_brief_info = 13;
+    UgcLanV5CardBriefInfo lan_v5_card_brief_info = 11;
+  }
+}
+
 message LanV5CardEntry {
   uint32 IPHHMCDGGCP = 11;
   bool GDNALHJEFPE = 3;
@@ -96,16 +107,6 @@ message GetUgcReq {
   bool is_require_brief = 13;
   uint32 schedule_id = 15;
   uint64 ugc_guid = 3;
-}
-
-// CmdId: 8087
-message GetUgcBriefInfoRsp {
-  uint64 ugc_guid = 7;
-  UgcType ugc_type = 10;
-  int32 retcode = 13;
-  oneof brief {
-    UgcMusicBriefInfo music_brief_info = 6;
-  }
 }
 
 // CmdId: 1725
@@ -187,6 +188,63 @@ message UgcShortVideoRecord {
   uint32 camera_config_id = 3;
   float KKHKIILOLLN = 15;
   float COKFPGMKCHI = 2;
+}
+
+message GJJDBACAIMG {
+  string creator_online_id = 1486;
+  string creator_nickname = 12;
+  string xuid = 1820;
+  string xbox_gamertag = 1673;
+  string psn_id = 1455;
+  uint32 publish_time = 8;
+  bool EJECAJOBCNK = 13;
+  bool is_psn_platform = 5;
+  uint32 schedule_id = 6;
+  uint32 uid = 11;
+  uint64 ugc_guid = 7;
+  uint32 first_publish_time = 15;
+  uint32 version = 1;
+  oneof brief {
+    UgcShortVideoBriefInfo short_video_brief = 3;
+  }
+}
+
+message MusicBriefInfo {
+  repeated uint32 beatmap_category_id_list = 867;
+  string creator_nickname = 11;
+  MusicGameSocial social = 10;
+  string xuid = 52;
+  string psn_id = 1188;
+  repeated uint32 MELMIHMGOHF = 1713;
+  uint64 ugc_guid = 13;
+  uint32 PNLPELDJLFL = 5;
+  uint32 music_id = 8;
+  uint32 self_max_score = 2;
+  uint32 MLAJCIMGINA = 1129;
+  uint32 beatmap_entry_type = 204;
+  uint32 note_count = 7;
+  uint32 PGHGCGNLNPG = 9;
+  uint32 publish_time = 15;
+  bool is_played = 1;
+  bool is_psn_platform = 4;
+  bool is_allow_import = 6;
+  bool is_stored = 3;
+  uint32 max_score = 14;
+  uint32 MOIDOMCHPFG = 12;
+}
+
+message UgcLanV5CardBriefInfo {
+  LanV5CardSocial social = 6;
+  string xbox_gamertag = 2;
+  string creator_online_id = 12;
+  string creator_nickname = 11;
+  uint32 BHBJOKCFMPN = 10;
+  uint32 DMNMKHNMHIJ = 5;
+  uint32 PNLPELDJLFL = 7;
+  bool is_psn_platform = 15;
+  bool is_stored = 14;
+  bool is_liked = 9;
+  uint64 ugc_guid = 4;
 }
 
 message LanV5CardSocial {

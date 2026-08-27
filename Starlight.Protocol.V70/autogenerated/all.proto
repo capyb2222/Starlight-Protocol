@@ -7437,7 +7437,7 @@ message CEDEGOLDLLB {
 
 message UgcDungeonCandidateTeamAvatarInfo {
   uint32 costume_id = 9;
-  DungeonCandidateAvatarType avatar_type = 15;
+  UgcDungeonCandidateAvatarType avatar_type = 15;
   uint32 ugc_avatar_id = 14;
 }
 
@@ -10939,7 +10939,7 @@ message ScenePlayBattleResultNotify {
 }
 
 // CmdId: 1992
-message NEPJPDHICIM {
+message GetUgcBriefInfoRsp {
   GJJDBACAIMG DBGPMLHNJAD = 1;
   int32 retcode = 6;
   UgcType ugc_type = 3;
@@ -21121,7 +21121,7 @@ message OKIKJGJCCAK {
   int32 retcode = 13;
 }
 
-message ChannellerSlabAssistInfo {
+message ChannelerSlabAssistInfo {
   uint32 uid = 15;
   uint32 avatar_id = 11;
   uint32 avatar_level = 5;
@@ -22518,7 +22518,7 @@ message NewConfig {
 message ChannelerSlabBuffInfo {
   repeated uint32 buff_id_list = 2;
   ChannelerSlabBuffSchemeInfo EBICDMABNFJ = 12;
-  repeated ChannellerSlabAssistInfo assist_info_list = 6;
+  repeated ChannelerSlabAssistInfo assist_info_list = 6;
   ChannelerSlabBuffSchemeInfo AKKLDFFAGMI = 3;
 }
 
@@ -42740,7 +42740,7 @@ message KHNKMDPKFLK {
 }
 
 // CmdId: 8087
-message GetUgcBriefInfoRsp {
+message LBCCLJHGCNH {
   uint64 ugc_guid = 7;
   UgcType ugc_type = 10;
   int32 retcode = 13;
@@ -43605,7 +43605,7 @@ message HIPEHHOOPJC {
   JEOKDCIGCFP value = 2;
 }
 
-message ChannellerSlabLoopDungeonInfo {
+message ChannelerSlabLoopDungeonInfo {
   repeated uint32 last_condition_id_list = 12;
   bool is_first_pass_reward_taken = 13;
   bool is_open = 10;
@@ -47478,8 +47478,8 @@ message SeekerDetectorDataNotify {
 }
 
 // CmdId: 2750
-message ChannellerSlabSaveAssistInfoRsp {
-  repeated ChannellerSlabAssistInfo assist_info_list = 7;
+message ChannelerSlabSaveAssistInfoRsp {
+  repeated ChannelerSlabAssistInfo assist_info_list = 7;
   int32 retcode = 9;
 }
 
@@ -48688,7 +48688,7 @@ message JNFJBECFAEP {
 }
 
 message ChannelerSlabLoopDungeonStageInfo {
-  repeated ChannellerSlabLoopDungeonInfo dungeon_info_list = 3;
+  repeated ChannelerSlabLoopDungeonInfo dungeon_info_list = 3;
   repeated uint32 taken_reward_index_list = 8;
   uint32 open_time = 11;
   bool is_open = 15;
@@ -55655,8 +55655,8 @@ message ClientLoadingCostumeVerificationNotify {
 }
 
 // CmdId: 29123
-message ChannellerSlabSaveAssistInfoReq {
-  repeated ChannellerSlabAssistInfo assist_info_list = 15;
+message ChannelerSlabSaveAssistInfoReq {
+  repeated ChannelerSlabAssistInfo assist_info_list = 15;
 }
 
 message GCGMsgUseSkillEnd {
@@ -66710,10 +66710,10 @@ enum MatchType {
   MatchType_Beyond = 6;
 }
 
-enum DungeonCandidateAvatarType {
-  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeNone = 0;
-  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeFormal = 1;
-  DungeonCandidateAvatarType_DungeonCandidateAvatarTypeUgc = 2;
+enum UgcDungeonCandidateAvatarType {
+  UgcDungeonCandidateAvatarType_DungeonCandidateAvatarTypeNone = 0;
+  UgcDungeonCandidateAvatarType_DungeonCandidateAvatarTypeFormal = 1;
+  UgcDungeonCandidateAvatarType_DungeonCandidateAvatarTypeUgc = 2;
 }
 
 enum HuntingOfferState {
