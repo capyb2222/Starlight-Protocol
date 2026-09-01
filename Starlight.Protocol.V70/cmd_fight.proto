@@ -371,7 +371,7 @@ message EvtEntityRenderersChangedNotify {
 
 // CmdId: 23513
 message EvtBeingHealedNotify {
-  string GOKLCPHOLGL = 5;
+  string heal_tag = 5;
   uint32 source_id = 10;
   bool CMCCNKMGKHG = 9;
   uint32 target_id = 13;

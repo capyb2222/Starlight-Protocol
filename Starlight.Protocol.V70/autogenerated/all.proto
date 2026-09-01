@@ -11156,8 +11156,8 @@ message EntityFightPropChangeReasonNotify {
   uint32 EFIBMPKIJJH = 3;
   uint32 entity_id = 6;
   float paid_hp_debts = 10;
-  ChangeHpDebtsReason change_hp_debts_reason = 12;
-  ChangeEnergyReason change_energy_reson = 1;
+  ChangeHpDebts change_hp_debts = 12;
+  ChangeEnergyReason change_energy_reason = 1;
   ChangeHpReason change_hp_reason = 4;
   float prop_delta = 9;
   PropChangeReason reason = 15;
@@ -36052,7 +36052,7 @@ message FCICDJENNJB {
 
 // CmdId: 23513
 message EvtBeingHealedNotify {
-  string GOKLCPHOLGL = 5;
+  string heal_tag = 5;
   uint32 source_id = 10;
   bool CMCCNKMGKHG = 9;
   uint32 target_id = 13;
@@ -67197,13 +67197,13 @@ enum JDHPOHMDLBH {
   JDHPOHMDLBH_ThemeParkSimUpgradeEmployeeByClient = 2;
 }
 
-enum ChangeHpDebtsReason {
-  ChangeHpDebtsReason_ChangeHpDebtsNone = 0;
-  ChangeHpDebtsReason_ChangeHpDebtsPay = 1;
-  ChangeHpDebtsReason_ChangeHpDebtsPayFinish = 2;
-  ChangeHpDebtsReason_ChangeHpDebtsClear = 21;
-  ChangeHpDebtsReason_ChangeHpDebtsReduceAbility = 41;
-  ChangeHpDebtsReason_ChangeHpDebtsAddAbility = 51;
+enum ChangeHpDebts {
+  ChangeHpDebts_ChangeHpDebtsNone = 0;
+  ChangeHpDebts_ChangeHpDebtsPay = 1;
+  ChangeHpDebts_ChangeHpDebtsPayFinish = 2;
+  ChangeHpDebts_ChangeHpDebtsClear = 21;
+  ChangeHpDebts_ChangeHpDebtsReduceAbility = 41;
+  ChangeHpDebts_ChangeHpDebtsAddAbility = 51;
 }
 
 enum ChangeEnergyReason {

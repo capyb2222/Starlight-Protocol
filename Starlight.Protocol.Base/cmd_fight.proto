@@ -593,6 +593,9 @@ message EvtBeingHealedNotify {
   uint32 target_id = 2;
   float heal_amount = 3;
   uint32 source_id = 4;
+
+  // needed for healing abilities (past-4.0)
+  string heal_tag = 5000;
 }
 
 message EvtLocalGadgetOwnerLeaveSceneNotify {
