@@ -1273,6 +1273,11 @@ message SceneAvatarInfo {
   CurVehicleInfo cur_vehicle_info = 20;
   AvatarExcelInfo excel_info = 21;
   uint32 anim_hash = 22;
+  uint32 trace_effect_id = 23;
+  uint32 weapon_skin_id = 24;
+  uint32 voice_id = 26;
+  repeated uint32 special_proud_skill_list = 29;
+  repeated uint32 cand_skill_depot_id_list = 30;
 }
 
 message SceneFishInfo {
@@ -1830,7 +1835,7 @@ message AvatarInfo {
   BeyondCostumeSetInfo avatar_costume_set = 33;
   uint32 voice_id = 34;
   repeated uint32 special_proud_skill_list = 35;
-  repeated uint32 unlocked_skill_depot_id_list = 36;
+  repeated uint32 cand_skill_depot_id_list = 36;
 }
 
 message ShowEquip {

@@ -29,9 +29,8 @@ message AvatarSkillDepotChangeNotify {
   uint32 entity_id = 6;
   uint32 skill_depot_id = 7;
   uint32 core_proud_skill_level = 8;
-
-  repeated uint32 unknown_1 = 5000;
-  repeated uint32 unknown_2 = 5001;
+  repeated uint32 special_proud_skill_list = 5000;
+  repeated uint32 cand_skill_depot_id_list = 5001;
 }
 
 message BigTalentPointConvertReq {
