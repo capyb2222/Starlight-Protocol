@@ -17959,7 +17959,7 @@ message EvtCreateGadgetNotify {
   bool PBLACGNNCDF = 12;
   uint32 born_slot_index = 1378;
   uint32 target_entity_id = 7;
-  LifeByOwnerType life_by_owner_type = 885;
+  LifeByOwner life_by_owner_type = 885;
   uint32 entity_id = 11;
   uint32 AAMABJDMIFN = 14;
   ForwardType forward_type = 10;
@@ -27437,7 +27437,7 @@ message INHFMBPIKHE {
 
 // CmdId: 27804
 message EvtLocalGadgetOwnerLeaveSceneNotify {
-  repeated LifeByOwnerType life_by_owner_type_list = 13;
+  repeated LifeByOwner life_by_owner_type_list = 13;
   uint32 entity_id = 7;
 }
 
@@ -67821,10 +67821,10 @@ enum DungeonCandidateTeamInviteState {
   DungeonCandidateTeamInviteState_Refuse = 3;
 }
 
-enum LifeByOwnerType {
-  LifeByOwnerType_LifeByOwnerNone = 0;
-  LifeByOwnerType_LifeByOwnerV2 = 1;
-  LifeByOwnerType_LifeByOwnerV3 = 2;
+enum LifeByOwner {
+  LifeByOwner_LifeByOwnerNone = 0;
+  LifeByOwner_LifeByOwnerV2 = 1;
+  LifeByOwner_LifeByOwnerV3 = 2;
 }
 
 enum ILELMKGEBKA {
