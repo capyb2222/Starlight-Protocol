@@ -1,0 +1,72 @@
+{
+    "EnterSceneReadyReq": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 59587
+            },
+            {
+                "op": "add",
+                "value": 19457
+            }
+        ]
+    },
+    "PostEnterSceneReq": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 18690
+            },
+            {
+                "op": "sub",
+                "value": 46006
+            }
+        ]
+    },
+    "SetUpAvatarTeamReq": {
+        "cur_avatar_guid": [
+            {
+                "op": "add",
+                "value": 41090
+            },
+            {
+                "op": "xor",
+                "value": 1583
+            }
+        ],
+        "team_id": [
+            {
+                "op": "add",
+                "value": 19529
+            },
+            {
+                "op": "xor",
+                "value": 63709
+            }
+        ]
+    },
+    "SceneInitFinishReq": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 22131
+            },
+            {
+                "op": "add",
+                "value": 63693
+            }
+        ]
+    },
+    "EnterSceneDoneReq": {
+        "enter_scene_token": [
+            {
+                "op": "xor",
+                "value": 8244
+            },
+            {
+                "op": "sub",
+                "value": 34313
+            }
+        ]
+    }
+}

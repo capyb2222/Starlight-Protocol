@@ -449,3 +449,5 @@ workspace*/
 # CI: transient generated child-pipeline config
 /generated-config.yml
 protocol.info.json
+
+tools/

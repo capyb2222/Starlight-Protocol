@@ -493,6 +493,11 @@ message WindSeedClientNotify {
   }
 }
 
+message WindSeedType1Notify {
+  uint32 config_id = 1;
+  bytes payload = 2;
+}
+
 message AbilityChangeNotify {
   AbilityControlBlock ability_control_block = 1;
   uint32 entity_id = 2;
