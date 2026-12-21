@@ -37,6 +37,8 @@ message GachaInfo {
   uint32 cost_item_num = 24;
   uint32 ten_cost_item_num = 25;
   uint32 gacha_sort_id = 26;
+  repeated uint32 display_chronicle_5_item_list = 27;
+  bool new_bool = 28;
 }
 
 message GetGachaInfoRsp {
@@ -89,7 +91,7 @@ message DoGachaRsp {
   uint32 gacha_schedule_id = 17;
   uint32 daily_gacha_times = 18;
   uint32 left_gacha_times = 19;
-  bool make_win_50_50 = 20;
+  bool is_epitomized = 20;
 }
 
 message GachaWishReq {

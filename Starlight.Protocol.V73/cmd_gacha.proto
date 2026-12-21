@@ -74,7 +74,7 @@ message DoGachaRsp {
   uint32 cost_item_id = 4;
   bool is_under_general_restrict = 291;
   bool is_under_minors_restrict = 1697;
-  bool make_win_50_50 = 400;
+  bool is_epitomized = 400;
   uint32 ten_cost_item_num = 8;
 }
 
